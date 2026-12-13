@@ -3,97 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Arabic OCR: Convert Arabic Image to Text Online (No Upload)</title>
-<meta name="description" content="Free Arabic OCR that runs in your browser. Extract Arabic text from photos, scans and screenshots. Your images are never uploaded. Works with Arabic and English numbers.">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:title" content="Free Arabic OCR: Convert Arabic Image to Text Online">
-<meta property="og:description" content="Extract Arabic text from images in your browser. Private: nothing is uploaded.">
-<meta property="og:type" content="website">
+<title>Free Arabic &amp; Urdu Online Tools | Watech Tools</title>
+<meta name="description" content="Free browser-based tools for Arabic and Urdu: starting with Arabic OCR. They run in your browser, so your text never leaves your device.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Free Arabic OCR","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Convert Arabic text in images to editable text, directly in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ar"]},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this Arabic OCR really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can convert a few images every day for free. A Pro plan with unlimited images is planned."}},
-{"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The recognition runs inside your browser, so your images and the extracted text stay on your device."}},
-{"@type":"Question","name":"Can it read handwriting?","acceptedAnswer":{"@type":"Answer","text":"No. It is built for printed Arabic text such as documents, books, signs, screenshots and invoices. Handwriting is not supported."}},
-{"@type":"Question","name":"Why are some words wrong?","acceptedAnswer":{"@type":"Answer","text":"Accuracy depends on image quality. Blurry, very small, low contrast or heavily decorative text is harder to read. Use a sharp image with the text straight and well lit."}},
-{"@type":"Question","name":"Does it support numbers and English words?","acceptedAnswer":{"@type":"Answer","text":"Yes. It reads Western digits (0-9) and English words mixed with Arabic. Arabic-Indic digits are the weakest part, so check them."}},
-{"@type":"Question","name":"Can I use it on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open the page on your phone, take a photo or choose one from your gallery. The first run downloads the OCR engine and language data once."}}
-]}]}
-</script>
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Watech Tools","url":"https://arabic-ocr.waseemabbas.online/"}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="./">Arabic<span>OCR</span></a><a class="btn ghost" data-pro href="#pro">Pro waitlist</a></div></header>
-
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a></div></header>
 <main class="wrap">
-  <section class="hero">
-    <h1>Free Arabic OCR: Image to Text</h1>
-    <p class="lead">Turn Arabic photos, scans and screenshots into editable text. It runs in your browser, so your files stay private.</p>
-  </section>
-
-  <section class="tool" aria-label="Arabic OCR tool">
-    <label id="drop" class="drop" for="file">
-      <input id="file" type="file" accept="image/*" multiple hidden>
-      <strong>Choose an image</strong> <span>or drop it here, or paste (Ctrl+V)</span>
-      <small>PNG, JPG, WebP. Printed Arabic, with optional English and numbers.</small>
-    </label>
-    <div class="controls">
-      <label>Quality
-        <select id="mode"><option value="accurate" selected>Accurate (slower)</option><option value="fast">Fast</option></select>
-      </label>
-      <span id="quota" class="quota"></span>
-    </div>
-    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
-    <p id="status" class="status" role="status" aria-live="polite">The first run downloads about 8 MB (OCR engine and language data), once.</p>
-    <div id="results"></div>
-    <button id="dlAll" class="btn" hidden>Download all as one .txt</button>
-  </section>
-
-  <section class="card" id="pro">
-    <h2>Need more than the free limit?</h2>
-    <p>The free version covers a few images a day. A Pro plan is planned for unlimited images, PDF files and batch export. Tell me what you need and you will hear first when it opens.</p>
-    <a class="btn" data-pro href="#pro">Join the Pro waitlist</a>
-  </section>
-
-  <section class="prose">
-    <h2>How to convert an Arabic image to text</h2>
-    <ol>
-      <li>Choose an image, drop it on the box, or paste a screenshot.</li>
-      <li>Pick <em>Accurate</em> for the best result, or <em>Fast</em> for a quick draft.</li>
-      <li>Wait while the text is read line by line, then copy it or download a .txt file.</li>
-    </ol>
-    <h2>What this Arabic OCR is good at</h2>
-    <ul>
-      <li><strong>Photos of pages</strong> with uneven light or shadows. The image is cleaned and straightened first.</li>
-      <li><strong>Screenshots and scans</strong> of printed Arabic such as articles, forms and invoices.</li>
-      <li><strong>Mixed text</strong> with English words and Western digits (0-9).</li>
-      <li><strong>Privacy</strong>. Recognition happens on your device. Nothing is sent to a server.</li>
-    </ul>
-    <h2>Tips for better accuracy</h2>
-    <ul>
-      <li>Take the photo straight on, in good light, and keep the text sharp.</li>
-      <li>Crop to the text you need. Remove borders, logos and pictures.</li>
-      <li>Use a larger image if the text is tiny. About 20 pixels of text height or more works well.</li>
-      <li>Always proofread numbers, names and dates, especially Arabic-Indic digits (٠١٢٣).</li>
-    </ul>
-    <h2>Limits</h2>
-    <p>This tool reads printed Arabic. It does not read handwriting, and highly decorative calligraphy can produce mistakes. Urdu in Nastaliq script is not supported here.</p>
-    <h2>Frequently asked questions</h2>
-    <details><summary>Is this Arabic OCR really free?</summary><p>Yes. You can convert a few images every day for free.</p></details>
-    <details><summary>Are my images uploaded to a server?</summary><p>No. Recognition runs inside your browser, so your images and the text stay on your device.</p></details>
-    <details><summary>Can it read handwriting?</summary><p>No. It is built for printed text such as documents, books, signs, screenshots and invoices.</p></details>
-    <details><summary>Why are some words wrong?</summary><p>Blurry, tiny, low contrast or decorative text is harder to read. A sharp, straight and well lit image gives the best result.</p></details>
-    <details><summary>Does it support numbers and English words?</summary><p>Yes. Western digits and English words mixed with Arabic are supported. Check Arabic-Indic digits carefully.</p></details>
-    <details><summary>Can I use it on my phone?</summary><p>Yes. Open the page, take a photo or pick one from your gallery. The language data downloads once.</p></details>
-  </section>
+<section class="hero"><h1>Free Arabic &amp; Urdu online tools</h1>
+<p class="lead">Simple tools that run in your browser. No sign-up, and your text and images are not uploaded anywhere.</p></section>
+<div class="grid">
+<a class="tile" href="/arabic-ocr/"><span class="tag">OCR</span><h2>Arabic OCR</h2><p>Convert an Arabic image or screenshot to editable text.</p></a>
+</div>
+<section class="prose card"><h2>About these tools</h2>
+<p>Watech Tools is a growing set of small utilities, built by <a href="https://waseemabbas.online">Waseem Abbas</a>, with a focus on Arabic and Urdu text, where good free tools are still hard to find. New tools are added regularly.</p></section>
 </main>
-<footer class="wrap foot"><p>Free Arabic OCR. Runs in your browser. Not a substitute for proofreading.</p></footer>
-
-<script src="assets/config.js"></script>
-<script src="vendor/tesseract.min.js"></script>
-<script src="assets/pipeline.js"></script>
-<script src="assets/app.js"></script>
-</body>
-</html>
+<footer class="foot">&copy; Watech Tools</footer>
+</body></html>

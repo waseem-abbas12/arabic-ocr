@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://arabic-ocr.waseemabbas.online/sitemap.xml
