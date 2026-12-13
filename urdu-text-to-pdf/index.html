@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu Text to PDF: Convert Urdu and Arabic Text to PDF Online</title>
+<meta name="description" content="Convert Urdu or Arabic text to PDF with correct letter joining. Choose a Nastaliq or Naskh font, page size and save. Free, no upload.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/urdu-text-to-pdf/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/noto-nastaliq-urdu.woff2" as="font" type="font/woff2" crossorigin>
+<style>#sheet{display:none}@media print{header.top,footer.foot,.hero,.prose,.tool>*:not(#sheet){display:none!important}html,body{background:#fff!important}.wrap,.tool{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important}#sheet{display:block!important;white-space:pre-wrap;word-wrap:break-word;color:#000}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Urdu Text to PDF", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/urdu-text-to-pdf/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is the download button?", "acceptedAnswer": {"@type": "Answer", "text": "The tool opens your browser's print window. Choose Save as PDF as the printer or destination and click Save."}}, {"@type": "Question", "name": "Does it support Arabic too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any Arabic-script text works, including Urdu, Persian, Pashto and Sindhi, in the supplied fonts."}}, {"@type": "Question", "name": "Can I add images or tables?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool is for plain text pages. Use a word processor for complex layouts."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Urdu Text to PDF</h1>
+<p class="lead">Turn Urdu or Arabic text into a clean PDF, with the right fonts and joined letters.</p></section>
+<section class="tool">
+<label class="f" for="txt">Paste your Urdu or Arabic text</label>
+<textarea id="txt" class="io" dir="rtl" style="min-height:200px">اردو متن یہاں لکھیں یا پیسٹ کریں۔</textarea>
+<div class="row" style="margin:8px 0"><select class="t" id="font" style="max-width:220px"><option value="Noto Nastaliq Urdu">Noto Nastaliq Urdu</option><option value="Amiri">Amiri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Lateef">Lateef</option><option value="Reem Kufi">Reem Kufi</option></select>
+<label class="opt">Size <input type="range" id="size" min="12" max="40" value="20"></label>
+<select class="t" id="page" style="max-width:130px"><option value="A4">A4</option><option value="Letter">Letter</option></select>
+<select class="t" id="dir" style="max-width:150px"><option value="rtl">Right to left</option><option value="ltr">Left to right</option></select></div>
+<div class="row"><button class="btn" id="pdf">Save as PDF</button></div>
+<p class="note">Press Save as PDF, then choose "Save as PDF" as the printer in the print window. The file is made by your browser; nothing is uploaded.</p>
+<div id="sheet" aria-hidden="true"></div>
+</section>
+<section class="prose">
+<h2>Convert Urdu or Arabic text to PDF</h2>
+<p>Paste your text, choose a font, size and page size, then press Save as PDF. Your browser opens its print window; choose "Save as PDF" as the destination and the PDF is saved with the Urdu or Arabic letters joined correctly.</p>
+<h2>Why this method?</h2>
+<p>Many PDF generators break Arabic-script text because letters must be joined and shaped. Using your browser's own print engine keeps the shaping correct and embeds the font in the PDF.</p>
+<h2>Tips</h2>
+<p>Use Noto Nastaliq Urdu for Urdu documents and Amiri or Noto Naskh for Arabic. Long text flows over several pages automatically. For typing the text first, see the <a href="/urdu-keyboard-online/">Urdu keyboard</a>.
+<h2>FAQ</h2>
+<details><summary>Where is the download button?</summary><p>The tool opens your browser&#x27;s print window. Choose Save as PDF as the printer or destination and click Save.</p></details>
+<details><summary>Does it support Arabic too?</summary><p>Yes. Any Arabic-script text works, including Urdu, Persian, Pashto and Sindhi, in the supplied fonts.</p></details>
+<details><summary>Can I add images or tables?</summary><p>No. This tool is for plain text pages. Use a word processor for complex layouts.</p></details>
+<details><summary>Is my text uploaded?</summary><p>No. Everything runs in your browser.</p></details>
+<p>More tools: <a href="/urdu-font-generator/">Urdu font generator</a>, <a href="/urdu-keyboard-online/">Urdu keyboard</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function build(){var s=$("sheet");s.textContent=$("txt").value;s.dir=$("dir").value;s.style.fontFamily="'"+$("font").value+"',serif";s.style.fontSize=$("size").value+"px";s.style.lineHeight="2";s.style.textAlign=$("dir").value==="rtl"?"right":"left";
+ var st=document.getElementById("pgstyle");if(!st){st=document.createElement("style");st.id="pgstyle";document.head.appendChild(st)}st.textContent="@media print{@page{size:"+$("page").value+";margin:18mm}}"}
+["txt","font","size","page","dir"].forEach(function(i){$(i).addEventListener("input",build)});build();
+$("txt").style.fontFamily="'Noto Naskh Arabic',serif";$("txt").style.fontSize="18px";
+$("pdf").onclick=function(){build();document.fonts.load("20px '"+$("font").value+"'",$("txt").value).then(function(){window.print()})};
+})();
+</script>
+</body></html>

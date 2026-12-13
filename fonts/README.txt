@@ -1,0 +1,1 @@
+Fonts are served from this site under the SIL Open Font License (OFL): Noto Nastaliq Urdu, Amiri, Noto Naskh Arabic, Aref Ruqaa, Lateef, Reem Kufi. See each font's original project for the license text.

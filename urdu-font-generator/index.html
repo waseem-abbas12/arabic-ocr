@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu Font Generator: Style Urdu and Arabic Text and Download PNG</title>
+<meta name="description" content="Preview Urdu and Arabic text in free fonts (Nastaliq, Naskh, Kufi, Ruqaa), choose size and colour, and download a PNG. Free, in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/urdu-font-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="preload" href="/fonts/noto-nastaliq-urdu.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Urdu and Arabic Font Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/urdu-font-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use the PNG for business?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The fonts are under the SIL Open Font License, which allows commercial use of the output."}}, {"@type": "Question", "name": "Why is there no Nastaliq calligraphy font like Jameel Noori?", "acceptedAnswer": {"@type": "Answer", "text": "Those fonts are not freely licensed for web use. Noto Nastaliq Urdu is the free Nastaliq option here."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preview and PNG are made in your browser."}}, {"@type": "Question", "name": "Can I get a transparent PNG?", "acceptedAnswer": {"@type": "Answer", "text": "Not in this version. Pick a background colour, or remove it in an image editor."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Urdu and Arabic Font Generator</h1>
+<p class="lead">Preview your text in six free fonts and download it as a PNG image.</p></section>
+<section class="tool">
+<label class="f" for="txt">Your text (Urdu or Arabic)</label>
+<textarea id="txt" class="io" dir="rtl" style="min-height:90px">اردو لکھنے کا اپنا انداز</textarea>
+<div class="row" style="margin:8px 0"><select class="t" id="font" style="max-width:220px"><option value="Noto Nastaliq Urdu">Noto Nastaliq Urdu</option><option value="Amiri">Amiri</option><option value="Noto Naskh Arabic">Noto Naskh Arabic</option><option value="Aref Ruqaa">Aref Ruqaa</option><option value="Lateef">Lateef</option><option value="Reem Kufi">Reem Kufi</option></select>
+<label class="opt">Size <input type="range" id="size" min="24" max="120" value="56"></label>
+<label class="opt">Text <input type="color" id="fg" value="#14213d"></label>
+<label class="opt">Background <input type="color" id="bg" value="#ffffff"></label></div>
+<div id="prev" dir="rtl" style="padding:18px;border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:auto;line-height:2"></div>
+<div class="row"><button class="btn" id="png">Download PNG</button><button class="btn ghost" id="copy">Copy text</button></div>
+<h2 style="font-size:18px;margin-top:20px">All fonts</h2><div id="all"></div>
+<p class="note">Fonts are open source (SIL OFL) and are loaded from this site. The PNG is made in your browser.</p>
+</section>
+<section class="prose">
+<h2>Urdu and Arabic font generator</h2>
+<p>Type your text and see it in six free Urdu and Arabic fonts at once: Noto Nastaliq Urdu, Amiri, Noto Naskh Arabic, Aref Ruqaa, Lateef and Reem Kufi. Pick a font, set size and colours, then download the result as a PNG image for social posts, posters and status images.</p>
+<h2>Which font for which use?</h2>
+<p>Noto Nastaliq Urdu gives the classic Urdu newspaper look. Amiri and Noto Naskh are clean for Arabic body text. Aref Ruqaa has a calligraphic feel for headings. Reem Kufi is a modern geometric style, and Lateef is a compact Naskh-style Urdu and Sindhi face.</p>
+<h2>Licence</h2>
+<p>All fonts are open source under the SIL Open Font License, so you may use the PNG images you create, including commercially.
+<h2>FAQ</h2>
+<details><summary>Can I use the PNG for business?</summary><p>Yes. The fonts are under the SIL Open Font License, which allows commercial use of the output.</p></details>
+<details><summary>Why is there no Nastaliq calligraphy font like Jameel Noori?</summary><p>Those fonts are not freely licensed for web use. Noto Nastaliq Urdu is the free Nastaliq option here.</p></details>
+<details><summary>Is my text uploaded?</summary><p>No. The preview and PNG are made in your browser.</p></details>
+<details><summary>Can I get a transparent PNG?</summary><p>Not in this version. Pick a background colour, or remove it in an image editor.</p></details>
+<p>More tools: <a href="/urdu-keyboard-online/">Urdu keyboard</a>, <a href="/urdu-text-to-pdf/">Urdu text to PDF</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var F=["Noto Nastaliq Urdu", "Amiri", "Noto Naskh Arabic", "Aref Ruqaa", "Lateef", "Reem Kufi"];
+function style(){var p=$("prev");p.style.fontFamily="'"+$("font").value+"',serif";p.style.fontSize=$("size").value+"px";p.style.color=$("fg").value;p.style.background=$("bg").value;p.textContent=$("txt").value||" "}
+function all(){var a=$("all");a.innerHTML="";F.forEach(function(f){var d=document.createElement("div");d.style.cssText="border-top:1px solid var(--line);padding:8px 0;cursor:pointer";d.innerHTML='<small style="color:var(--mut)"></small><div dir="rtl" style="font-size:30px;line-height:2"></div>';d.firstChild.textContent=f;var t=d.lastChild;t.style.fontFamily="'"+f+"',serif";t.textContent=$("txt").value.split("\n")[0]||" ";d.onclick=function(){$("font").value=f;style()};a.appendChild(d)})}
+function upd(){style();all()}
+["txt","font","size","fg","bg"].forEach(function(i){$(i).addEventListener("input",upd)});
+$("font").addEventListener("change",upd);
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("txt").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy text"},1200)})};
+$("png").onclick=function(){var f=$("font").value,s=+$("size").value;document.fonts.load(s+"px '"+f+"'",$("txt").value).then(function(){
+ var lines=($("txt").value||" ").split("\n"),pad=40,lh=s*2,c=document.createElement("canvas"),x=c.getContext("2d");
+ x.font=s+"px '"+f+"'";x.direction="rtl";var w=0;lines.forEach(function(l){w=Math.max(w,x.measureText(l).width)});
+ c.width=Math.ceil(w+pad*2);c.height=Math.ceil(lines.length*lh+pad*2);x=c.getContext("2d");
+ x.fillStyle=$("bg").value;x.fillRect(0,0,c.width,c.height);x.fillStyle=$("fg").value;x.font=s+"px '"+f+"'";x.direction="rtl";x.textAlign="right";x.textBaseline="middle";
+ lines.forEach(function(l,i){x.fillText(l,c.width-pad,pad+lh*i+lh/2)});
+ var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="urdu-text.png";a.click();window.__png=c.toDataURL("image/png").length})};
+document.fonts.ready.then(upd);upd();
+})();
+</script>
+</body></html>
