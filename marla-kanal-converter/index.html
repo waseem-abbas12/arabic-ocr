@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marla to Square Feet Converter: Marla, Kanal, Acre, Sq Yard</title>
+<meta name="description" content="Convert marla, kanal, acre, square feet, square yards and square metres. 1 marla = 272.25 sq ft (Punjab standard), 1 kanal = 20 marla.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/marla-kanal-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Marla and Kanal Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/marla-kanal-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many sq ft is a 10 marla plot?", "acceptedAnswer": {"@type": "Answer", "text": "10 x 272.25 = 2,722.5 square feet."}}, {"@type": "Question", "name": "How many marla in a kanal?", "acceptedAnswer": {"@type": "Answer", "text": "20 marla."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Marla and Kanal Converter</h1>
+<p class="lead">Plot size units used in Pakistan.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="v">Value</label><input class="t" id="v" type="number" step="any" value="5"></div><div><label class="f" for="u">From</label><select class="t" id="u"><option value="marla" selected>Marla</option><option value="kanal">Kanal</option><option value="acre">Acre</option><option value="sqft">Square feet</option><option value="sqyd">Square yards</option><option value="sqm">Square metres</option></select></div></div><div class="stats" style="margin-top:14px"><div class="stat">Marla: <b id="o_a">-</b></div><div class="stat">Kanal: <b id="o_b">-</b></div><div class="stat">Acre: <b id="o_c">-</b></div><div class="stat">Square feet: <b id="o_d">-</b></div><div class="stat">Square yards: <b id="o_e">-</b></div><div class="stat">Square metres: <b id="o_g">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Marla and kanal</h2><p>This tool uses 1 marla = 272.25 sq ft (30.25 sq yd), the common Punjab and Islamabad standard, and 1 kanal = 20 marla = 5,445 sq ft. 1 acre = 43,560 sq ft = 8 kanal.</p><h2>Check your local marla</h2><p>Some areas, for example parts of Karachi or older revenue records, use a 225 sq ft marla. Check the unit in your registry paper before you buy or sell.</p>
+<h2>FAQ</h2>
+<details><summary>How many sq ft is a 10 marla plot?</summary><p>10 x 272.25 = 2,722.5 square feet.</p></details>
+<details><summary>How many marla in a kanal?</summary><p>20 marla.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["v", "u"],SEL=["u"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var sf={marla:272.25,kanal:5445,acre:43560,sqft:1,sqyd:9,sqm:10.7639}[v.u]*v.v;return {a:f(sf/272.25,3),b:f(sf/5445,4),c:f(sf/43560,5),d:f(sf,2),e:f(sf/9,2),g:f(sf/10.7639,2)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

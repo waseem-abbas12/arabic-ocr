@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile Calculator: How Many Tiles for a Floor (with Wastage)</title>
+<meta name="description" content="Calculate the number of floor tiles and boxes for a room from room size and tile size, with a wastage allowance.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/tile-flooring-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tile and Flooring Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/tile-flooring-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much wastage should I add?", "acceptedAnswer": {"@type": "Answer", "text": "10% for straight layouts, 15% for diagonal or patterned layouts."}}, {"@type": "Question", "name": "Do grout lines change the count?", "acceptedAnswer": {"@type": "Answer", "text": "Slightly. For thin joints the effect is small."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Tile and Flooring Calculator</h1>
+<p class="lead">Tiles needed for a room including wastage.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="rl">Room length (ft)</label><input class="t" id="rl" type="number" step="any" value="14"></div><div><label class="f" for="rw">Room width (ft)</label><input class="t" id="rw" type="number" step="any" value="12"></div><div><label class="f" for="tl">Tile length (inch)</label><input class="t" id="tl" type="number" step="any" value="24"></div><div><label class="f" for="tw">Tile width (inch)</label><input class="t" id="tw" type="number" step="any" value="24"></div><div><label class="f" for="wa">Wastage (%)</label><input class="t" id="wa" type="number" step="any" value="10"></div><div><label class="f" for="pb">Tiles per box</label><input class="t" id="pb" type="number" step="any" value="4"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Floor area: <b id="o_a">-</b></div><div class="stat">Tiles (no wastage): <b id="o_n">-</b></div><div class="stat">Tiles with wastage: <b id="o_w">-</b></div><div class="stat">Boxes: <b id="o_b">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How many tiles do I need?</h2><p>Divide the floor area by the area of one tile, then add 5 to 15% for cuts and breakage. Use more wastage for diagonal layouts and patterned tiles.</p><h2>Buy from one batch</h2><p>Tile colour and size can vary between batches, so buy all boxes together and keep a few spare tiles for repairs.</p>
+<h2>FAQ</h2>
+<details><summary>How much wastage should I add?</summary><p>10% for straight layouts, 15% for diagonal or patterned layouts.</p></details>
+<details><summary>Do grout lines change the count?</summary><p>Slightly. For thin joints the effect is small.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["rl", "rw", "tl", "tw", "wa", "pb"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var area=v.rl*v.rw;var ta=v.tl*v.tw/144;var n=ta?area/ta:0;var nw=Math.ceil(n*(1+v.wa/100));return {a:f(area,1)+" sq ft",n:f(Math.ceil(n)),w:f(nw),b:v.pb?f(Math.ceil(nw/v.pb)):"-"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

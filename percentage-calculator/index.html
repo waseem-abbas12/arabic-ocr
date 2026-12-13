@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Percentage Calculator: X% of Y, Percent Change, What Percent</title>
+<meta name="description" content="Free percentage calculator. Find X% of a number, what percent one number is of another, and percentage increase or decrease.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/percentage-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Percentage Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/percentage-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate a discount?", "acceptedAnswer": {"@type": "Answer", "text": "Take the discount percent of the price and subtract it. 20% off 5,000 is 5,000 - 1,000 = 4,000."}}, {"@type": "Question", "name": "Why is the change from A to B not the same as from B to A?", "acceptedAnswer": {"@type": "Answer", "text": "Because the base is different. Rising from 50 to 100 is +100%, but falling from 100 to 50 is -50%."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Percentage Calculator</h1>
+<p class="lead">Three common percentage questions in one place.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="a">Number A</label><input class="t" id="a" type="number" step="any" value="20"></div><div><label class="f" for="b">Number B</label><input class="t" id="b" type="number" step="any" value="150"></div></div><div class="stats" style="margin-top:14px"><div class="stat">A% of B: <b id="o_x">-</b></div><div class="stat">A is what % of B: <b id="o_y">-</b></div><div class="stat">Change from A to B: <b id="o_z">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How percentages work</h2><p>A percent is a part of 100. To find A% of B, multiply B by A and divide by 100. To find what percent A is of B, divide A by B and multiply by 100. For change from A to B, use (B - A) / A x 100: a positive result is an increase and a negative one is a decrease.</p><h2>Example</h2><p>20% of 150 is 30. 20 is 13.33% of 150. Going from 20 to 150 is a 650% increase.</p>
+<h2>FAQ</h2>
+<details><summary>How do I calculate a discount?</summary><p>Take the discount percent of the price and subtract it. 20% off 5,000 is 5,000 - 1,000 = 4,000.</p></details>
+<details><summary>Why is the change from A to B not the same as from B to A?</summary><p>Because the base is different. Rising from 50 to 100 is +100%, but falling from 100 to 50 is -50%.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["a", "b"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var p=v.a/100*v.b;var w=v.b?v.a/v.b*100:0;var ch=v.a?(v.b-v.a)/Math.abs(v.a)*100:0;return {x:f(p,4),y:f(w,4)+"%",z:f(ch,4)+"%"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

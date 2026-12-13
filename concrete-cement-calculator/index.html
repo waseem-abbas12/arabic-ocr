@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concrete Cement Calculator: Bags, Sand and Aggregate (1:2:4)</title>
+<meta name="description" content="Estimate cement bags, sand and crush for a concrete slab or footing from length, width and thickness and mix ratio.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/concrete-cement-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Concrete and Cement Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/concrete-cement-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much cement for a 1:2:4 slab?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 6 bags per cubic metre of wet concrete is typical for 1:2:4; the tool computes it from your size."}}, {"@type": "Question", "name": "Does it include steel?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use the steel bar weight calculator for reinforcement."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Concrete and Cement Calculator</h1>
+<p class="lead">Estimate materials for a slab, footing or floor.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="l">Length (ft)</label><input class="t" id="l" type="number" step="any" value="20"></div><div><label class="f" for="w">Width (ft)</label><input class="t" id="w" type="number" step="any" value="15"></div><div><label class="f" for="t">Thickness (inch)</label><input class="t" id="t" type="number" step="any" value="5"></div><div><label class="f" for="c">Cement part</label><input class="t" id="c" type="number" step="any" value="1"></div><div><label class="f" for="s">Sand part</label><input class="t" id="s" type="number" step="any" value="2"></div><div><label class="f" for="a">Crush part</label><input class="t" id="a" type="number" step="any" value="4"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Wet concrete volume: <b id="o_v">-</b></div><div class="stat">Cement: <b id="o_b">-</b></div><div class="stat">Sand: <b id="o_s">-</b></div><div class="stat">Crush / aggregate: <b id="o_g">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How the estimate works</h2><p>Dry volume is taken as 1.54 times the wet volume to allow for voids and shrinkage. Cement is its share of the mix ratio; one 50 kg bag is 0.0347 m&sup3;. A 1:2:4 mix is common for slabs and footings.</p><h2>Add a safety margin</h2><p>Add 5 to 10% for wastage and uneven ground. Always confirm quantities and mix with your engineer; this is an estimate, not a design.</p>
+<h2>FAQ</h2>
+<details><summary>How much cement for a 1:2:4 slab?</summary><p>Roughly 6 bags per cubic metre of wet concrete is typical for 1:2:4; the tool computes it from your size.</p></details>
+<details><summary>Does it include steel?</summary><p>No. Use the steel bar weight calculator for reinforcement.</p></details>
+<p>More tools: <a href="/steel-bar-weight-calculator/">Steel bar weight</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["l", "w", "t", "c", "s", "a"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var m3=v.l*v.w*(v.t/12)*0.0283168;var dry=m3*1.54;var sum=v.c+v.s+v.a;var cem=dry*v.c/sum;var bags=cem/0.0347;var sand=dry*v.s/sum/0.0283168;var agg=dry*v.a/sum/0.0283168;return {v:f(m3,2)+" m3 ("+f(m3/0.0283168,1)+" cft)",b:f(Math.ceil(bags))+" bags (50 kg)",s:f(sand,1)+" cft",g:f(agg,1)+" cft"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

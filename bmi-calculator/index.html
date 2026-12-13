@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI Calculator: Body Mass Index in kg and cm (Free)</title>
+<meta name="description" content="Free BMI calculator using kilograms and centimetres. See your body mass index and the standard WHO category.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/bmi-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BMI Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/bmi-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is BMI accurate for everyone?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a rough screening measure and can mislead for muscular people or different body types."}}, {"@type": "Question", "name": "Does South Asian BMI differ?", "acceptedAnswer": {"@type": "Answer", "text": "Some guidelines use lower cut-offs for South Asians. Ask your doctor which range applies to you."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>BMI Calculator</h1>
+<p class="lead">Body mass index from weight and height.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="w">Weight (kg)</label><input class="t" id="w" type="number" step="any" value="70"></div><div><label class="f" for="h">Height (cm)</label><input class="t" id="h" type="number" step="any" value="170"></div></div><div class="stats" style="margin-top:14px"><div class="stat">BMI: <b id="o_b">-</b></div><div class="stat">Category (WHO): <b id="o_c">-</b></div></div>
+</section>
+<section class="prose">
+<h2>What is BMI?</h2><p>BMI = weight in kg divided by height in metres squared. The WHO groups adults as underweight (below 18.5), normal (18.5 to 24.9), overweight (25 to 29.9) and obese (30 and above).</p><h2>Limits</h2><p>BMI does not separate muscle from fat and does not apply to children, pregnant women or athletes in the same way. It is a screening number, not a diagnosis; talk to a doctor about your health.</p>
+<h2>FAQ</h2>
+<details><summary>Is BMI accurate for everyone?</summary><p>No. It is a rough screening measure and can mislead for muscular people or different body types.</p></details>
+<details><summary>Does South Asian BMI differ?</summary><p>Some guidelines use lower cut-offs for South Asians. Ask your doctor which range applies to you.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["w", "h"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var m=v.h/100;var b=m?v.w/(m*m):0;var c=b<18.5?"Underweight":b<25?"Normal weight":b<30?"Overweight":"Obese";return {b:f(b,1),c:b?c:"-"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

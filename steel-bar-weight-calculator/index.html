@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel Bar Weight Calculator: Rebar kg per Metre (D²/162)</title>
+<meta name="description" content="Calculate weight of reinforcement steel bars from diameter and length. Uses d squared over 162 kg per metre.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/steel-bar-weight-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Steel Bar Weight Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/steel-bar-weight-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a 12 m bar of 16 mm weigh?", "acceptedAnswer": {"@type": "Answer", "text": "16 x 16 / 162 = 1.58 kg/m, so about 18.96 kg."}}, {"@type": "Question", "name": "Does it work for plain and deformed bars?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, both use the nominal diameter."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Steel Bar Weight Calculator</h1>
+<p class="lead">Rebar weight from diameter, length and number of bars.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="d">Diameter (mm)</label><input class="t" id="d" type="number" step="any" value="12"></div><div><label class="f" for="l">Length of one bar (m)</label><input class="t" id="l" type="number" step="any" value="12"></div><div><label class="f" for="n">Number of bars</label><input class="t" id="n" type="number" step="any" value="10"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Weight per metre: <b id="o_a">-</b></div><div class="stat">One bar: <b id="o_b">-</b></div><div class="stat">All bars: <b id="o_c">-</b></div><div class="stat">In tonnes: <b id="o_t">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Formula</h2><p>The standard site formula is weight (kg per metre) = D&sup2; / 162, where D is the diameter in mm. It comes from steel density of 7,850 kg per cubic metre. A 12 mm bar weighs about 0.889 kg per metre.</p><h2>Why it is close, not exact</h2><p>Real bars have rolling tolerance, so mill weight can differ by a few percent. Use the supplier weight for billing.</p>
+<h2>FAQ</h2>
+<details><summary>How much does a 12 m bar of 16 mm weigh?</summary><p>16 x 16 / 162 = 1.58 kg/m, so about 18.96 kg.</p></details>
+<details><summary>Does it work for plain and deformed bars?</summary><p>Yes, both use the nominal diameter.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["d", "l", "n"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var w=v.d*v.d/162;return {a:f(w,3)+" kg/m",b:f(w*v.l,2)+" kg",c:f(w*v.l*v.n,2)+" kg",t:f(w*v.l*v.n/1000,3)+" tonne"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

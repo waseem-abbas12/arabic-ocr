@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel Plate Weight Calculator: Sheet Weight from Size and Thickness</title>
+<meta name="description" content="Calculate the weight of steel plate or sheet from length, width and thickness. Density 7850 kg per cubic metre.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/steel-plate-weight-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Steel Plate Weight Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/steel-plate-weight-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the weight of an 8 x 4 ft, 3 mm plate?", "acceptedAnswer": {"@type": "Answer", "text": "About 69.9 kg at 7,850 kg/m3."}}, {"@type": "Question", "name": "Can I use it for aluminium?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, set the density to 2700."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Steel Plate Weight Calculator</h1>
+<p class="lead">Weight of a steel plate or sheet.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="l">Length (mm)</label><input class="t" id="l" type="number" step="any" value="2440"></div><div><label class="f" for="w">Width (mm)</label><input class="t" id="w" type="number" step="any" value="1220"></div><div><label class="f" for="t">Thickness (mm)</label><input class="t" id="t" type="number" step="any" value="3"></div><div><label class="f" for="n">Number of plates</label><input class="t" id="n" type="number" step="any" value="1"></div><div><label class="f" for="rho">Density (kg/m3)</label><input class="t" id="rho" type="number" step="any" value="7850"></div></div><div class="stats" style="margin-top:14px"><div class="stat">One plate: <b id="o_a">-</b></div><div class="stat">All plates: <b id="o_b">-</b></div><div class="stat">In tonnes: <b id="o_c">-</b></div><div class="stat">Area: <b id="o_d">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Formula</h2><p>Weight = length x width x thickness (all in metres) x density. Mild steel is about 7,850 kg/m&sup3;; stainless steel is about 8,000 kg/m&sup3; and aluminium about 2,700 kg/m&sup3;, so change the density for other metals.</p><h2>Use in steel buildings</h2><p>Estimators use plate weight to price base plates, gussets and cladding sheets by the tonne.</p>
+<h2>FAQ</h2>
+<details><summary>What is the weight of an 8 x 4 ft, 3 mm plate?</summary><p>About 69.9 kg at 7,850 kg/m3.</p></details>
+<details><summary>Can I use it for aluminium?</summary><p>Yes, set the density to 2700.</p></details>
+<p>More tools: <a href="/steel-bar-weight-calculator/">Steel bar weight</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["l", "w", "t", "n", "rho"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var kg=v.l/1000*v.w/1000*v.t/1000*v.rho;return {a:f(kg,2)+" kg",b:f(kg*v.n,2)+" kg",c:f(kg*v.n/1000,3)+" tonne",d:f(v.l/1000*v.w/1000*v.n,3)+" m2"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

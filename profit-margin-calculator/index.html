@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Margin Calculator: Margin, Markup and Selling Price</title>
+<meta name="description" content="Calculate profit, margin percent and markup percent from cost and selling price, or find the selling price for a target margin.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/profit-margin-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Profit Margin Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/profit-margin-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which should I use for pricing?", "acceptedAnswer": {"@type": "Answer", "text": "Many shops quote markup, but margin tells you the share of each sale that is profit. Know both."}}, {"@type": "Question", "name": "Does it include tax and shipping?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add them to the cost if you pay them."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Profit Margin Calculator</h1>
+<p class="lead">Margin, markup and the price needed for your target margin.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="c">Cost price</label><input class="t" id="c" type="number" step="any" value="800"></div><div><label class="f" for="s">Selling price</label><input class="t" id="s" type="number" step="any" value="1000"></div><div><label class="f" for="tm">Target margin (%)</label><input class="t" id="tm" type="number" step="any" value="30"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Profit: <b id="o_p">-</b></div><div class="stat">Margin: <b id="o_m">-</b></div><div class="stat">Markup: <b id="o_k">-</b></div><div class="stat">Price for target margin: <b id="o_t">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Margin vs markup</h2><p>Margin is profit divided by selling price. Markup is profit divided by cost. A product bought for 800 and sold for 1,000 has a 20% margin and a 25% markup. Mixing them up is a common pricing mistake.</p><h2>Price for a target margin</h2><p>Selling price = cost / (1 - margin). For a 30% margin on a cost of 800 you need to sell at about 1,142.86.</p>
+<h2>FAQ</h2>
+<details><summary>Which should I use for pricing?</summary><p>Many shops quote markup, but margin tells you the share of each sale that is profit. Know both.</p></details>
+<details><summary>Does it include tax and shipping?</summary><p>No. Add them to the cost if you pay them.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["c", "s", "tm"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var p=v.s-v.c;var m=v.s?p/v.s*100:0;var mk=v.c?p/v.c*100:0;var tp=v.tm<100?v.c/(1-v.tm/100):0;return {p:f(p),m:f(m,2)+"%",k:f(mk,2)+"%",t:f(tp)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

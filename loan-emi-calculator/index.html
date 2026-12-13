@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan EMI Calculator: Monthly Installment, Interest and Total Payment</title>
+<meta name="description" content="Free loan EMI calculator. Enter amount, yearly interest rate and years to see the monthly installment, total interest and total payment.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/loan-emi-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Loan EMI Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/loan-emi-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this flat rate or reducing balance?", "acceptedAnswer": {"@type": "Answer", "text": "Reducing balance. If your lender quotes a flat rate, the real cost is higher than the flat figure suggests."}}, {"@type": "Question", "name": "Does it include fees?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add processing fees and insurance separately."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Loan EMI Calculator</h1>
+<p class="lead">Work out the monthly installment on a loan or car or house financing.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="p">Loan amount</label><input class="t" id="p" type="number" step="any" value="1000000"></div><div><label class="f" for="r">Yearly interest rate (%)</label><input class="t" id="r" type="number" step="any" value="15"></div><div><label class="f" for="y">Years</label><input class="t" id="y" type="number" step="any" value="3"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Monthly installment: <b id="o_e">-</b></div><div class="stat">Total payment: <b id="o_t">-</b></div><div class="stat">Total interest: <b id="o_i">-</b></div></div>
+</section>
+<section class="prose">
+<h2>EMI formula</h2><p>EMI = P x i x (1+i)^n / ((1+i)^n - 1), where P is the loan amount, i is the monthly rate (yearly rate / 12 / 100) and n is the number of months. It assumes a reducing balance with equal monthly payments.</p><h2>Check with your bank</h2><p>Banks may add processing fees, insurance or a different compounding method, so the bank statement can differ slightly. Islamic financing (murabaha, diminishing musharaka) uses a profit rate; enter it as the rate to get a close estimate.</p>
+<h2>FAQ</h2>
+<details><summary>Is this flat rate or reducing balance?</summary><p>Reducing balance. If your lender quotes a flat rate, the real cost is higher than the flat figure suggests.</p></details>
+<details><summary>Does it include fees?</summary><p>No. Add processing fees and insurance separately.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["p", "r", "y"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var n=v.y*12,i=v.r/1200;var emi=i===0?(n?v.p/n:0):v.p*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);var tot=emi*n;return {e:f(emi),t:f(tot),i:f(tot-v.p)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

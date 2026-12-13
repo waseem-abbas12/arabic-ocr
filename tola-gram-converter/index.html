@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tola to Gram Converter: Gold and Silver Weight (Tola, Masha, Ratti, Ounce)</title>
+<meta name="description" content="Convert tola, masha, ratti, gram and ounce for gold and silver. 1 tola = 11.664 grams. Free and instant.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/tola-gram-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tola to Gram Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/tola-gram-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many grams are in 10 tola?", "acceptedAnswer": {"@type": "Answer", "text": "10 x 11.664 = 116.64 grams."}}, {"@type": "Question", "name": "Is the tola always 11.664 g?", "acceptedAnswer": {"@type": "Answer", "text": "In Pakistan and modern India, yes. Some older definitions used 11.66 g."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Tola to Gram Converter</h1>
+<p class="lead">Gold and silver weight units used in Pakistan and India.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="v">Value</label><input class="t" id="v" type="number" step="any" value="1"></div><div><label class="f" for="u">From</label><select class="t" id="u"><option value="tola" selected>Tola</option><option value="masha">Masha</option><option value="ratti">Ratti</option><option value="g">Gram</option><option value="kg">Kilogram</option><option value="oz">Troy ounce</option></select></div></div><div class="stats" style="margin-top:14px"><div class="stat">Grams: <b id="o_g">-</b></div><div class="stat">Tola: <b id="o_t">-</b></div><div class="stat">Masha: <b id="o_m">-</b></div><div class="stat">Ratti: <b id="o_r">-</b></div><div class="stat">Troy ounces: <b id="o_o">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Tola, masha and ratti</h2><p>In Pakistan and India, 1 tola = 11.664 grams = 12 masha = 96 ratti. A troy ounce is 31.1035 grams, so 1 tola is about 0.375 troy ounces. Gold shops quote prices per tola, while international rates use the troy ounce.</p><h2>Zakat nisab in tola</h2><p>The nisab is 7.5 tola of gold (87.48 g) or 52.5 tola of silver (612.36 g). See the <a href="/zakat-calculator/">zakat calculator</a>.</p>
+<h2>FAQ</h2>
+<details><summary>How many grams are in 10 tola?</summary><p>10 x 11.664 = 116.64 grams.</p></details>
+<details><summary>Is the tola always 11.664 g?</summary><p>In Pakistan and modern India, yes. Some older definitions used 11.66 g.</p></details>
+<p>More tools: <a href="/zakat-calculator/">Zakat calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["v", "u"],SEL=["u"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var g={tola:11.664,masha:11.664/12,ratti:11.664/96,g:1,kg:1000,oz:31.1035}[v.u]*v.v;return {g:f(g,4),t:f(g/11.664,4),m:f(g/(11.664/12),3),r:f(g/(11.664/96),2),o:f(g/31.1035,4)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>
