@@ -1,0 +1,23 @@
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14213d;--mut:#5b6678;--acc:#0b6e4f;--acc2:#e9f6f1;--line:#dfe3ea}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.top{background:var(--card);border-bottom:1px solid var(--line)}.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}.brand span{color:var(--acc)}
+.hero{padding:36px 0 8px}h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px}.lead{color:var(--mut);font-size:18px;margin:0}
+.tool,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.drop{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;border:2px dashed #9db8ad;border-radius:12px;padding:34px 12px;background:var(--acc2);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--acc);background:#dff2ea}.drop.busy{opacity:.6;pointer-events:none}.drop strong{font-size:20px}.drop small{color:var(--mut)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
+select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-left:6px}.quota{color:var(--mut);font-size:14px}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden}#bar{height:100%;width:0;background:var(--acc);transition:width .25s}
+.status{color:var(--mut);font-size:14px;margin:8px 0}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}button{font:inherit}
+.result{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.rhead{display:flex;justify-content:space-between;padding:9px 12px;background:#fafbfc;border-bottom:1px solid var(--line);font-size:14px}.conf{color:var(--mut)}
+.rbody{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}@media(max-width:640px){.rbody{grid-template-columns:1fr}}
+.rbody img{max-width:100%;max-height:260px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea.out{width:100%;min-height:150px;border:1px solid var(--line);border-radius:8px;padding:10px;font:18px/1.8 "Noto Naskh Arabic","Amiri",system-ui,serif;resize:vertical}
+.ract{display:flex;gap:8px;padding:0 12px 12px}.ract button{background:var(--acc2);border:1px solid #b9dccf;border-radius:8px;padding:6px 12px;cursor:pointer}
+.prose h2{margin:26px 0 8px;font-size:22px}.prose p,.prose li{color:#2b364c}details{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+.foot{color:var(--mut);font-size:14px;padding:26px 18px}
