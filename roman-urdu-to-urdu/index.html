@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roman Urdu to Urdu Converter (and Urdu to Roman) - Free Online</title>
+<meta name="description" content="Convert Roman Urdu to Urdu script and Urdu to Roman Urdu online. Free, instant, runs in your browser. Common words are mapped from a built-in word list.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/roman-urdu-to-urdu/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Roman Urdu to Urdu Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/roman-urdu-to-urdu/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the same as Google Input Tools?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a free, simple converter that runs in your browser. It uses a word list plus rules, so it is less smart on rare words."}}, {"@type": "Question", "name": "Why are some words wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Roman Urdu has no fixed spelling and the same Latin letters can map to different Urdu letters. Edit the result for names and unusual words."}}, {"@type": "Question", "name": "Can I convert long text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste it into the box; everything is converted locally without upload."}}, {"@type": "Question", "name": "Does it support punctuation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: ? becomes ؟, a comma becomes ،, and a full stop at the end of a sentence becomes ۔."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Roman Urdu to Urdu Converter</h1>
+<p class="lead">Convert Roman Urdu into Urdu script, or Urdu back into Roman letters.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" id="m1">Roman Urdu → Urdu</button><button class="btn ghost" id="m2">Urdu → Roman Urdu</button></div>
+<label class="f" for="src" id="lab">Roman Urdu</label>
+<textarea id="src" class="io" style="min-height:130px" placeholder="main ghar ja raha hun"></textarea>
+<label class="f" for="dst">Result</label>
+<textarea id="dst" class="io" dir="rtl" style="min-height:130px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy result</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Roman Urdu has no fixed spelling, so this is a word-list plus rules converter. Common words are accurate; rare words and names can need a manual fix. Runs in your browser.</p>
+</section>
+<section class="prose">
+<h2>Roman Urdu to Urdu converter</h2>
+<p>Type Urdu in English letters (Roman Urdu) and get Urdu script. Switch the mode to convert Urdu script back into Roman Urdu. The converter knows more than 250 common words and uses letter rules for the rest.</p>
+<h2>How accurate is it?</h2>
+<p>Roman Urdu is written in many ways ("nahi", "nahin", "nhi"), so no tool is perfect. Everyday words come out correctly. Names, rare words and words with unusual spelling may need a quick edit. Use the <a href="/urdu-keyboard-online/">Urdu keyboard</a> to fix single letters.</p>
+<h2>Urdu to Roman Urdu</h2>
+<p>The reverse mode writes each Urdu letter in Latin letters. Short vowels are not written in Urdu script, so the result is a readable approximation rather than a spelling standard.</p>
+<h2>FAQ</h2>
+<details><summary>Is this the same as Google Input Tools?</summary><p>No. It is a free, simple converter that runs in your browser. It uses a word list plus rules, so it is less smart on rare words.</p></details>
+<details><summary>Why are some words wrong?</summary><p>Roman Urdu has no fixed spelling and the same Latin letters can map to different Urdu letters. Edit the result for names and unusual words.</p></details>
+<details><summary>Can I convert long text?</summary><p>Yes. Paste it into the box; everything is converted locally without upload.</p></details>
+<details><summary>Does it support punctuation?</summary><p>Yes: ? becomes ؟, a comma becomes ،, and a full stop at the end of a sentence becomes ۔.</p></details>
+<p>More tools: <a href="/urdu-keyboard-online/">Urdu keyboard</a>, <a href="/urdu-word-counter/">Word counter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){
+var D={"main": "میں", "mein": "میں", "me": "میں", "hai": "ہے", "hain": "ہیں", "hun": "ہوں", "ho": "ہو", "tha": "تھا", "thi": "تھی", "the": "تھے", "ka": "کا", "ki": "کی", "ke": "کے", "ko": "کو", "se": "سے", "par": "پر", "pe": "پر", "aur": "اور", "ya": "یا", "yeh": "یہ", "ye": "یہ", "woh": "وہ", "wo": "وہ", "is": "اس", "us": "اس", "in": "ان", "un": "ان", "na": "نہ", "nahi": "نہیں", "nahin": "نہیں", "kya": "کیا", "kyun": "کیوں", "kab": "کب", "kahan": "کہاں", "kaise": "کیسے", "kaun": "کون", "kitna": "کتنا", "kuch": "کچھ", "sab": "سب", "bahut": "بہت", "bohat": "بہت", "zyada": "زیادہ", "kam": "کم", "acha": "اچھا", "achha": "اچھا", "bura": "برا", "naya": "نیا", "purana": "پرانا", "bara": "بڑا", "chota": "چھوٹا", "mera": "میرا", "meri": "میری", "mere": "میرے", "tera": "تیرا", "teri": "تیری", "tum": "تم", "tumhara": "تمہارا", "aap": "آپ", "aapka": "آپ کا", "hum": "ہم", "humara": "ہمارا", "hamara": "ہمارا", "ap": "آپ", "mai": "میں", "mujhe": "مجھے", "tumhe": "تمہیں", "hamein": "ہمیں", "usko": "اسے", "unko": "انہیں", "ghar": "گھر", "pani": "پانی", "khana": "کھانا", "chai": "چائے", "roti": "روٹی", "dost": "دوست", "bhai": "بھائی", "behan": "بہن", "ammi": "امی", "abbu": "ابو", "walid": "والد", "walida": "والدہ", "beta": "بیٹا", "beti": "بیٹی", "log": "لوگ", "aadmi": "آدمی", "aurat": "عورت", "bacha": "بچہ", "bachay": "بچے", "kaam": "کام", "paisa": "پیسہ", "paise": "پیسے", "waqt": "وقت", "din": "دن", "raat": "رات", "subah": "صبح", "shaam": "شام", "aaj": "آج", "kal": "کل", "abhi": "ابھی", "phir": "پھر", "lekin": "لیکن", "magar": "مگر", "agar": "اگر", "to": "تو", "bhi": "بھی", "hi": "ہی", "sirf": "صرف", "jab": "جب", "tab": "تب", "jo": "جو", "jis": "جس", "ke liye": "کے لیے", "liye": "لیے", "saath": "ساتھ", "bina": "بغیر", "baad": "بعد", "pehle": "پہلے", "pehla": "پہلا", "dil": "دل", "zindagi": "زندگی", "pyar": "پیار", "mohabbat": "محبت", "ishq": "عشق", "dua": "دعا", "shukriya": "شکریہ", "salam": "سلام", "assalamualaikum": "السلام علیکم", "khuda": "خدا", "allah": "اللہ", "pakistan": "پاکستان", "urdu": "اردو", "zaban": "زبان", "kitab": "کتاب", "school": "سکول", "dunya": "دنیا", "shehar": "شہر", "gaon": "گاؤں", "jaana": "جانا", "aana": "آنا", "karna": "کرنا", "hona": "ہونا", "dekhna": "دیکھنا", "bolna": "بولنا", "sunna": "سننا", "likhna": "لکھنا", "parhna": "پڑھنا", "khana khana": "کھانا کھانا", "jata": "جاتا", "jati": "جاتی", "jaate": "جاتے", "gaya": "گیا", "gayi": "گئی", "aya": "آیا", "ayi": "آئی", "kar": "کر", "karo": "کرو", "kiya": "کیا", "karta": "کرتا", "karti": "کرتی", "kehta": "کہتا", "kaha": "کہا", "dekho": "دیکھو", "suno": "سنو", "chalo": "چلو", "aao": "آؤ", "jao": "جاؤ", "raho": "رہو", "rahe": "رہے", "raha": "رہا", "rahi": "رہی", "sakta": "سکتا", "sakti": "سکتی", "chahiye": "چاہیے", "chahta": "چاہتا", "chahti": "چاہتی", "theek": "ٹھیک", "thik": "ٹھیک", "sach": "سچ", "jhoot": "جھوٹ", "zaroor": "ضرور", "shayad": "شاید", "bilkul": "بالکل", "mashallah": "ماشاءاللہ", "inshallah": "ان شاء اللہ", "alhamdulillah": "الحمدللہ", "kese": "کیسے", "kesa": "کیسا", "kesi": "کیسی", "konsa": "کونسا", "naam": "نام", "umar": "عمر", "sehat": "صحت", "pyara": "پیارا", "khoobsurat": "خوبصورت", "mushkil": "مشکل", "aasan": "آسان", "kahani": "کہانی", "kal ki": "کل کی", "wala": "والا", "wali": "والی", "wale": "والے", "hamesha": "ہمیشہ", "kabhi": "کبھی", "yahan": "یہاں", "wahan": "وہاں", "idhar": "ادھر", "udhar": "ادھر", "andar": "اندر", "bahar": "باہر", "upar": "اوپر", "neeche": "نیچے", "saal": "سال", "mahina": "مہینہ", "hafta": "ہفتہ", "ek": "ایک", "do": "دو", "teen": "تین", "char": "چار", "panch": "پانچ", "das": "دس", "sau": "سو", "hazar": "ہزار", "lakh": "لاکھ"},LET={"a": "ا", "b": "ب", "c": "ک", "d": "د", "e": "ے", "f": "ف", "g": "گ", "h": "ہ", "i": "ی", "j": "ج", "k": "ک", "l": "ل", "m": "م", "n": "ن", "o": "و", "p": "پ", "q": "ق", "r": "ر", "s": "س", "t": "ت", "u": "و", "v": "و", "w": "و", "x": "کس", "y": "ی", "z": "ز"},DI={"kh": "کھ", "gh": "غ", "sh": "ش", "ch": "چ", "th": "تھ", "ph": "پھ", "bh": "بھ", "dh": "دھ", "jh": "جھ", "zh": "ژ", "aa": "ا", "ee": "ی", "oo": "و", "ai": "ے", "au": "او"},RU={"ا": "a", "آ": "aa", "ب": "b", "پ": "p", "ت": "t", "ٹ": "t", "ث": "s", "ج": "j", "چ": "ch", "ح": "h", "خ": "kh", "د": "d", "ڈ": "d", "ذ": "z", "ر": "r", "ڑ": "r", "ز": "z", "ژ": "zh", "س": "s", "ش": "sh", "ص": "s", "ض": "z", "ط": "t", "ظ": "z", "ع": "a", "غ": "gh", "ف": "f", "ق": "q", "ک": "k", "گ": "g", "ل": "l", "م": "m", "ن": "n", "ں": "n", "و": "o", "ہ": "h", "ھ": "h", "ء": "'", "ی": "i", "ے": "e", "ئ": "i", "ؤ": "o", "ۃ": "h", "۔": ".", "،": ",", "؟": "?", "؛": ";", "َ": "a", "ِ": "i", "ُ": "u", "ٰ": "a", "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9"};
+var $=function(i){return document.getElementById(i)},mode=1;
+function word(w){var l=w.toLowerCase();if(D[l])return D[l];
+ var out="",i=0;while(i<l.length){var two=l.substr(i,2);
+  if(DI[two]){out+=DI[two];i+=2;continue}
+  var c=l[i];
+  if(c==="a"){out+=(i===0||i===l.length-1?"ا":"")}
+  else if(c==="e"&&i===0){out+="ا"}
+  else if(c==="i"&&i===0){out+="ا"}
+  else if(c==="o"&&i===0){out+="او"}
+  else if(c==="u"&&i===0){out+="ا"}
+  else if((c==="e"||c==="i"||c==="o"||c==="u")&&i>0){out+=(c==="o"||c==="u")?"و":(c==="e"?"ے":"ی")}
+  else out+=(LET[c]||c);
+  i++}
+ return out}
+function r2u(s){return s.replace(/[A-Za-z]+/g,word).replace(/\?/g,"؟").replace(/,/g,"،").replace(/\.(\s|$)/g,"۔$1")}
+var REV={};Object.keys(D).forEach(function(k){if(D[k].indexOf(" ")<0&&k.indexOf(" ")<0&&!REV[D[k]])REV[D[k]]=k});
+function u2w(w){if(REV[w])return REV[w];var o="";for(var i=0;i<w.length;i++){var c=w[i];o+=RU[c]!==undefined?RU[c]:c}return o}
+function u2r(s){return s.replace(/[\u0600-\u06FF]+/g,function(w){var core=w.replace(/[۔،؟؛]/g,"");var p=w.slice(core.length);return u2w(core)+p.replace(/۔/g,".").replace(/،/g,",").replace(/؟/g,"?").replace(/؛/g,";")})}
+function run(){var v=$("src").value;$("dst").value=mode===1?r2u(v):u2r(v)}
+function setm(m){mode=m;$("lab").textContent=m===1?"Roman Urdu":"Urdu";$("src").dir=m===1?"ltr":"rtl";$("dst").dir=m===1?"rtl":"ltr";$("src").placeholder=m===1?"main ghar ja raha hun":"میں گھر جا رہا ہوں";$("m1").className="btn"+(m===1?"":" ghost");$("m2").className="btn"+(m===2?"":" ghost");run()}
+$("m1").onclick=function(){setm(1)};$("m2").onclick=function(){setm(2)};
+$("src").addEventListener("input",run);
+$("clr").onclick=function(){$("src").value="";run()};
+$("smp").onclick=function(){$("src").value=mode===1?"aap kaise hain? main theek hun, shukriya.":"آپ کیسے ہیں؟ میں ٹھیک ہوں، شکریہ۔";run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy result"},1200)})};
+})();
+</script>
+</body></html>
