@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Appointment Reminder Generator: Bulk Message Links</title>
+<meta name="description" content="Paste names, phone numbers and times to create personalised WhatsApp reminder links for clinics, salons and tutors. No API needed.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/whatsapp-reminder-message-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WhatsApp Appointment Reminder Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/whatsapp-reminder-message-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it send messages automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. You open each link and press send."}}, {"@type": "Question", "name": "Which number formats work?", "acceptedAnswer": {"@type": "Answer", "text": "03001234567 or 923001234567."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>WhatsApp Appointment Reminder Generator</h1>
+<p class="lead">One personalised reminder link per customer.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div style="grid-column:1/-1"><label class="f" for="tpl">Message template</label><textarea class="io" id="tpl" style="min-height:110px">Assalam o Alaikum {name}, this is a reminder of your appointment at {time}. Please reply to confirm.</textarea></div><div style="grid-column:1/-1"><label class="f" for="list">Customers (name, phone, time per line)</label><textarea class="io" id="list" style="min-height:110px">Ali, 03001234567, 5:00 PM
+Sara, 03111234567, 6:30 PM</textarea></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:220px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Reminders without the WhatsApp API</h2><p>Enter your message with {name} and {time}, then one customer per line: name, phone, time. The tool creates a link for each; open it and press send. Pakistani numbers starting with 0 are converted to 92 automatically. Sending is manual, which keeps it simple and within WhatsApp's rules.</p>
+<h2>FAQ</h2>
+<details><summary>Does it send messages automatically?</summary><p>No. You open each link and press send.</p></details>
+<details><summary>Which number formats work?</summary><p>03001234567 or 923001234567.</p></details>
+<p>More tools: <a href="/whatsapp-link-generator/">WhatsApp link generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["tpl", "list"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var o=[];v.list.split("\n").forEach(function(l){var p=l.split(",").map(function(x){return x.trim()});if(p.length<2||!wa(p[1]))return;var m=v.tpl.replace(/\{name\}/g,p[0]).replace(/\{time\}/g,p[2]||"");o.push(p[0]+": https://wa.me/"+wa(p[1])+"?text="+encodeURIComponent(m))});return o.length?o.join("\n"):"Add lines like: Name, 0300..., 5:00 PM"})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

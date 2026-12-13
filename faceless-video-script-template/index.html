@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faceless Video Script Template Generator: Hook, Points, Outro</title>
+<meta name="description" content="Build a structured script for a faceless or voice-over video from a topic: hook, intro, main points with timings and a call to action.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/faceless-video-script-template/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Video Script Template Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/faceless-video-script-template/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it write the narration?", "acceptedAnswer": {"@type": "Answer", "text": "No. It gives the structure and timings to fill in."}}, {"@type": "Question", "name": "What length works best?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the audience; test different lengths and watch your retention data."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Video Script Template Generator</h1>
+<p class="lead">Structure for a voice-over or faceless video.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="topic">Topic</label><input class="t" id="topic" value="how to save money every month"></div><div><label class="f" for="pts">Main points (3-7)</label><input class="t" type="number" step="any" id="pts" value="4"></div><div><label class="f" for="mins">Video length (minutes)</label><input class="t" type="number" step="any" id="mins" value="5"></div><div><label class="f" for="cta">Call to action</label><input class="t" id="cta" value="Subscribe for more"></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:320px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>A script skeleton you can fill in</h2><p>Videos hold attention when they open with a clear hook, promise a result and move through short points. Enter the topic, number of points and length to get a timed outline. Write the narration in your own words under each heading.</p>
+<h2>FAQ</h2>
+<details><summary>Does it write the narration?</summary><p>No. It gives the structure and timings to fill in.</p></details>
+<details><summary>What length works best?</summary><p>It depends on the audience; test different lengths and watch your retention data.</p></details>
+<p>More tools: <a href="/youtube-title-idea-generator/">YouTube title ideas</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["topic", "pts", "mins", "cta"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var t=v.topic.trim()||"your topic",n=Math.min(7,Math.max(3,Math.round(v.pts)||4)),m=Math.max(1,v.mins),tot=m*60,hook=15,intro=Math.round(tot*0.08),outro=Math.round(tot*0.08),per=Math.round((tot-hook-intro-outro)/n),cur=0;function ts(s){return Math.floor(s/60)+":"+("0"+Math.round(s%60)).slice(-2)}var o=[];function add(a,b,c){o.push("["+ts(cur)+"] "+a+"\n"+b+"\n");cur+=c}add("HOOK (about 15 seconds)","State the problem or a surprising fact about "+t+". Promise what the viewer will get by the end.",hook);add("INTRO","Who this is for, why "+t+" matters now, and a quick preview of the "+n+" points.",intro);for(var i=1;i<=n;i++)add("POINT "+i+" (about "+per+" seconds)","Say the point in one sentence. Give an example or a number. Say what to do about it. Visual idea: B-roll, text on screen or a simple graphic.",per);add("OUTRO","Recap the "+n+" points in one line each. "+v.cta+". Point to the next video.",outro);return "SCRIPT PLAN: "+t+" ("+m+" min)\n\n"+o.join("\n")})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

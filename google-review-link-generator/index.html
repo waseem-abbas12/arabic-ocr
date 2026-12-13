@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Review Link Generator: Direct Link and WhatsApp Message</title>
+<meta name="description" content="Create the direct Google review link from your Place ID and get ready-to-send request messages in English or Roman Urdu.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/google-review-link-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Google Review Link Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/google-review-link-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I find my Place ID?", "acceptedAnswer": {"@type": "Answer", "text": "Search for Google's Place ID Finder, type your business name and copy the ID that starts with ChIJ."}}, {"@type": "Question", "name": "Will the link always work?", "acceptedAnswer": {"@type": "Answer", "text": "It uses Google's standard write-review URL format. Test it on your own phone first."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Google Review Link Generator</h1>
+<p class="lead">Make a review link and a message to send customers.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="pid">Google Place ID</label><input class="t" id="pid" value="ChIJxxxxxxxxxxxxxxxx"></div><div><label class="f" for="biz">Business name</label><input class="t" id="biz" value="Your Business"></div><div><label class="f" for="lang">Language</label><select class="t" id="lang"><option>English</option><option>Roman Urdu</option></select></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:180px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Get more Google reviews</h2><p>Paste your business's Place ID to build the direct link that opens the review box. Find the Place ID with Google's free Place ID Finder. Send the message by WhatsApp or SMS right after a job is done, when the customer is happiest. Never offer money or gifts for reviews or ask only happy customers, which breaks Google's rules.</p>
+<h2>FAQ</h2>
+<details><summary>Where do I find my Place ID?</summary><p>Search for Google&#x27;s Place ID Finder, type your business name and copy the ID that starts with ChIJ.</p></details>
+<details><summary>Will the link always work?</summary><p>It uses Google&#x27;s standard write-review URL format. Test it on your own phone first.</p></details>
+<p>More tools: <a href="/whatsapp-link-generator/">WhatsApp link generator</a>, <a href="/qr-code-generator/">QR code generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["pid", "biz", "lang"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var l="https://search.google.com/local/writereview?placeid="+encodeURIComponent(v.pid.trim());var m=v.lang==="English"?"Hi! Thank you for choosing "+v.biz+". If you were happy with our service, would you leave us a quick Google review? It takes under a minute: "+l:"Assalam o Alaikum! "+v.biz+" ko chunne ka shukriya. Agar aap hamari service se khush hain to is link par ek chhota sa Google review zaroor likhein: "+l;return "Review link:\n"+l+"\n\nMessage to send:\n"+m+"\n\nWhatsApp share link:\nhttps://wa.me/?text="+encodeURIComponent(m)})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

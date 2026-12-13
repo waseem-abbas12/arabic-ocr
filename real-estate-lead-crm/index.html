@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Estate Lead Follow-Up CRM: Free Lead Tracker with WhatsApp Links</title>
+<meta name="description" content="Track property leads with phone, budget, stage and next follow-up date. WhatsApp links and CSV export. Saved in your browser. Free.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/real-estate-lead-crm/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Real Estate Lead Follow-Up Tracker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/real-estate-lead-crm/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can my team share it?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is stored in one browser. Share a CSV export if needed."}}, {"@type": "Question", "name": "Does it send reminders?", "acceptedAnswer": {"@type": "Answer", "text": "No. Open the page and check the due list."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Real Estate Lead Follow-Up Tracker</h1>
+<p class="lead">Never forget a follow-up: leads, stage and next call date.</p></section>
+<section class="tool">
+<div id="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px"></div>
+<div class="row" id="par" style="margin:8px 0"></div>
+<div class="row"><button class="btn" id="add">Add</button><button class="btn ghost" id="csv">Download CSV</button><button class="btn ghost" id="clr">Delete all</button></div>
+<div id="sum" class="note" style="margin:10px 0"></div>
+<div style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Saved only in this browser on this device. Download the CSV to keep a backup; clearing browser data deletes the list.</p>
+</section>
+<section class="prose">
+<h2>A light CRM for property dealers</h2><p>Add each lead with phone number, interest, budget, stage and the date of the next follow-up. The summary lists follow-ups that are due today or overdue, and the phone number becomes a WhatsApp link. It is a simple personal tracker, not a multi-user CRM.</p>
+<h2>FAQ</h2>
+<details><summary>Can my team share it?</summary><p>No. It is stored in one browser. Share a CSV export if needed.</p></details>
+<details><summary>Does it send reminders?</summary><p>No. Open the page and check the due list.</p></details>
+<p>More tools: <a href="/whatsapp-link-generator/">WhatsApp link generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function ld(k,d){try{var x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}}
+function f(n,d){return (+n||0).toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var KEY="wt_re_crm",F=[["name", "Lead name", "text"], ["phone", "Phone", "phone"], ["property", "Property / interest", "text"], ["budget", "Budget (PKR)", "number"], ["stage", "Stage", "select", ["New", "Contacted", "Visit planned", "Negotiation", "Won", "Lost"]], ["follow", "Next follow-up", "date"], ["note", "Note", "text"]],CALCS=[],ACT=[],PAR=[],R=ld(KEY,[]);
+function today(){var d=new Date(),m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function P(){var o={};PAR.forEach(function(p){o[p[0]]=parseFloat($("p_"+p[0]).value)||0});return o}
+var fr=$("frm");F.forEach(function(x){var d=document.createElement("div");var l=document.createElement("label");l.className="f";l.textContent=x[1];var e;
+ if(x[2]==="select"){e=document.createElement("select");x[3].forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;e.appendChild(op)})}
+ else{e=document.createElement("input");e.type=x[2]==="number"?"number":x[2]==="date"?"date":"text";if(x[2]==="number")e.step="any";if(x[2]==="date")e.value=today()}
+ e.className="t";e.id="f_"+x[0];d.append(l,e);fr.appendChild(d)});
+var pr=$("par");PAR.forEach(function(p){var l=document.createElement("label");l.className="opt";l.textContent=p[1]+" ";var e=document.createElement("input");e.className="t";e.type="number";e.step="any";e.id="p_"+p[0];e.value=p[2];e.style.width="90px";e.oninput=draw;l.appendChild(e);pr.appendChild(l)});
+function draw(){var t=$("tb");t.innerHTML="";var h=document.createElement("tr");F.forEach(function(x){var th=document.createElement("th");th.textContent=x[1];th.align="left";h.appendChild(th)});CALCS.forEach(function(c){var th=document.createElement("th");th.textContent=c[0];h.appendChild(th)});h.appendChild(document.createElement("th"));$("th").innerHTML="";$("th").appendChild(h);
+ var pp=P();R.forEach(function(r,i){var tr=document.createElement("tr");tr.style.borderTop="1px solid var(--line)";F.forEach(function(x){var td=document.createElement("td");td.style.padding="5px";var v=r[x[0]];
+  if(x[2]==="select"){var s=document.createElement("select");s.className="t";x[3].forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;if(o===v)op.selected=true;s.appendChild(op)});s.onchange=function(){r[x[0]]=s.value;sv(KEY,R);draw()};td.appendChild(s)}
+  else if(x[2]==="phone"){td.appendChild(document.createTextNode((v||"")+" "));if(wa(v)){var a=document.createElement("a");a.href="https://wa.me/"+wa(v);a.target="_blank";a.rel="noopener";a.textContent="WhatsApp";td.appendChild(a)}}
+  else td.textContent=x[2]==="number"?f(v):(v||"");tr.appendChild(td)});
+  CALCS.forEach(function(c){var td=document.createElement("td");td.align="right";td.style.padding="5px";td.textContent=f((new Function("r","P","return "+c[1]))(r,pp));tr.appendChild(td)});
+  var td=document.createElement("td");td.style.whiteSpace="nowrap";ACT.forEach(function(a){var b=document.createElement("button");b.className="btn ghost";b.textContent=a[0];b.onclick=function(){(new Function("r",a[1]))(r);sv(KEY,R);draw()};td.appendChild(b)});
+  var x=document.createElement("button");x.className="btn ghost";x.textContent="x";x.onclick=function(){R.splice(i,1);sv(KEY,R);draw()};td.appendChild(x);tr.appendChild(td);t.appendChild(tr)});
+ $("sum").innerHTML=(new Function("R","P","esc","f","today","return ("+"function(R,P,esc,f,today){var c={},due=[];var t=today();R.forEach(function(r){c[r.stage]=(c[r.stage]||0)+1;if(r.stage!==\"Won\"&&r.stage!==\"Lost\"&&r.follow&&r.follow<=t)due.push(r.name+\" (\"+r.follow+\")\")});var h=\"<b>Pipeline:</b> \"+Object.keys(c).map(function(k){return esc(k)+\" \"+c[k]}).join(\" &middot; \");return h+\"<br><b>Follow-ups due today or overdue (\"+due.length+\"):</b> \"+(due.length?due.map(esc).join(\", \"):\"none\")}"+")(R,P,esc,f,today)"))(R,pp,esc,f,today)}
+$("add").onclick=function(){var r={};var ok=false;F.forEach(function(x){var e=$("f_"+x[0]);var v=e.value;if(x[2]==="number")v=parseFloat(v)||0;r[x[0]]=v;if(x[2]!=="date"&&x[2]!=="select"&&String(v).trim()!==""&&v!==0)ok=true});if(!ok)return;(new Function("r",""))(r);R.push(r);sv(KEY,R);F.forEach(function(x){if(x[2]==="text"||x[2]==="phone"||x[2]==="number")$("f_"+x[0]).value=""});draw()};
+$("csv").onclick=function(){var q=function(s){return '"'+String(s===undefined?"":s).replace(/"/g,'""')+'"'};var L=[F.map(function(x){return q(x[1])}).join(",")];R.forEach(function(r){L.push(F.map(function(x){return q(r[x[0]])}).join(","))});var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download=KEY+".csv";document.body.appendChild(a);a.click();a.remove()};
+$("clr").onclick=function(){if(confirm("Delete all rows?")){R=[];sv(KEY,R);draw()}};draw();})();
+</script>
+</body></html>

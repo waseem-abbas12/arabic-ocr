@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Order Form Generator: Embed Code for Your Website</title>
+<meta name="description" content="Make a simple order or enquiry form that sends the filled answers to your WhatsApp number. Copy-paste HTML, no backend needed.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/whatsapp-order-form-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WhatsApp Order Form Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/whatsapp-order-form-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I get notified automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Only when the customer sends the WhatsApp message."}}, {"@type": "Question", "name": "Does it work on any website?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, anywhere you can paste HTML."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>WhatsApp Order Form Generator</h1>
+<p class="lead">Create a form that opens WhatsApp with the customer's answers.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="title">Form title</label><input class="t" id="title" value="Place your order"></div><div><label class="f" for="num">Your WhatsApp number (with country code)</label><input class="t" id="num" value="923001234567"></div><div style="grid-column:1/-1"><label class="f" for="qs">Questions (one per line)</label><textarea class="io" id="qs" style="min-height:110px">Name
+Phone
+Product and quantity
+Delivery address</textarea></div><div><label class="f" for="btn">Button text</label><input class="t" id="btn" value="Send order on WhatsApp"></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:260px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>An order form without a server</h2><p>List the questions, enter your WhatsApp number with country code and copy the generated HTML into your page. When a customer submits, WhatsApp opens with their answers ready to send to you. Nothing is stored on a server, so the customer must press send in WhatsApp.</p><h2>Limits</h2><p>You do not get a database of orders and cannot confirm that the message was sent. For high volume use a proper form backend or the WhatsApp Business API.</p>
+<h2>FAQ</h2>
+<details><summary>Do I get notified automatically?</summary><p>Only when the customer sends the WhatsApp message.</p></details>
+<details><summary>Does it work on any website?</summary><p>Yes, anywhere you can paste HTML.</p></details>
+<p>More tools: <a href="/whatsapp-link-generator/">WhatsApp link generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["title", "num", "qs", "btn"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var q=v.qs.split("\n").map(function(x){return x.trim()}).filter(Boolean);var e=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")};var num=v.num.replace(/\D/g,"");var h='<form id="wtf" style="max-width:420px;font:15px system-ui,sans-serif"><h3>'+e(v.title)+'</h3>';q.forEach(function(x,i){h+='<p><label>'+e(x)+'<br><input name="q'+i+'" required style="width:100%;padding:8px;box-sizing:border-box"></label></p>'});h+='<button type="submit" style="padding:10px 16px;background:#25d366;color:#fff;border:0;border-radius:6px;cursor:pointer">'+e(v.btn)+'</button></form>\n<script>document.getElementById("wtf").addEventListener("submit",function(ev){ev.preventDefault();var L=[];var Q='+JSON.stringify(q).replace(/</g,"\\u003c")+';Q.forEach(function(x,i){L.push(x+": "+ev.target.elements["q"+i].value)});window.open("https://wa.me/'+num+'?text="+encodeURIComponent(L.join("\\n")),"_blank")});<\/script>';return h})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

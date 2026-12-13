@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Title Idea Generator: 12 Title Patterns for Any Topic</title>
+<meta name="description" content="Turn a topic into 12 YouTube title ideas using proven patterns, in English or Roman Urdu. Free, template-based.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/youtube-title-idea-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Title Idea Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/youtube-title-idea-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it check search volume?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use a keyword tool for demand."}}, {"@type": "Question", "name": "Is it AI?", "acceptedAnswer": {"@type": "Answer", "text": "No, it fills templates."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>YouTube Title Idea Generator</h1>
+<p class="lead">Title patterns for your topic.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="topic">Video topic</label><input class="t" id="topic" value="start a small business"></div><div><label class="f" for="n">Number for list titles</label><input class="t" type="number" step="any" id="n" value="7"></div><div><label class="f" for="lang">Language</label><select class="t" id="lang"><option>English</option><option>Roman Urdu</option></select></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:180px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Title ideas from patterns</h2><p>Enter your topic and number to see twelve title patterns that creators commonly use: lists, how-tos, mistakes, challenges and guides. Each shows its length. Pick one, make it specific and honest, and match your thumbnail. Titles must reflect what the video really delivers.</p>
+<h2>FAQ</h2>
+<details><summary>Does it check search volume?</summary><p>No. Use a keyword tool for demand.</p></details>
+<details><summary>Is it AI?</summary><p>No, it fills templates.</p></details>
+<p>More tools: <a href="/character-counter/">Character counter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["topic", "n", "lang"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var t=v.topic.trim()||"your topic",n=Math.max(2,Math.round(v.n)||5);var en=v.lang==="English";var L=en?[n+" Ways to "+t,"How to "+t+" (Step by Step)","The Truth About "+t,"Beginner's Guide: "+t,n+" Mistakes to Avoid When You "+t,"I Tried to "+t+" for 30 Days","Why Most People Fail to "+t,"Stop Doing This If You Want to "+t,"The Easiest Way to "+t,"Everything You Need to Know to "+t,t+": Complete Guide for 2026","What Nobody Tells You About "+t]:[t+" ke "+n+" tareeqe","Step by Step: "+t+" kaise karein","Sachai: "+t,"Beginners ke liye "+t+" ki guide",n+" ghaltiyan jo "+t+" mein log karte hain","30 din tak "+t+" ki koshish ki, nateeja dekhein","Aksar log "+t+" mein kyun fail hote hain","Ye kaam band karein agar "+t+" chahte hain","Sab se aasan tareeqa: "+t,t+" ke baare mein sab kuch","Mukammal guide: "+t,"Wo baatein jo koi "+t+" ke baare mein nahi batata"];return L.map(function(x,i){return (i+1)+". "+x+"  ("+x.length+" chars)"}).join("\n")+"\n\nTip: keep titles near 60 characters so they are not cut off in search results."})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Media Caption and Hashtag Generator (English and Roman Urdu)</title>
+<meta name="description" content="Generate caption ideas and hashtags for your post from a topic, tone and call to action. Template-based, works instantly, no AI account needed.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/social-caption-hashtag-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Social Caption and Hashtag Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/social-caption-hashtag-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses fixed templates, so results are simple but instant and free."}}, {"@type": "Question", "name": "Can I get Urdu script?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Roman Urdu is supported; convert with the <a href='/roman-urdu-to-urdu/'>Roman Urdu converter</a>."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Social Caption and Hashtag Generator</h1>
+<p class="lead">Caption ideas and hashtags from a topic.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="topic">Topic or product</label><input class="t" id="topic" value="wooden dining table"></div><div><label class="f" for="biz">Business name</label><input class="t" id="biz" value="Your Business"></div><div><label class="f" for="tone">Tone</label><select class="t" id="tone"><option>Friendly</option><option>Professional</option><option>Urgent</option></select></div><div><label class="f" for="lang">Language</label><select class="t" id="lang"><option>English</option><option>Roman Urdu</option></select></div><div><label class="f" for="cta">Call to action</label><input class="t" id="cta" value="DM us to order"></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:180px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Fast caption ideas</h2><p>Enter your topic, business name, tone and call to action to get three caption variations and a set of hashtags. This tool fills ready-made templates; it does not use AI, so edit the captions to sound like you. Mix 5-10 relevant hashtags rather than dozens.</p>
+<h2>FAQ</h2>
+<details><summary>Is this AI?</summary><p>No. It uses fixed templates, so results are simple but instant and free.</p></details>
+<details><summary>Can I get Urdu script?</summary><p>Not yet. Roman Urdu is supported; convert with the &lt;a href=&#x27;/roman-urdu-to-urdu/&#x27;&gt;Roman Urdu converter&lt;/a&gt;.</p></details>
+<p>More tools: <a href="/roman-urdu-to-urdu/">Roman Urdu converter</a>, <a href="/whatsapp-link-generator/">WhatsApp link</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["topic", "biz", "tone", "lang", "cta"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var t=v.topic.trim()||"our product",b=v.biz,c=v.cta,en=v.lang==="English";var T={Friendly:en?["Say hello to "+t+"!","We love "+t+" and we think you will too.","Little things make big days: "+t+"."]:["Milye "+t+" se!","Hamein "+t+" bohat pasand hai, aap ko bhi pasand aaye gi.","Chhoti cheezein, bari khushi: "+t+"."],Professional:en?["Introducing "+t+" from "+b+".","Quality you can rely on: "+t+".","Built with care and attention to detail: "+t+"."]:[b+" ki taraf se "+t+" pesh hai.","Aitmaad ke saath maayari "+t+".","Tafseel aur mehnat se bana "+t+"."],Urgent:en?["Limited stock: "+t+"!","Don't miss out on "+t+".","Only a few left: "+t+"."]:["Mehdood stock: "+t+"!","Moka na ganwayein: "+t+".","Sirf chand baqi hain: "+t+"."]}[v.tone];var out=T.map(function(x,i){return (i+1)+". "+x+" "+c+" - "+b});var w=t.toLowerCase().replace(/[^a-z0-9\s]/g,"").split(/\s+/).filter(Boolean);var tags=w.map(function(x){return "#"+x}).concat(["#"+w.join(""),"#"+b.toLowerCase().replace(/[^a-z0-9]/g,""),"#pakistan","#smallbusiness","#shoplocal"]).filter(function(x,i,a){return x.length>1&&a.indexOf(x)===i});return out.join("\n\n")+"\n\nHashtags:\n"+tags.join(" ")})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRT Subtitle Maker: Turn Text Lines into a Timed .srt File</title>
+<meta name="description" content="Convert a script with one subtitle per line into an SRT file with automatic timing. Works for Urdu, Arabic and English. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/srt-subtitle-maker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SRT Subtitle Maker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/srt-subtitle-maker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it listen to my audio?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not transcribe audio. You provide the text."}}, {"@type": "Question", "name": "How do I save the file?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the output into a text editor and save as .srt with UTF-8 encoding."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>SRT Subtitle Maker</h1>
+<p class="lead">Make an .srt file from plain text lines.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div style="grid-column:1/-1"><label class="f" for="txt">Subtitle lines (one per line)</label><textarea class="io" id="txt" style="min-height:110px">Welcome to our channel
+Today we learn something new
+لنک نیچے دیا گیا ہے</textarea></div><div><label class="f" for="sec">Seconds per line</label><input class="t" type="number" step="any" id="sec" value="2.5"></div><div><label class="f" for="gap">Gap between lines (seconds)</label><input class="t" type="number" step="any" id="gap" value="0.2"></div><div><label class="f" for="st">Start at (seconds)</label><input class="t" type="number" step="any" id="st" value="0"></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:220px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Make SRT subtitles from text</h2><p>Type or paste one subtitle per line, set how long each stays on screen and copy the result into a file named something.srt. Timing is even for every line, so adjust the seconds to your speech speed; for exact sync edit the times in a subtitle editor. It supports Urdu and Arabic text, since the file is saved as UTF-8.</p>
+<h2>FAQ</h2>
+<details><summary>Does it listen to my audio?</summary><p>No. It does not transcribe audio. You provide the text.</p></details>
+<details><summary>How do I save the file?</summary><p>Copy the output into a text editor and save as .srt with UTF-8 encoding.</p></details>
+<p>More tools: <a href="/urdu-keyboard-online/">Urdu keyboard</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["txt", "sec", "gap", "st"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var L=v.txt.split("\n").map(function(x){return x.trim()}).filter(Boolean),t=Math.max(0,v.st),d=Math.max(0.5,v.sec),g=Math.max(0,v.gap);function T(s){var ms=Math.round(s*1000),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),x=Math.floor(ms%60000/1000),y=ms%1000;function z(n,k){return ("000"+n).slice(-k)}return z(h,2)+":"+z(m,2)+":"+z(x,2)+","+z(y,3)}var o=[];L.forEach(function(l,i){o.push((i+1)+"\n"+T(t)+" --> "+T(t+d)+"\n"+l+"\n");t+=d+g});return o.join("\n")})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>
