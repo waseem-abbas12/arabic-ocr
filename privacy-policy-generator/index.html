@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Privacy Policy &amp; Cookie Notice Generator (Starter Template)</title>
+<meta name="description" content="Generate a starter privacy policy and cookie notice for your website in minutes. Pick what your site does (forms, analytics, ads, payments), copy the text or HTML. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/privacy-policy-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Privacy Policy & Cookie Notice Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://arabic-ocr.waseemabbas.online/privacy-policy-generator/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this privacy policy legally valid?","acceptedAnswer":{"@type":"Answer","text":"It is a starter template based on the answers you give. It is not legal advice and laws differ by country, so have a qualified lawyer review it if your site handles sensitive data or serves regulated regions."}},
+{"@type":"Question","name":"Does my website need a privacy policy?","acceptedAnswer":{"@type":"Answer","text":"If your site collects any personal data, for example through contact forms, accounts, analytics or advertising, most privacy laws and most ad and analytics providers expect you to publish one."}},
+{"@type":"Question","name":"Is my information uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The text is generated in your browser and nothing you type is sent to a server."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Privacy Policy &amp; Cookie Notice Generator</h1>
+<p class="lead">Answer a few questions about your website and get a starter privacy policy and cookie notice to copy.</p></section>
+<section class="tool">
+<label class="f" for="name">Website or business name</label><input class="t" id="name" placeholder="Example Studio">
+<label class="f" for="url">Website address</label><input class="t" id="url" placeholder="https://example.com">
+<label class="f" for="email">Contact email</label><input class="t" id="email" placeholder="privacy@example.com">
+<label class="f" for="country">Country or region (optional)</label><input class="t" id="country" placeholder="Pakistan">
+<p class="f" style="margin:14px 0 4px;font-weight:600">What does your website do?</p>
+<label class="opt"><input type="checkbox" id="fForm" checked> Contact or enquiry forms (name, email, message)</label><br>
+<label class="opt"><input type="checkbox" id="fAcc"> User accounts or sign-in</label><br>
+<label class="opt"><input type="checkbox" id="fNews"> Email newsletter</label><br>
+<label class="opt"><input type="checkbox" id="fAna" checked> Analytics (for example Google Analytics)</label><br>
+<label class="opt"><input type="checkbox" id="fAds"> Advertising (for example Google AdSense)</label><br>
+<label class="opt"><input type="checkbox" id="fPay"> Payments through a payment provider</label><br>
+<label class="opt"><input type="checkbox" id="fLinks" checked> Links to other websites</label><br>
+<div class="row"><button class="btn" id="gen">Generate</button><button class="btn ghost" id="copyP">Copy policy</button><button class="btn ghost" id="copyC">Copy cookie notice</button><button class="btn ghost" id="copyB">Copy cookie banner HTML</button></div>
+<label class="f">Privacy policy</label><pre class="out" id="pol" dir="auto"></pre>
+<label class="f">Cookie notice</label><pre class="out" id="cok" dir="auto"></pre>
+<label class="f">Cookie banner (HTML + JavaScript)</label><pre class="out" id="ban"></pre>
+<p class="note"><b>Starter template, not legal advice.</b> Laws differ by country. Review the text, correct anything that does not match your site, and consult a lawyer if you handle sensitive data. Nothing you type here is uploaded.</p>
+</section>
+<section class="prose">
+<h2>What you get</h2>
+<ul><li>A privacy policy that only includes the sections your site needs.</li><li>A cookie notice that matches your analytics and advertising choices.</li><li>A small cookie banner you can paste into your page. It stores the visitor's choice in the browser.</li></ul>
+<h2>Before you publish</h2>
+<p>Check that every statement is true for your site. If you use analytics or ads, your provider may also require you to ask for consent before loading them. A banner that only displays a message does not block scripts by itself, so load analytics and ad scripts only after consent.</p>
+<h2>FAQ</h2>
+<details><summary>Is the result legally valid?</summary><p>It is a starting template, not legal advice. Have it reviewed if your site handles sensitive data or serves regulated regions.</p></details>
+<details><summary>Does my site need a privacy policy?</summary><p>If you collect any personal data, such as through forms, accounts, analytics or ads, you should publish one.</p></details>
+<details><summary>Is my information uploaded?</summary><p>No. It is generated in your browser.</p></details>
+<p>More tools: <a href="/arabic-ocr/">Arabic OCR</a>, <a href="/urdu-word-counter/">word counter</a>.</p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function v(i){return $(i).value.trim()}
+function on(i){return $(i).checked}
+function gen(){
+  var n=v('name')||'[Your website name]',u=v('url')||'[your website address]',e=v('email')||'[your contact email]',c=v('country');
+  var d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  var p=[];
+  p.push('PRIVACY POLICY\nLast updated: '+d+'\n');
+  p.push(n+' ('+u+') respects your privacy. This policy explains what information we collect, how we use it and the choices you have.\n');
+  p.push('1. INFORMATION WE COLLECT');
+  var coll=[];
+  if(on('fForm'))coll.push('- Information you send us through forms, such as your name, email address and message.');
+  if(on('fAcc'))coll.push('- Account information, such as your name, email address and password (stored in protected form).');
+  if(on('fNews'))coll.push('- Your email address if you subscribe to our newsletter.');
+  if(on('fPay'))coll.push('- Payment details are handled by our payment provider. We do not store full card numbers.');
+  if(on('fAna'))coll.push('- Usage data, such as pages visited, device and browser type, and approximate location, collected with analytics tools.');
+  if(on('fAds'))coll.push('- Advertising identifiers and cookies used by advertising partners to show ads.');
+  coll.push('- Basic technical data your browser sends automatically, such as IP address and request time.');
+  p.push(coll.join('\n')+'\n');
+  p.push('2. HOW WE USE INFORMATION');
+  var use=['- To operate, maintain and improve the website.'];
+  if(on('fForm'))use.push('- To reply to your messages and enquiries.');
+  if(on('fAcc'))use.push('- To create and manage your account.');
+  if(on('fNews'))use.push('- To send newsletters, which you can unsubscribe from at any time.');
+  if(on('fAna'))use.push('- To understand how visitors use the site.');
+  if(on('fAds'))use.push('- To show and measure advertising.');
+  use.push('- To protect the site and meet legal obligations.');
+  p.push(use.join('\n')+'\n');
+  p.push('3. COOKIES\nWe use cookies and similar technologies. See our Cookie Notice for details and how to control them.\n');
+  var third=[];
+  if(on('fAna'))third.push('analytics providers');
+  if(on('fAds'))third.push('advertising partners');
+  if(on('fPay'))third.push('payment providers');
+  if(on('fNews'))third.push('email service providers');
+  p.push('4. SHARING INFORMATION\nWe do not sell your personal information.'+(third.length?' We may share information with service providers that help us run the website, such as '+third.join(', ')+', only as needed to provide their services.':'')+' We may disclose information if required by law.\n');
+  if(on('fLinks'))p.push('5. LINKS TO OTHER WEBSITES\nOur website may link to other websites. We are not responsible for their content or privacy practices, so please read their policies.\n');
+  p.push('6. DATA RETENTION AND SECURITY\nWe keep personal information only as long as needed for the purposes above or as required by law, and we use reasonable measures to protect it. No method of transmission or storage is completely secure.\n');
+  p.push('7. YOUR CHOICES\nDepending on where you live'+(c?' (for example '+c+')':'')+', you may have the right to access, correct or delete your personal information, or to object to certain uses. To make a request, contact us at '+e+'.\n');
+  p.push('8. CHILDREN\nOur website is not directed at children under 13 and we do not knowingly collect their personal information.\n');
+  p.push('9. CHANGES TO THIS POLICY\nWe may update this policy from time to time. The date at the top shows when it was last changed.\n');
+  p.push('10. CONTACT\n'+n+'\nEmail: '+e);
+  $('pol').textContent=p.join('\n');
+  var k=['COOKIE NOTICE\nLast updated: '+d+'\n','Cookies are small text files stored on your device. '+n+' uses them as follows.\n','- Essential cookies: needed for the site to work, for example to remember your cookie choice'+(on('fAcc')?' and keep you signed in':'')+'.'];
+  if(on('fAna'))k.push('- Analytics cookies: help us understand how the site is used. They are used only if you accept.');
+  if(on('fAds'))k.push('- Advertising cookies: used by advertising partners to show and measure ads. They are used only if you accept.');
+  k.push('\nYou can accept or decline non-essential cookies in our cookie banner, and you can delete cookies in your browser settings at any time. Blocking some cookies may affect how the site works.\n\nQuestions: '+e);
+  $('cok').textContent=k.join('\n');
+  $('ban').textContent='<div id="cb" style="position:fixed;left:0;right:0;bottom:0;background:#14213d;color:#fff;padding:14px 18px;font:14px/1.5 system-ui,sans-serif;display:none;z-index:9999">\n  <span>We use cookies to run this site'+((on('fAna')||on('fAds'))?' and, with your consent, for '+[on('fAna')?'analytics':'',on('fAds')?'ads':''].filter(Boolean).join(' and '):'')+'. See our <a href="/cookie-notice" style="color:#9be3c8">Cookie Notice</a>.</span>\n  <button id="cbA" style="margin-left:12px">Accept</button> <button id="cbD">Decline</button>\n</div>\n<script>\n(function(){\n  var b=document.getElementById("cb"),k="cookie_consent";\n  try{if(!localStorage.getItem(k))b.style.display="block"}catch(e){b.style.display="block"}\n  function set(v){try{localStorage.setItem(k,v)}catch(e){}b.style.display="none";if(v==="yes"){/* load analytics/ad scripts here */}}\n  document.getElementById("cbA").onclick=function(){set("yes")};\n  document.getElementById("cbD").onclick=function(){set("no")};\n})();\n<\/script>';
+}
+function copy(id,btn){navigator.clipboard.writeText($(id).textContent).then(function(){var t=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=t},1200)})}
+$('gen').onclick=gen;
+$('copyP').onclick=function(){copy('pol',this)};$('copyC').onclick=function(){copy('cok',this)};$('copyB').onclick=function(){copy('ban',this)};
+['name','url','email','country','fForm','fAcc','fNews','fAna','fAds','fPay','fLinks'].forEach(function(i){$(i).addEventListener('input',gen);$(i).addEventListener('change',gen)});
+gen();
+})();
+</script>
+</body></html>
