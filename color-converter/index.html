@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Converter: HEX to RGB to HSL (Free Color Picker)</title>
+<meta name="description" content="Convert colours between HEX, RGB and HSL. Pick a colour and copy the code. Free online colour converter.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/color-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Color Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/color-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it support 3-digit HEX like #fff?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it expands to six digits."}}, {"@type": "Question", "name": "What does HSL stand for?", "acceptedAnswer": {"@type": "Answer", "text": "Hue, saturation and lightness."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Color Converter</h1>
+<p class="lead">Pick a colour or type a code and get HEX, RGB and HSL.</p></section>
+<section class="tool">
+<div class="row"><input type="color" id="pick" value="#0b6e4f" style="width:90px;height:60px"><div id="sw" style="width:120px;height:60px;border-radius:8px;border:1px solid var(--line)"></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px"><div><label class="f">HEX</label><input class="t" id="hex" value="#0b6e4f"></div><div><label class="f">RGB</label><input class="t" id="rgb" value="rgb(11, 110, 79)"></div><div><label class="f">HSL</label><input class="t" id="hsl" value="hsl(162, 82%, 24%)"></div></div>
+</section>
+<section class="prose">
+<h2>HEX, RGB and HSL</h2><p>Web colours are written as HEX (#0b6e4f), RGB (rgb(11, 110, 79)) or HSL (hue, saturation, lightness). Pick a colour with the picker or type any of the three formats and the others update.</p><h2>Which to use?</h2><p>HEX is the most common in CSS. RGB is handy when you need transparency (rgba). HSL is easiest to tweak by hand: change the lightness to make a colour lighter or darker.</p>
+<h2>FAQ</h2>
+<details><summary>Does it support 3-digit HEX like #fff?</summary><p>Yes, it expands to six digits.</p></details>
+<details><summary>What does HSL stand for?</summary><p>Hue, saturation and lightness.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function h2r(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(function(c){return c+c}).join("");if(!/^[0-9a-f]{6}$/i.test(h))return null;return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function r2h(r,g,b){return"#"+[r,g,b].map(function(v){return("0"+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2)}).join("")}
+function r2l(r,g,b){r/=255;g/=255;b/=255;var M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,h=0,s=0,d=M-m;if(d){s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[Math.round(h),Math.round(s*100),Math.round(l*100)]}
+function l2r(h,s,l){s/=100;l/=100;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}return[(r+m)*255,(g+m)*255,(b+m)*255]}
+function set(r,g,b,skip){var hx=r2h(r,g,b),l=r2l(r,g,b);if(skip!=="hex")$("hex").value=hx;if(skip!=="rgb")$("rgb").value="rgb("+Math.round(r)+", "+Math.round(g)+", "+Math.round(b)+")";if(skip!=="hsl")$("hsl").value="hsl("+l[0]+", "+l[1]+"%, "+l[2]+"%)";$("pick").value=hx;$("sw").style.background=hx}
+$("pick").addEventListener("input",function(){var r=h2r(this.value);set(r[0],r[1],r[2])});
+$("hex").addEventListener("input",function(){var r=h2r(this.value.trim());if(r)set(r[0],r[1],r[2],"hex")});
+$("rgb").addEventListener("input",function(){var m=this.value.match(/(\d+)\D+(\d+)\D+(\d+)/);if(m)set(+m[1],+m[2],+m[3],"rgb")});
+$("hsl").addEventListener("input",function(){var m=this.value.match(/(\d+)\D+(\d+)\D+(\d+)/);if(m){var r=l2r(+m[1],+m[2],+m[3]);set(r[0],r[1],r[2],"hsl")}});
+set(11,110,79);})();
+</script>
+</body></html>

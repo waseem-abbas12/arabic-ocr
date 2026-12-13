@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UUID Generator: Random UUID v4 Online (Bulk)</title>
+<meta name="description" content="Generate random UUID version 4 identifiers. Create one or many at once and copy them. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/uuid-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UUID Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/uuid-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these truly unique?", "acceptedAnswer": {"@type": "Answer", "text": "Practically yes. The collision chance is astronomically small."}}, {"@type": "Question", "name": "Is a UUID secret?", "acceptedAnswer": {"@type": "Answer", "text": "No. Do not use it as a password or access token unless it came from a secure random source; this one does, but dedicated tokens are better."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>UUID Generator</h1>
+<p class="lead">Create random UUID v4 values.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">How many <input class="t" type="number" id="n" value="5" min="1" max="500" style="width:90px"></label><label class="opt"><input type="checkbox" id="up"> Uppercase</label><label class="opt"><input type="checkbox" id="nd"> No hyphens</label><button class="btn" id="gen">Generate</button></div>
+<textarea id="dst" class="io" style="min-height:200px;font-family:monospace" readonly></textarea><div class="row"><button class="btn" id="copy">Copy</button></div>
+</section>
+<section class="prose">
+<h2>What is a UUID v4?</h2><p>A UUID is a 128-bit identifier written as 32 hex digits. Version 4 UUIDs are random, so the chance of two being the same is negligible. They are used as database keys, file names and tracking IDs.</p>
+<h2>FAQ</h2>
+<details><summary>Are these truly unique?</summary><p>Practically yes. The collision chance is astronomically small.</p></details>
+<details><summary>Is a UUID secret?</summary><p>No. Do not use it as a password or access token unless it came from a secure random source; this one does, but dedicated tokens are better.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function uuid(){var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;var h=[].map.call(b,function(x){return("0"+x.toString(16)).slice(-2)}).join("");return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20)}
+function gen(){var n=Math.max(1,Math.min(500,+$("n").value||1)),o=[];for(var i=0;i<n;i++){var u=uuid();if($("nd").checked)u=u.replace(/-/g,"");if($("up").checked)u=u.toUpperCase();o.push(u)}$("dst").value=o.join("\n")}
+$("gen").onclick=gen;$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})};gen();})();
+</script>
+</body></html>

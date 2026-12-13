@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age Calculator: Exact Age in Years, Months and Days</title>
+<meta name="description" content="Find your exact age in years, months and days from a date of birth, plus the days until your next birthday.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/age-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Age Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/age-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How are months counted?", "acceptedAnswer": {"@type": "Answer", "text": "Complete calendar months since the last birthday, then the remaining days."}}, {"@type": "Question", "name": "What about 29 February births?", "acceptedAnswer": {"@type": "Answer", "text": "In non-leap years the birthday is counted on 28 February."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Age Calculator</h1>
+<p class="lead">Exact age and days to your next birthday.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Date of birth <input class="t" type="date" id="dob" value="2000-01-01"></label><label class="opt">Age on <input class="t" type="date" id="on"></label></div>
+<div class="stats" style="margin-top:12px"><div class="stat">Age: <b id="age">-</b></div><div class="stat">Total days: <b id="td">-</b></div><div class="stat">Next birthday in: <b id="nb">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Calculate exact age</h2><p>Enter a date of birth to see age in years, months and days, the total number of days lived and the countdown to the next birthday. You can change the 'Age on' date to find age at any date, for example for a form or a job application.</p><h2>Hijri age</h2><p>To convert a birth date to the Islamic calendar, use the <a href="/hijri-date-converter/">Hijri date converter</a>.</p>
+<h2>FAQ</h2>
+<details><summary>How are months counted?</summary><p>Complete calendar months since the last birthday, then the remaining days.</p></details>
+<details><summary>What about 29 February births?</summary><p>In non-leap years the birthday is counted on 28 February.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function P(s){var a=s.split("-").map(Number);return a.length===3&&a[0]?{y:a[0],m:a[1],d:a[2]}:null}
+function U(p){return Date.UTC(p.y,p.m-1,p.d)}
+function run(){var b=P($("dob").value),o=P($("on").value);if(!b||!o)return;var y=o.y-b.y,m=o.m-b.m,d=o.d-b.d;
+ if(d<0){m--;d+=new Date(Date.UTC(o.y,o.m-1,0)).getUTCDate()}if(m<0){y--;m+=12}
+ if(U(o)<U(b)){$("age").textContent="Date of birth is after the chosen date";return}
+ $("age").textContent=y+" years, "+m+" months, "+d+" days";$("td").textContent=Math.round((U(o)-U(b))/864e5).toLocaleString("en-US");
+ var ny=o.y;var nb=Date.UTC(ny,b.m-1,b.d);if(b.m===2&&b.d===29&&new Date(Date.UTC(ny,1,29)).getUTCMonth()!==1)nb=Date.UTC(ny,1,28);if(nb<U(o)){ny++;nb=Date.UTC(ny,b.m-1,b.d);if(b.m===2&&b.d===29&&new Date(Date.UTC(ny,1,29)).getUTCMonth()!==1)nb=Date.UTC(ny,1,28)}
+ var left=Math.round((nb-U(o))/864e5);$("nb").textContent=left===0?"Today!":left+" days"}
+$("on").value=new Date().toISOString().slice(0,10);["dob","on"].forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

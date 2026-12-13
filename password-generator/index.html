@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strong Password Generator: Random, Secure, Private (Free)</title>
+<meta name="description" content="Generate strong random passwords with your choice of length and characters. Uses your browser&#x27;s secure random generator. Nothing is sent or stored.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/password-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Strong Password Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/password-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this safe to use?", "acceptedAnswer": {"@type": "Answer", "text": "The password is made in your browser and never sent anywhere. You can disconnect from the internet and it still works."}}, {"@type": "Question", "name": "Why avoid look-alike characters?", "acceptedAnswer": {"@type": "Answer", "text": "Letters like O, 0, l and 1 are hard to tell apart when you have to type a password by hand."}}, {"@type": "Question", "name": "What is entropy?", "acceptedAnswer": {"@type": "Answer", "text": "A measure of how many guesses an attacker needs. Higher is stronger; 80 bits or more is strong."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Strong Password Generator</h1>
+<p class="lead">Create random passwords locally in your browser.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Length <input type="range" id="len" min="8" max="64" value="16"> <b id="lv">16</b></label></div>
+<div class="row"><label class="opt"><input type="checkbox" id="u" checked> A-Z</label><label class="opt"><input type="checkbox" id="l" checked> a-z</label><label class="opt"><input type="checkbox" id="d" checked> 0-9</label><label class="opt"><input type="checkbox" id="s" checked> Symbols</label><label class="opt"><input type="checkbox" id="amb"> Skip look-alikes (O 0 l 1 I)</label></div>
+<input class="t" id="dst" readonly style="font:20px monospace;margin:10px 0">
+<div class="stats"><div class="stat">Strength: <b id="st">-</b></div><div class="stat">Entropy: <b id="en">-</b> bits</div></div>
+<div class="row"><button class="btn" id="gen">Generate</button><button class="btn ghost" id="copy">Copy</button></div>
+</section>
+<section class="prose">
+<h2>Create a strong password</h2><p>Pick a length and the character types. The password is generated with your browser's cryptographic random generator (crypto.getRandomValues), so it is unpredictable. Nothing is sent to a server or saved.</p><h2>How long should it be?</h2><p>Use at least 14 to 16 characters for important accounts and keep a different password for every site. A password manager remembers them for you.</p>
+<h2>FAQ</h2>
+<details><summary>Is this safe to use?</summary><p>The password is made in your browser and never sent anywhere. You can disconnect from the internet and it still works.</p></details>
+<details><summary>Why avoid look-alike characters?</summary><p>Letters like O, 0, l and 1 are hard to tell apart when you have to type a password by hand.</p></details>
+<details><summary>What is entropy?</summary><p>A measure of how many guesses an attacker needs. Higher is stronger; 80 bits or more is strong.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n,x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
+function gen(){var sets=[];var amb=$("amb").checked;function S(s){return amb?s.replace(/[O0lI1]/g,""):s}
+ if($("u").checked)sets.push(S("ABCDEFGHIJKLMNOPQRSTUVWXYZ"));if($("l").checked)sets.push(S("abcdefghijklmnopqrstuvwxyz"));if($("d").checked)sets.push(S("0123456789"));if($("s").checked)sets.push("!@#$%^&*()-_=+[]{};:,.?");
+ if(!sets.length){$("dst").value="";return}
+ var all=sets.join(""),n=+$("len").value,out=[];sets.forEach(function(s){out.push(s[rnd(s.length)])});while(out.length<n)out.push(all[rnd(all.length)]);
+ for(var i=out.length-1;i>0;i--){var j=rnd(i+1),t=out[i];out[i]=out[j];out[j]=t}
+ $("dst").value=out.join("");var e=Math.log2(all.length)*n;$("en").textContent=Math.round(e);$("st").textContent=e<50?"Weak":e<80?"Good":e<110?"Strong":"Very strong";$("lv").textContent=n}
+$("gen").onclick=gen;["len","u","l","d","s","amb"].forEach(function(i){$(i).addEventListener("input",gen)});$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})};gen();})();
+</script>
+</body></html>

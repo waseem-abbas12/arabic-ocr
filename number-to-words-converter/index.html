@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number to Words Converter: Amount in Words (Lakh, Crore, Million)</title>
+<meta name="description" content="Convert a number to English words using the lakh and crore system or the international million system. Handy for cheques and invoices.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/number-to-words-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Number to Words Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/number-to-words-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a lakh and a crore?", "acceptedAnswer": {"@type": "Answer", "text": "One lakh is 100,000 and one crore is 10,000,000 (100 lakh)."}}, {"@type": "Question", "name": "Can I change the currency name?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type Rupees, Dollars, Dirhams or any word."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Number to Words Converter</h1>
+<p class="lead">Write amounts in words for cheques and invoices.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Amount <input class="t" id="n" value="1250075" style="width:220px"></label><select class="t" id="sys" style="max-width:240px"><option value="pk">Lakh / Crore (Pakistan, India)</option><option value="int">Million / Billion (International)</option></select><label class="opt">Currency <input class="t" id="cur" value="Rupees" style="width:100px"></label></div>
+<label class="f">In words</label><textarea id="dst" class="io" style="min-height:90px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy</button></div>
+</section>
+<section class="prose">
+<h2>Write amounts in words</h2><p>Banks and cheques require the amount in words. Choose the lakh and crore system used in Pakistan and India, or the international system with millions and billions. Decimals are read as paise.</p><h2>Example</h2><p>1,250,075 is One Million Two Hundred and Fifty Thousand and Seventy-Five internationally, and Twelve Lakh Fifty Thousand and Seventy-Five in the lakh system.</p>
+<h2>FAQ</h2>
+<details><summary>What is a lakh and a crore?</summary><p>One lakh is 100,000 and one crore is 10,000,000 (100 lakh).</p></details>
+<details><summary>Can I change the currency name?</summary><p>Yes. Type Rupees, Dollars, Dirhams or any word.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var O=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"],T=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+function two(n){return n<20?O[n]:T[Math.floor(n/10)]+(n%10?"-"+O[n%10]:"")}
+function three(n){var s="";if(n>=100){s=O[Math.floor(n/100)]+" Hundred";n%=100;if(n)s+=" and "}return s+(n?two(n):"")}
+function words(n,sys){if(n===0)return"Zero";var parts=[];
+ if(sys==="pk"){var cr=Math.floor(n/1e7);n%=1e7;var lk=Math.floor(n/1e5);n%=1e5;var th=Math.floor(n/1e3);n%=1e3;
+  if(cr)parts.push((cr>=100?words(cr,"pk"):two(cr))+" Crore");if(lk)parts.push(two(lk)+" Lakh");if(th)parts.push(two(th)+" Thousand");if(n)parts.push((parts.length&&n<100?"and ":"")+three(n))}
+ else{var u=[[1e9,"Billion"],[1e6,"Million"],[1e3,"Thousand"]];u.forEach(function(p){var q=Math.floor(n/p[0]);if(q){parts.push(three(q)+" "+p[1]);n%=p[0]}});if(n)parts.push((parts.length&&n<100?"and ":"")+three(n))}
+ return parts.join(" ")}
+function run(){var raw=$("n").value.replace(/,/g,"").trim(),v=parseFloat(raw);if(isNaN(v)||v<0||v>=1e15){$("dst").value="Enter a number from 0 to 999,999,999,999,999";return}
+ var i=Math.floor(v),p=Math.round((v-i)*100);if(p===100){i++;p=0}var c=$("cur").value.trim(),r=words(i,$("sys").value)+(c?" "+c:"");if(p)r+=" and "+two(p)+" Paise";$("dst").value=r+" Only"}
+["n","sys","cur"].forEach(function(i){$(i).addEventListener("input",run)});$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})};run();})();
+</script>
+</body></html>
