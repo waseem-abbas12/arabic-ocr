@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabic Diacritics Remover: Remove Tashkeel &amp; Harakat Online (Free)</title>
+<meta name="description" content="Free online tool to remove Arabic diacritics (tashkeel, harakat, shadda, tatweel) from text. Paste Arabic text, choose what to strip, copy the clean result. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/arabic-diacritics-remover/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Arabic Diacritics Remover","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://arabic-ocr.waseemabbas.online/arabic-diacritics-remover/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are Arabic diacritics?","acceptedAnswer":{"@type":"Answer","text":"Diacritics (tashkeel or harakat) are the small marks written above or below Arabic letters to show short vowels and other sounds: fatha, damma, kasra, their doubled forms (tanween), shadda and sukun."}},
+{"@type":"Question","name":"Does removing diacritics change the meaning?","acceptedAnswer":{"@type":"Answer","text":"Arabic is normally written without diacritics, so most text stays readable. In a few words the marks tell apart different words that share the same letters, so keep a copy of the original if the exact reading matters, for example in Quran or poetry."}},
+{"@type":"Question","name":"Is my text uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The tool runs entirely in your browser and your text is never sent to a server."}},
+{"@type":"Question","name":"What is tatweel?","acceptedAnswer":{"@type":"Answer","text":"Tatweel (kashida) is the elongation character that stretches a letter for appearance. It is not a vowel mark, so it has its own checkbox."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Arabic Diacritics Remover</h1>
+<p class="lead">Paste Arabic text and remove tashkeel (harakat), shadda, tatweel and other marks in one click.</p></section>
+<section class="tool">
+<label class="f" for="inp">Text with diacritics</label>
+<textarea id="inp" class="io" dir="rtl" lang="ar" placeholder="الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ"></textarea>
+<div class="row">
+<label class="opt"><input type="checkbox" id="oHar" checked> Harakat (fatha, damma, kasra, tanween, sukun)</label>
+<label class="opt"><input type="checkbox" id="oSha" checked> Shadda</label>
+<label class="opt"><input type="checkbox" id="oTat" checked> Tatweel (ـ)</label>
+<label class="opt"><input type="checkbox" id="oSup"> Superscript alef (ٰ)</label>
+<label class="opt"><input type="checkbox" id="oQur"> Quranic marks</label>
+<label class="opt"><input type="checkbox" id="oAlef"> Normalize alef (أ إ آ ٱ → ا)</label>
+</div>
+<label class="f" for="out">Clean text</label>
+<textarea id="out" class="io" dir="rtl" lang="ar" readonly></textarea>
+<div class="stats"><div class="stat"><b id="sRem">0</b><small>marks removed</small></div><div class="stat"><b id="sLen">0</b><small>characters left</small></div></div>
+<div class="row"><button class="btn" id="copy">Copy result</button><button class="btn ghost" id="clear">Clear</button><button class="btn ghost" id="sample">Try a sample</button></div>
+<p class="note">Everything runs in your browser. Nothing is uploaded.</p>
+</section>
+<section class="prose">
+<h2>How to remove Arabic diacritics</h2>
+<p>Paste your text in the first box. The clean text appears instantly in the second box. Tick or untick the options to choose which marks are removed, then press Copy result.</p>
+<h2>What this tool can remove</h2>
+<ul>
+<li><b>Harakat:</b> fatha, damma, kasra, the three tanween marks and sukun.</li>
+<li><b>Shadda:</b> the doubling mark. It has its own checkbox because it changes how a word is read.</li>
+<li><b>Tatweel:</b> the stretching line used for decoration.</li>
+<li><b>Superscript alef and Quranic marks:</b> optional, off by default.</li>
+<li><b>Alef variants:</b> optional normalization of أ إ آ ٱ to ا, handy before searching or comparing text.</li>
+</ul>
+<h2>Why people remove tashkeel</h2>
+<p>Search, sorting and text matching work better when every spelling of a word is the same. Removing diacritics is a common cleaning step for databases, spreadsheets, subtitles and study notes.</p>
+<h2>Good to know</h2>
+<p>Keep the original text if the exact vowels matter. Removing marks cannot be reversed, because the tool does not guess the missing vowels.</p>
+<h2>FAQ</h2>
+<details><summary>What are Arabic diacritics?</summary><p>Diacritics (tashkeel or harakat) are small marks above or below letters that show short vowels and other sounds.</p></details>
+<details><summary>Does removing diacritics change the meaning?</summary><p>Arabic is normally written without them, so most text stays readable. A few words are told apart only by the marks, so keep the original if exact reading matters.</p></details>
+<details><summary>Is my text uploaded?</summary><p>No. Everything happens in your browser.</p></details>
+<details><summary>What is tatweel?</summary><p>Tatweel (kashida) stretches a letter for looks and is not a vowel mark. It has its own checkbox.</p></details>
+<p>Need to get Arabic text out of an image first? Try the <a href="/arabic-ocr/">free Arabic OCR</a>.</p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function build(){
+  var cls=[];
+  if($('oHar').checked){cls.push('\\u064B-\\u0650','\\u0652')}
+  if($('oSha').checked){cls.push('\\u0651')}
+  if($('oTat').checked){cls.push('\\u0640')}
+  if($('oSup').checked){cls.push('\\u0670')}
+  if($('oQur').checked){cls.push('\\u06D6-\\u06ED','\\u0653-\\u065F')}
+  return cls.length?new RegExp('['+cls.join('')+']','g'):null;
+}
+function run(){
+  var t=$('inp').value,re=build(),removed=0,o=t;
+  if(re){o=t.replace(re,function(){removed++;return ''})}
+  if($('oAlef').checked){o=o.replace(/[أإآٱ]/g,'ا')}
+  $('out').value=o;$('sRem').textContent=removed;$('sLen').textContent=o.length;
+}
+['inp','oHar','oSha','oTat','oSup','oQur','oAlef'].forEach(function(i){$(i).addEventListener('input',run);$(i).addEventListener('change',run)});
+$('copy').onclick=function(){var b=$('copy');navigator.clipboard.writeText($('out').value).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy result'},1200)},function(){$('out').select();document.execCommand('copy')})};
+$('clear').onclick=function(){$('inp').value='';run()};
+$('sample').onclick=function(){$('inp').value='الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ، وَاللَّهُ أَعْلَمُ بِالصَّوَابِ';run()};
+run();
+})();
+</script>
+</body></html>
