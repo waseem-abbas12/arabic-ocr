@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate Maker: Free Printable Certificates (A4 PDF)</title>
+<meta name="description" content="Make a certificate of achievement or appreciation with a name, reason, date and signature line. Print or save as PDF. Free, no signup.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/certificate-maker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<style>#sheet{display:none}.cert{box-sizing:border-box;text-align:center;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170mm;font-family:Georgia,"Noto Naskh Arabic",serif}@media print{@page{size:A4 landscape;margin:8mm}header.top,footer.foot,.hero,.prose,.tool>*:not(#sheet){display:none!important}html,body{background:#fff!important}.wrap,.tool{padding:0!important;margin:0!important;border:0!important}#sheet{display:block!important}.cert{height:190mm}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Certificate Maker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/certificate-maker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which paper size is it?", "acceptedAnswer": {"@type": "Answer", "text": "A4 landscape."}}, {"@type": "Question", "name": "Can I use Urdu?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tick right-to-left and type Urdu text."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Certificate Maker</h1>
+<p class="lead">Fill in the details, press print, save as PDF.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><div><label class="f">Title</label><input class="t" id="ti" value="Certificate of Achievement"><label class="f">Awarded to</label><input class="t" id="nm" value="Recipient Name"></div>
+<div><label class="f">Reason</label><textarea class="io" id="rs" style="min-height:70px">for outstanding performance and dedication.</textarea></div>
+<div><label class="f">Date</label><input class="t" type="date" id="dt"><label class="f">Issued by / signature</label><input class="t" id="is" value="Principal"><label class="f">Colour</label><input type="color" id="co" value="#0b6e4f"></div></div>
+<div class="row" style="margin-top:8px"><label class="opt"><input type="checkbox" id="rtl"> Right-to-left</label><button class="btn" id="pdf">Print / Save as PDF</button></div><div id="sheet"></div>
+</section>
+<section class="prose">
+<h2>Make a certificate in a minute</h2><p>Type the title, the recipient's name, the reason, the date and who signs. Choose a colour and print on A4 landscape or save as PDF. Tick right-to-left for Urdu or Arabic text.</p><h2>Printing</h2><p>In the print window choose Landscape, turn off headers and footers, and set margins to None for the best result.</p>
+<h2>FAQ</h2>
+<details><summary>Which paper size is it?</summary><p>A4 landscape.</p></details>
+<details><summary>Can I use Urdu?</summary><p>Yes. Tick right-to-left and type Urdu text.</p></details>
+<p>More tools: <a href="/business-card-maker/">Business card maker</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}$("dt").value=new Date().toISOString().slice(0,10);
+$("pdf").onclick=function(){var c=$("co").value;$("sheet").innerHTML='<div class="cert" dir="'+($("rtl").checked?"rtl":"ltr")+'" style="border:10px double '+c+'"><div style="font-size:40px;color:'+c+';font-weight:700">'+esc($("ti").value)+'</div><p style="font-size:18px">This is proudly presented to</p><div style="font-size:44px;font-weight:700;border-bottom:2px solid '+c+';padding:0 40px;margin:8px 0">'+esc($("nm").value)+'</div><p style="font-size:20px;max-width:620px">'+esc($("rs").value)+'</p><div style="display:flex;justify-content:space-between;width:80%;margin-top:60px"><div style="border-top:1px solid #000;padding-top:4px;min-width:160px">'+esc($("is").value)+'</div><div style="border-top:1px solid #000;padding-top:4px;min-width:160px">'+esc($("dt").value)+'</div></div></div>';window.print()};})();
+</script>
+</body></html>

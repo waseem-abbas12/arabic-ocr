@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salah and Quran Khatam Tracker: Daily Prayers and Para Progress</title>
+<meta name="description" content="Tick your five daily prayers and track Quran khatam by para (juz). Saved in your browser. Free and private.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/salah-quran-khatam-tracker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Salah and Quran Khatam Tracker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/salah-quran-khatam-tracker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it show prayer times?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a tracker. Use your local mosque or a trusted timetable for times."}}, {"@type": "Question", "name": "Is my progress private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it is stored only in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Salah and Quran Khatam Tracker</h1>
+<p class="lead">Mark today's prayers and your Quran progress.</p></section>
+<section class="tool">
+<h3 style="margin:6px 0">Today's prayers (<span id="dtl"></span>)</h3><div class="row" id="pr"></div><p class="note" id="ps"></p>
+<h3 style="margin:12px 0 6px">Quran khatam: tick each para (juz) you finish</h3><div id="jz" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px"></div><p class="note" id="js"></p><div class="row"><button class="btn ghost" id="rj">Start new khatam</button></div>
+</section>
+<section class="prose">
+<h2>Track salah and Quran reading</h2><p>Tick each of the five daily prayers and see how many days you completed all five. Mark each para (juz) of the Quran as you finish it to track your khatam. Data stays in your browser. For prayer times use a trusted local source; see also the <a href="/qibla-direction-calculator/">Qibla calculator</a> and <a href="/tasbih-counter/">Tasbih counter</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Does it show prayer times?</summary><p>No. It is a tracker. Use your local mosque or a trusted timetable for times.</p></details>
+<details><summary>Is my progress private?</summary><p>Yes, it is stored only in your browser.</p></details>
+<p>More tools: <a href="/tasbih-counter/">Tasbih counter</a>, <a href="/qibla-direction-calculator/">Qibla calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function ld(k,d){try{var x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}}
+var N=["Fajr","Dhuhr","Asr","Maghrib","Isha"],d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();$("dtl").textContent=d.toDateString();
+var S=ld("wt_salah",{}),J=ld("wt_juz",[]),K=ld("wt_khatam",0);var td=S[k]||{};
+function dp(){$("pr").innerHTML="";N.forEach(function(n){var l=document.createElement("label");l.className="opt";var c=document.createElement("input");c.type="checkbox";c.checked=!!td[n];c.onchange=function(){if(c.checked)td[n]=1;else delete td[n];S[k]=td;sv("wt_salah",S);ps()};l.append(c," "+n);$("pr").appendChild(l)});ps()}
+function ps(){var done=Object.keys(td).length;var days=Object.keys(S).filter(function(x){return Object.keys(S[x]).length===5}).length;$("ps").textContent=done+" of 5 prayers today. Days with all 5 prayers: "+days}
+function dj(){$("jz").innerHTML="";for(var i=1;i<=30;i++)(function(i){var l=document.createElement("label");l.className="opt";var c=document.createElement("input");c.type="checkbox";c.checked=J.indexOf(i)>=0;c.onchange=function(){var x=J.indexOf(i);if(c.checked&&x<0)J.push(i);if(!c.checked&&x>=0)J.splice(x,1);sv("wt_juz",J);js()};l.append(c," "+i);$("jz").appendChild(l)})(i);js()}
+function js(){$("js").textContent=J.length+" of 30 paras done"+(J.length===30?" - Khatam complete! Khatams so far: "+(K+1):" . Khatams completed: "+K)}
+$("rj").onclick=function(){if(J.length===30)K++;J=[];sv("wt_juz",J);sv("wt_khatam",K);dj()};dp();dj();})();
+</script>
+</body></html>

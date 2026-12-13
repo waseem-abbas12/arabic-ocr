@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel Shed (PEB) Weight and Cost Estimator: Rough Budget in PKR</title>
+<meta name="description" content="Rough budget for a steel shed: enter size, steel kg per area, steel rate and sheeting rate to get weight and cost. Estimate only.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/steel-shed-cost-estimator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Steel Shed Weight and Cost Estimator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/steel-shed-cost-estimator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What kg per sq ft should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "Ask your engineer or supplier. It varies a lot with span and loading, so the default is only a placeholder."}}, {"@type": "Question", "name": "Are rates up to date?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rates change; enter your current quotes."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Steel Shed Weight and Cost Estimator</h1>
+<p class="lead">A rough budget from your own rates.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="w">Width (ft)</label><input class="t" id="w" type="number" step="any" value="60"></div><div><label class="f" for="l">Length (ft)</label><input class="t" id="l" type="number" step="any" value="100"></div><div><label class="f" for="h">Eave height (ft)</label><input class="t" id="h" type="number" step="any" value="18"></div><div><label class="f" for="kg">Steel weight (kg per sq ft of floor)</label><input class="t" id="kg" type="number" step="any" value="2.5"></div><div><label class="f" for="sr">Steel rate (PKR per kg)</label><input class="t" id="sr" type="number" step="any" value="450"></div><div><label class="f" for="cr">Sheeting rate (PKR per sq ft)</label><input class="t" id="cr" type="number" step="any" value="180"></div><div><label class="f" for="oth">Other costs (foundation, erection, PKR)</label><input class="t" id="oth" type="number" step="any" value="1500000"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Floor area: <b id="o_a">-</b></div><div class="stat">Steel weight: <b id="o_s">-</b></div><div class="stat">Steel cost: <b id="o_sc">-</b></div><div class="stat">Sheeting area (roof + walls): <b id="o_sh">-</b></div><div class="stat">Sheeting cost: <b id="o_shc">-</b></div><div class="stat">Total estimate: <b id="o_t">-</b></div><div class="stat">Cost per sq ft: <b id="o_p">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Quick budget for a shed</h2><p>Enter the building size and your own figures: steel kg per sq ft from your engineer or supplier, the current steel rate, the sheeting rate and other costs. The tool multiplies them to give a rough total and cost per sq ft. Sheeting area counts the roof with a 5% slope allowance plus all four walls, without deducting doors or windows.</p><h2>Not a design</h2><p>Real steel weight depends on span, loads, wind and frame spacing. Use this for early budgeting only and get a structural design and a supplier quotation. See also the <a href="/tensile-membrane-area-calculator/">tensile membrane calculator</a>.</p>
+<h2>FAQ</h2>
+<details><summary>What kg per sq ft should I enter?</summary><p>Ask your engineer or supplier. It varies a lot with span and loading, so the default is only a placeholder.</p></details>
+<details><summary>Are rates up to date?</summary><p>No. Rates change; enter your current quotes.</p></details>
+<p>More tools: <a href="/tensile-membrane-area-calculator/">Tensile area calculator</a>, <a href="/steel-plate-weight-calculator/">Steel plate weight</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["w", "l", "h", "kg", "sr", "cr", "oth"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var a=v.w*v.l,steel=a*v.kg,sc=steel*v.sr,sh=v.w*1.05*v.l+2*(v.w+v.l)*v.h,shc=sh*v.cr,tot=sc+shc+v.oth;return {a:f(a,0)+" sq ft",s:f(steel,0)+" kg",sc:"PKR "+f(sc,0),sh:f(sh,0)+" sq ft",shc:"PKR "+f(shc,0),t:"PKR "+f(tot,0),p:"PKR "+f(a?tot/a:0,0)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

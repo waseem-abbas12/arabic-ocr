@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Habit Tracker: Daily Checklist with Streaks (No Signup)</title>
+<meta name="description" content="Track daily habits with a 7-day grid and streak counter. Saved in your browser. Free, private, no account.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/habit-tracker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Habit Tracker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/habit-tracker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "In your browser's local storage on this device only."}}, {"@type": "Question", "name": "Will it sync to my phone?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use the same browser and device, or note your streaks elsewhere."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Habit Tracker</h1>
+<p class="lead">Add habits and tick them off each day.</p></section>
+<section class="tool">
+<div class="row"><input class="t" id="nh" placeholder="New habit, e.g. Walk 20 minutes" style="max-width:320px"><button class="btn" id="add">Add habit</button></div><div id="grid" style="overflow:auto;margin-top:10px"></div><p class="note">Saved only in this browser on this device. Clearing browser data deletes it.</p>
+</section>
+<section class="prose">
+<h2>Simple habit tracker</h2><p>Add the habits you want to build and tick each day. The grid shows the last seven days and the streak counts consecutive days up to today. Your data stays in your browser; there is no account.</p><h2>Tips</h2><p>Start with one or two habits, make them small, and attach them to something you already do daily.</p>
+<h2>FAQ</h2>
+<details><summary>Where is my data saved?</summary><p>In your browser&#x27;s local storage on this device only.</p></details>
+<details><summary>Will it sync to my phone?</summary><p>No. Use the same browser and device, or note your streaks elsewhere.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function ld(k,d){try{var x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}}
+var H=ld("wt_habits",[]);function key(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+function days(){var o=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);o.push(d)}return o}
+function streak(h){var s=0,d=new Date();if(!h.done[key(d)])d.setDate(d.getDate()-1);while(h.done[key(d)]){s++;d.setDate(d.getDate()-1)}return s}
+function draw(){var D=days(),t='<table style="border-collapse:collapse;width:100%"><tr><th align="left">Habit</th>'+D.map(function(d){return "<th>"+["Su","Mo","Tu","We","Th","Fr","Sa"][d.getDay()]+"<br>"+d.getDate()+"</th>"}).join("")+"<th>Streak</th><th></th></tr>";
+ H.forEach(function(h,i){t+='<tr style="border-top:1px solid var(--line)"><td style="padding:6px"></td>'+D.map(function(d){return '<td align="center"><input type="checkbox" data-i="'+i+'" data-k="'+key(d)+'"'+(h.done[key(d)]?" checked":"")+'></td>'}).join("")+'<td align="center"><b>'+streak(h)+'</b></td><td><button class="btn ghost" data-r="'+i+'">x</button></td></tr>'});
+ $("grid").innerHTML=t+"</table>";var rows=$("grid").querySelectorAll("tr");H.forEach(function(h,i){rows[i+1].cells[0].textContent=h.name});
+ $("grid").querySelectorAll("[data-k]").forEach(function(c){c.onchange=function(){var h=H[+c.getAttribute("data-i")],k=c.getAttribute("data-k");if(c.checked)h.done[k]=1;else delete h.done[k];sv("wt_habits",H);draw()}});
+ $("grid").querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){H.splice(+b.getAttribute("data-r"),1);sv("wt_habits",H);draw()}})}
+$("add").onclick=function(){var v=$("nh").value.trim();if(!v)return;H.push({name:v,done:{}});$("nh").value="";sv("wt_habits",H);draw()};draw();})();
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simply Supported Beam Calculator: Reactions, Moment and Deflection</title>
+<meta name="description" content="Beam with uniform load and a mid-span point load: support reactions, maximum bending moment and deflection from span, load, E and I.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/beam-load-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simply Supported Beam Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/beam-load-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it include the beam's self weight?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add it to the uniform load yourself."}}, {"@type": "Question", "name": "What is a typical E for concrete?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 20-30 GPa depending on grade; use your design code value."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Simply Supported Beam Calculator</h1>
+<p class="lead">Reactions, maximum moment and deflection.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="L">Span (m)</label><input class="t" id="L" type="number" step="any" value="4"></div><div><label class="f" for="w">Uniform load (kN/m)</label><input class="t" id="w" type="number" step="any" value="10"></div><div><label class="f" for="P">Point load at mid-span (kN)</label><input class="t" id="P" type="number" step="any" value="0"></div><div><label class="f" for="E">Modulus E (GPa)</label><input class="t" id="E" type="number" step="any" value="200"></div><div><label class="f" for="I">Moment of inertia I (cm4)</label><input class="t" id="I" type="number" step="any" value="8000"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Reaction at each support: <b id="o_r">-</b></div><div class="stat">Maximum bending moment: <b id="o_m">-</b></div><div class="stat">Maximum deflection: <b id="o_d">-</b></div><div class="stat">Common deflection limit: <b id="o_lim">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Beam basics</h2><p>For a simply supported beam: reaction = wL/2 + P/2, maximum moment = wL&sup2;/8 + PL/4, and deflection = 5wL&#8308;/(384EI) + PL&sup3;/(48EI) with the point load at mid-span. Steel has E of about 200 GPa. Example: 4 m span, 10 kN/m, I = 8,000 cm&#8308; gives 20 kN reactions, 20 kN.m moment and 2.08 mm deflection.</p><h2>Important</h2><p>This is a learning and first-estimate tool. It does not check stress, buckling, connections or codes. Final design must be done by a licensed structural engineer.</p>
+<h2>FAQ</h2>
+<details><summary>Does it include the beam&#x27;s self weight?</summary><p>No. Add it to the uniform load yourself.</p></details>
+<details><summary>What is a typical E for concrete?</summary><p>Roughly 20-30 GPa depending on grade; use your design code value.</p></details>
+<p>More tools: <a href="/steel-bar-weight-calculator/">Steel bar weight</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["L", "w", "P", "E", "I"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var L=v.L,R=v.w*L/2+v.P/2,M=v.w*L*L/8+v.P*L/4;var Lm=L*1000,E=v.E*1000,I=v.I*1e4;var dl=I&&E?5*v.w*Math.pow(Lm,4)/(384*E*I)+v.P*1000*Math.pow(Lm,3)/(48*E*I):0;return {r:f(R,2)+" kN",m:f(M,2)+" kN.m",d:f(dl,2)+" mm",lim:f(Lm/360,1)+" mm (L/360)"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

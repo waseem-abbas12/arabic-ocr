@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free To-Do List and Daily Planner (Saved in Your Browser)</title>
+<meta name="description" content="Simple to-do list with priorities, due dates and filters. Private and saved in your browser. No signup.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/todo-planner/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "To-Do List and Planner", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/todo-planner/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my list saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in this browser on this device."}}, {"@type": "Question", "name": "Can I use it offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the page has loaded, yes."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>To-Do List and Planner</h1>
+<p class="lead">Add tasks, set priority and date, tick them off.</p></section>
+<section class="tool">
+<div class="row"><input class="t" id="tx" placeholder="Task" style="max-width:260px"><input class="t" type="date" id="dd"><select class="t" id="pr" style="max-width:110px"><option value="1">High</option><option value="2" selected>Medium</option><option value="3">Low</option></select><button class="btn" id="add">Add</button></div>
+<div class="row" style="margin:8px 0"><button class="btn" data-f="all">All</button><button class="btn ghost" data-f="open">Open</button><button class="btn ghost" data-f="done">Done</button><button class="btn ghost" id="clr">Clear done</button></div><ul id="ls" style="list-style:none;padding:0"></ul><p class="note" id="cnt"></p>
+</section>
+<section class="prose">
+<h2>A to-do list that stays private</h2><p>Add tasks with a due date and priority. Open tasks are sorted by priority and date. Everything is stored in your browser, with no account and no upload.</p>
+<h2>FAQ</h2>
+<details><summary>Is my list saved?</summary><p>Yes, in this browser on this device.</p></details>
+<details><summary>Can I use it offline?</summary><p>Once the page has loaded, yes.</p></details>
+<p>More tools: <a href="/pomodoro-timer/">Pomodoro timer</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}function ld(k,d){try{var x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}}
+var T=ld("wt_todo",[]),F="all";function save(){sv("wt_todo",T)}
+function draw(){var L=T.map(function(t,i){return{t:t,i:i}}).filter(function(x){return F==="all"||(F==="open"?!x.t.d:x.t.d)}).sort(function(a,b){return (a.t.d?1:0)-(b.t.d?1:0)||a.t.p-b.t.p||(a.t.due||"9").localeCompare(b.t.due||"9")});
+ $("ls").innerHTML="";L.forEach(function(x){var li=document.createElement("li");li.style.cssText="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)";var c=document.createElement("input");c.type="checkbox";c.checked=!!x.t.d;c.onchange=function(){T[x.i].d=c.checked;save();draw()};var s=document.createElement("span");s.style.flex="1";s.textContent=x.t.text+(x.t.due?"  ("+x.t.due+")":"")+"  ["+["","High","Medium","Low"][x.t.p]+"]";if(x.t.d)s.style.textDecoration="line-through";var b=document.createElement("button");b.className="btn ghost";b.textContent="x";b.onclick=function(){T.splice(x.i,1);save();draw()};li.append(c,s,b);$("ls").appendChild(li)});
+ $("cnt").textContent=T.filter(function(t){return !t.d}).length+" open, "+T.filter(function(t){return t.d}).length+" done"}
+$("add").onclick=function(){var v=$("tx").value.trim();if(!v)return;T.push({text:v,due:$("dd").value,p:+$("pr").value,d:false});$("tx").value="";save();draw()};
+$("tx").addEventListener("keydown",function(e){if(e.key==="Enter")$("add").click()});
+document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){F=b.getAttribute("data-f");document.querySelectorAll("[data-f]").forEach(function(x){x.className="btn ghost"});b.className="btn";draw()}});
+$("clr").onclick=function(){T=T.filter(function(t){return !t.d});save();draw()};draw();})();
+</script>
+</body></html>

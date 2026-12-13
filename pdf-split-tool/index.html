@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split PDF: Extract Pages from a PDF Online (Private, Free)</title>
+<meta name="description" content="Extract selected pages from a PDF, for example 1-3,5. Runs in your browser; your file is never uploaded.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/pdf-split-tool/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script src="/lib/pdf-lib.min.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Split PDF and Extract Pages", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/pdf-split-tool/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I reorder pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. List pages in the order you want, for example 3,1,2."}}, {"@type": "Question", "name": "Are files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, processing is local."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Split PDF and Extract Pages</h1>
+<p class="lead">Choose a PDF, type the pages you want, download.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="application/pdf" class="t"><p class="note" id="info"></p><label class="f">Pages to keep (e.g. 1-3,5,8-10)</label><input class="t" id="rg" value="1">
+<div class="row"><button class="btn" id="go">Extract and download</button><span class="note" id="msg"></span></div>
+</section>
+<section class="prose">
+<h2>Extract pages from a PDF</h2><p>Select a PDF, enter the pages to keep such as 1-3,5,8-10, and download a new PDF with only those pages. Everything happens in your browser and nothing is uploaded. To join files use <a href="/pdf-merge-tool/">Merge PDF</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Can I reorder pages?</summary><p>Yes. List pages in the order you want, for example 3,1,2.</p></details>
+<details><summary>Are files uploaded?</summary><p>No, processing is local.</p></details>
+<p>More tools: <a href="/pdf-merge-tool/">Merge PDF</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var file=null,n=0;var P=function(){return window.PDFLib};
+$("fi").onchange=function(){file=this.files[0];if(!file)return;file.arrayBuffer().then(function(b){return P().PDFDocument.load(b,{ignoreEncryption:true})}).then(function(d){n=d.getPageCount();$("info").textContent=file.name+": "+n+" pages";$("rg").value="1-"+n}).catch(function(){$("info").textContent="Could not read this PDF."})};
+function parse(s){var o=[];s.split(",").forEach(function(p){p=p.trim();if(!p)return;var m=p.match(/^(\d+)\s*-\s*(\d+)$/);if(m){var a=+m[1],b=+m[2];if(a>b){var t=a;a=b;b=t}for(var i=a;i<=b;i++)o.push(i)}else if(/^\d+$/.test(p))o.push(+p);else throw new Error("Bad range: "+p)});o.forEach(function(x){if(x<1||x>n)throw new Error("Page "+x+" is outside 1-"+n)});if(!o.length)throw new Error("No pages selected");return o}
+$("go").onclick=function(){if(!file){$("msg").textContent="Choose a PDF first.";return}var pages;try{pages=parse($("rg").value)}catch(e){$("msg").textContent=e.message;return}$("msg").textContent="Working...";
+ file.arrayBuffer().then(function(b){return P().PDFDocument.load(b,{ignoreEncryption:true})}).then(function(src){return P().PDFDocument.create().then(function(out){return out.copyPages(src,pages.map(function(x){return x-1})).then(function(pg){pg.forEach(function(p){out.addPage(p)});return out.save()})})}).then(function(bytes){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));a.download="extracted.pdf";document.body.appendChild(a);a.click();a.remove();$("msg").textContent="Done: "+pages.length+" pages."}).catch(function(){$("msg").textContent="Could not process (file may be protected or damaged)."})};})();
+</script>
+</body></html>

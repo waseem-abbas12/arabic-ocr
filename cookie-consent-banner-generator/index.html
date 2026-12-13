@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookie Consent Banner Generator: Free Copy-Paste Code</title>
+<meta name="description" content="Create a cookie consent banner for your website. Choose text, colours and position, then copy one script tag. Remembers the choice. Free, no signup.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/cookie-consent-banner-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cookie Consent Banner Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/cookie-consent-banner-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it block cookies automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. It records the choice. You decide which scripts to load after acceptance."}}, {"@type": "Question", "name": "Where is the choice stored?", "acceptedAnswer": {"@type": "Answer", "text": "In the visitor's browser localStorage under the key cookieConsent."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Cookie Consent Banner Generator</h1>
+<p class="lead">Pick text and colours, copy the code, paste it before the closing body tag.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"><div><label class="f">Message</label><textarea class="io" id="msg" style="min-height:70px">We use cookies to improve your experience. You can accept or decline non-essential cookies.</textarea></div>
+<div><label class="f">Privacy policy link</label><input class="t" id="pl" value="/privacy-policy"><label class="f">Accept text</label><input class="t" id="at" value="Accept"><label class="f">Decline text</label><input class="t" id="dt" value="Decline"></div>
+<div><label class="f">Position</label><select class="t" id="pos"><option value="bottom">Bottom bar</option><option value="top">Top bar</option></select><label class="f">Background</label><input type="color" id="bg" value="#222222"><label class="f">Button colour</label><input type="color" id="bc" value="#0b6e4f"></div></div>
+<label class="f">Code to paste into your site</label><textarea id="dst" class="io" style="min-height:160px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy code</button><button class="btn ghost" id="test">Preview banner</button></div>
+<p class="note">The banner stores the visitor's choice in localStorage (key cookieConsent = accepted or declined). It does not block your analytics by itself: only load analytics scripts when the choice is accepted.</p>
+</section>
+<section class="prose">
+<h2>Cookie banner in one script</h2><p>Set your message, link and colours, copy the generated script and paste it just before the closing body tag of your site. Visitors see a banner once; their choice is remembered in the browser. Load analytics or ad scripts only after the visitor accepts.</p><h2>Legal note</h2><p>Rules differ by country (for example GDPR in Europe). This is a technical tool, not legal advice. Pair it with a <a href="/privacy-policy-generator/">privacy policy</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Does it block cookies automatically?</summary><p>No. It records the choice. You decide which scripts to load after acceptance.</p></details>
+<details><summary>Where is the choice stored?</summary><p>In the visitor&#x27;s browser localStorage under the key cookieConsent.</p></details>
+<p>More tools: <a href="/privacy-policy-generator/">Privacy policy generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function js(s){return JSON.stringify(String(s)).replace(/</g,"\\u003c")}
+function gen(){var code='<script>(function(){try{if(localStorage.getItem("cookieConsent"))return}catch(e){}var d=document.createElement("div");d.id="cc-banner";d.setAttribute("role","dialog");d.style.cssText="position:fixed;left:0;right:0;'+$("pos").value+':0;z-index:99999;background:'+$("bg").value+';color:#fff;padding:14px 18px;font:14px/1.4 system-ui,sans-serif;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center";var s=document.createElement("span");s.textContent='+js($("msg").value)+';var a=document.createElement("a");a.href='+js($("pl").value)+';a.textContent="Privacy policy";a.style.color="#fff";function b(t,v){var x=document.createElement("button");x.textContent=t;x.style.cssText="border:0;border-radius:6px;padding:8px 14px;cursor:pointer;color:#fff;background:'+$("bc").value+'";x.onclick=function(){try{localStorage.setItem("cookieConsent",v)}catch(e){}d.remove();window.dispatchEvent(new Event("cookieconsent"))};return x}d.append(s,a,b('+js($("dt").value)+',"declined"),b('+js($("at").value)+',"accepted"));document.body.appendChild(d)})();<\/script>';$("dst").value=code;return code}
+["msg","pl","at","dt","pos","bg","bc"].forEach(function(i){$(i).addEventListener("input",gen)});gen();
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy code"},1200)})};
+$("test").onclick=function(){try{localStorage.removeItem("cookieConsent")}catch(e){}var old=document.getElementById("cc-banner");if(old)old.remove();var c=document.createElement("div");c.innerHTML=$("dst").value;var sc=document.createElement("script");sc.text=$("dst").value.replace(/^<script>/,"").replace(/<\/script>$/,"");document.body.appendChild(sc)};})();
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landscape and Garden Quotation Calculator (PKR)</title>
+<meta name="description" content="Estimate a garden project: lawn grass, plants, trees, soil and labour with markup. Enter your own rates.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/landscape-quote-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Landscape and Garden Quote Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/landscape-quote-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are plant prices included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Enter your own local rates."}}, {"@type": "Question", "name": "How much markup should I add?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on overheads and competition. Many contractors add 10-25%."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Landscape and Garden Quote Calculator</h1>
+<p class="lead">Add areas and quantities to get a project total.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="lawn">Lawn area (sq ft)</label><input class="t" id="lawn" type="number" step="any" value="1000"></div><div><label class="f" for="lr">Grass rate (PKR per sq ft)</label><input class="t" id="lr" type="number" step="any" value="60"></div><div><label class="f" for="pl">Number of plants</label><input class="t" id="pl" type="number" step="any" value="40"></div><div><label class="f" for="pr">Rate per plant (PKR)</label><input class="t" id="pr" type="number" step="any" value="350"></div><div><label class="f" for="tr">Number of trees</label><input class="t" id="tr" type="number" step="any" value="6"></div><div><label class="f" for="tp">Rate per tree (PKR)</label><input class="t" id="tp" type="number" step="any" value="2500"></div><div><label class="f" for="soil">Soil and compost cost (PKR)</label><input class="t" id="soil" type="number" step="any" value="25000"></div><div><label class="f" for="lab">Labour cost (PKR)</label><input class="t" id="lab" type="number" step="any" value="40000"></div><div><label class="f" for="mk">Markup / profit (%)</label><input class="t" id="mk" type="number" step="any" value="15"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Lawn: <b id="o_g">-</b></div><div class="stat">Plants and trees: <b id="o_p">-</b></div><div class="stat">Cost before markup: <b id="o_s">-</b></div><div class="stat">Markup: <b id="o_m">-</b></div><div class="stat">Quote total: <b id="o_t">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Quick garden quote</h2><p>Enter areas, plant counts and your own rates for grass, plants, trees, soil and labour. The tool adds your markup and gives a total to put into a <a href="/quotation-maker/">quotation</a>. Use <a href="/marla-kanal-converter/">Marla and Kanal converter</a> to turn plot size into square feet.</p>
+<h2>FAQ</h2>
+<details><summary>Are plant prices included?</summary><p>No. Enter your own local rates.</p></details>
+<details><summary>How much markup should I add?</summary><p>It depends on overheads and competition. Many contractors add 10-25%.</p></details>
+<p>More tools: <a href="/quotation-maker/">Quotation maker</a>, <a href="/marla-kanal-converter/">Marla Kanal converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["lawn", "lr", "pl", "pr", "tr", "tp", "soil", "lab", "mk"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var sub=v.lawn*v.lr+v.pl*v.pr+v.tr*v.tp+v.soil+v.lab;var m=sub*v.mk/100;return {g:"PKR "+f(v.lawn*v.lr,0),p:"PKR "+f(v.pl*v.pr+v.tr*v.tp,0),s:"PKR "+f(sub,0),m:"PKR "+f(m,0),t:"PKR "+f(sub+m,0)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>
