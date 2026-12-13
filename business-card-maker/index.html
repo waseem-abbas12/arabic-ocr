@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business Card Maker: Free Printable Cards (Urdu and English, A4)</title>
+<meta name="description" content="Design a business card online and print 10 per A4 sheet or save as PDF. Supports Urdu and Arabic right-to-left text. Free, no signup.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/business-card-maker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<style>#sheet{display:none}.bc{width:90mm;height:50mm;box-sizing:border-box;padding:6mm;color:#fff;font:12px/1.45 system-ui,"Noto Naskh Arabic",sans-serif;display:flex;flex-direction:column;justify-content:space-between;border-radius:4px}.bc b{font-size:17px}@media print{@page{size:A4;margin:10mm 10mm}header.top,footer.foot,.hero,.prose,.tool>*:not(#sheet){display:none!important}html,body{background:#fff!important}.wrap,.tool{padding:0!important;margin:0!important;border:0!important}#sheet{display:grid!important;grid-template-columns:90mm 90mm;gap:0}#sheet .bc{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;outline:.2mm dashed #999}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Business Card Maker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/business-card-maker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What size are the cards?", "acceptedAnswer": {"@type": "Answer", "text": "90 x 50 mm, a common size. Ten fit on an A4 sheet."}}, {"@type": "Question", "name": "Can I type Urdu?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tick right-to-left and type in Urdu or Arabic, for example with the <a href='/urdu-keyboard-online/'>Urdu keyboard</a>."}}, {"@type": "Question", "name": "Is there a logo option?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Add a logo at the print shop or use the colour and company name."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Business Card Maker</h1>
+<p class="lead">Fill the details, preview, and print 10 cards on one A4 page.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+<div><label class="f">Name</label><input class="t" id="nm" value="Your Name"></div><div><label class="f">Title</label><input class="t" id="jt" value="Director"></div>
+<div><label class="f">Company</label><input class="t" id="co" value="Your Company"></div><div><label class="f">Phone</label><input class="t" id="ph" value="+92 300 0000000"></div>
+<div><label class="f">Email</label><input class="t" id="em" value="you@example.com"></div><div><label class="f">Website</label><input class="t" id="wb" value="www.example.com"></div>
+<div><label class="f">Address</label><input class="t" id="ad" value="City, Pakistan"></div><div><label class="f">Card colour</label><input type="color" id="bg" value="#0b6e4f"></div></div>
+<div class="row" style="margin:8px 0"><label class="opt"><input type="checkbox" id="rtl"> Right-to-left (Urdu / Arabic)</label><button class="btn" id="pdf">Print 10 cards on A4</button></div>
+<div id="prev"></div><div id="sheet"></div><p class="note">Cards are 90 x 50 mm, 10 per A4 sheet. In the print window set margins to None and scale to 100%.</p>
+</section>
+<section class="prose">
+<h2>Make business cards for free</h2><p>Enter your name, title, company and contact details, choose a colour and print a full A4 sheet of ten 90 x 50 mm cards with cut guides. Tick right-to-left for Urdu or Arabic text. Choose Save as PDF in the print window to take the file to a print shop.</p><h2>Printing tips</h2><p>Use thick paper (250-300 gsm), turn off headers and footers, and print at 100% scale so the cards stay 90 x 50 mm. For professional printing ask the shop about bleed; see the <a href="/print-dpi-bleed-calculator/">print size and DPI calculator</a>.</p>
+<h2>FAQ</h2>
+<details><summary>What size are the cards?</summary><p>90 x 50 mm, a common size. Ten fit on an A4 sheet.</p></details>
+<details><summary>Can I type Urdu?</summary><p>Yes. Tick right-to-left and type in Urdu or Arabic, for example with the &lt;a href=&#x27;/urdu-keyboard-online/&#x27;&gt;Urdu keyboard&lt;/a&gt;.</p></details>
+<details><summary>Is there a logo option?</summary><p>Not yet. Add a logo at the print shop or use the colour and company name.</p></details>
+<p>More tools: <a href="/print-dpi-bleed-calculator/">Print DPI and bleed calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function card(){return '<div class="bc" dir="'+($("rtl").checked?"rtl":"ltr")+'" style="background:'+$("bg").value+'"><div><b>'+esc($("nm").value)+'</b><div>'+esc($("jt").value)+'</div></div><div><div><b style="font-size:13px">'+esc($("co").value)+'</b></div><div>'+esc($("ph").value)+'</div><div>'+esc($("em").value)+' &middot; '+esc($("wb").value)+'</div><div>'+esc($("ad").value)+'</div></div></div>'}
+function prev(){$("prev").innerHTML=card()}
+document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",prev)});prev();
+$("pdf").onclick=function(){var h="",c=card();for(var i=0;i<10;i++)h+=c;$("sheet").innerHTML=h;window.print()};})();
+</script>
+</body></html>

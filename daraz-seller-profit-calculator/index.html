@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daraz Seller Profit Calculator: Fees, Returns and Net Profit (PKR)</title>
+<meta name="description" content="Work out your profit per order on Daraz or any marketplace. Enter selling price, cost, commission, payment fee, shipping, returns and ads.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/daraz-seller-profit-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daraz Seller Profit Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/daraz-seller-profit-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it contain Daraz's fee rates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fees differ by category and change, so you enter your own rates from your seller account."}}, {"@type": "Question", "name": "What is return loss?", "acceptedAnswer": {"@type": "Answer", "text": "The average money lost when an order comes back, such as return shipping and damaged stock, multiplied by your return rate."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Daraz Seller Profit Calculator</h1>
+<p class="lead">Enter your own fee rates to see profit per order.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="sp">Selling price (PKR)</label><input class="t" id="sp" type="number" step="any" value="3000"></div><div><label class="f" for="cost">Product cost (PKR)</label><input class="t" id="cost" type="number" step="any" value="1500"></div><div><label class="f" for="com">Marketplace commission (%)</label><input class="t" id="com" type="number" step="any" value="10"></div><div><label class="f" for="pay">Payment fee (%)</label><input class="t" id="pay" type="number" step="any" value="2"></div><div><label class="f" for="ship">Shipping / fulfilment fee (PKR)</label><input class="t" id="ship" type="number" step="any" value="150"></div><div><label class="f" for="ret">Return rate (%)</label><input class="t" id="ret" type="number" step="any" value="8"></div><div><label class="f" for="rl">Loss per returned order (PKR)</label><input class="t" id="rl" type="number" step="any" value="200"></div><div><label class="f" for="ads">Ads cost per order (PKR)</label><input class="t" id="ads" type="number" step="any" value="100"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Commission + payment fees: <b id="o_fees">-</b></div><div class="stat">Expected return loss: <b id="o_rl">-</b></div><div class="stat">Profit per order: <b id="o_p">-</b></div><div class="stat">Profit margin: <b id="o_m">-</b></div><div class="stat">Return on cost: <b id="o_roi">-</b></div><div class="stat">Break-even selling price: <b id="o_be">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Know your real profit</h2><p>Marketplace sellers often count only product cost. Real profit also pays commission, payment fees, shipping, returned orders and advertising. This calculator uses the rates you enter, so check your current seller-centre fee table and type those numbers in; fees change and differ by category.</p><h2>Formula</h2><p>Profit = price - cost - (commission + payment fee) x price - shipping - return rate x loss per return - ads. Break-even price is the price where profit is zero.</p>
+<h2>FAQ</h2>
+<details><summary>Does it contain Daraz&#x27;s fee rates?</summary><p>No. Fees differ by category and change, so you enter your own rates from your seller account.</p></details>
+<details><summary>What is return loss?</summary><p>The average money lost when an order comes back, such as return shipping and damaged stock, multiplied by your return rate.</p></details>
+<p>More tools: <a href="/profit-margin-calculator/">Profit margin calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["sp", "cost", "com", "pay", "ship", "ret", "rl", "ads"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var fees=v.sp*(v.com+v.pay)/100;var retloss=v.ret/100*v.rl;var profit=v.sp-v.cost-fees-v.ship-retloss-v.ads;return {fees:f(fees),rl:f(retloss),p:f(profit),m:f(v.sp?profit/v.sp*100:0,1)+"%",roi:f(v.cost?profit/v.cost*100:0,1)+"%",be:f(v.sp?(v.cost+v.ship+v.ads+retloss)/(1-(v.com+v.pay)/100):0)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

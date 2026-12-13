@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quotation Maker: Free Estimate and Quote Generator (PDF, PKR)</title>
+<meta name="description" content="Create a professional quotation or estimate for customers with items, tax, discount and validity. Save as PDF. Free, no signup, any currency.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/quotation-maker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<style>#sheet{display:none}@media print{header.top,footer.foot,.hero,.prose,.tool>*:not(#sheet){display:none!important}html,body{background:#fff!important}.wrap,.tool{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important}#sheet{display:block!important;color:#000;font:14px/1.5 system-ui,sans-serif}#sheet table{width:100%;border-collapse:collapse;margin-top:16px}#sheet th,#sheet td{border-bottom:1px solid #999;padding:6px;text-align:right}#sheet th:first-child,#sheet td:first-child{text-align:left}}#items td{padding:3px}#items input{width:100%}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Quotation and Estimate Maker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/quotation-maker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, no watermark and no signup."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. It stays in your browser, so save the PDF."}}, {"@type": "Question", "name": "Can I use PKR?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type any currency code."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Quotation and Estimate Maker</h1>
+<p class="lead">Make a quote for a customer and save it as PDF.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+<div><label class="f">From (your business)</label><textarea class="io" id="from" style="min-height:70px">Your Business Name
+Address, City
+Phone / email</textarea></div>
+<div><label class="f">Prepare for (customer)</label><textarea class="io" id="to" style="min-height:70px">Customer Name
+Address, City</textarea></div></div>
+<div class="row" style="margin:8px 0"><label class="opt">Quote no. <input class="t" id="no" value="QT-001" style="width:120px"></label><label class="opt">Date <input class="t" type="date" id="dt"></label><label class="opt">Valid for (days) <input class="t" type="number" id="vd" value="15" style="width:70px"></label><label class="opt">Currency <input class="t" id="cur" value="PKR" style="width:70px"></label><label class="opt">Tax % <input class="t" type="number" id="tax" value="0" style="width:70px" min="0"></label><label class="opt">Discount <input class="t" type="number" id="disc" value="0" style="width:90px" min="0"></label></div>
+<table id="items" style="width:100%;border-collapse:collapse"><thead><tr><th align="left">Description</th><th>Qty</th><th>Price</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table>
+<div class="row" style="margin-top:8px"><button class="btn ghost" id="add">+ Add line</button></div>
+<div class="stats" style="margin-top:10px"><div class="stat">Subtotal: <b id="sub">0</b></div><div class="stat">Tax: <b id="tx">0</b></div><div class="stat">Total: <b id="tot">0</b></div></div>
+<label class="f">Notes / payment details</label><textarea class="io" id="notes" style="min-height:60px">Terms: 50% advance, balance on completion. Prices exclude any extra work not listed.</textarea>
+<div class="row"><button class="btn" id="pdf">Save as PDF / Print</button></div>
+<p class="note">Your data stays in your browser. Press Save as PDF, then choose "Save as PDF" in the print window.</p>
+<div id="sheet"></div>
+</section>
+<section class="prose">
+<h2>Free quotation maker</h2><p>Contractors, shops, workshops and freelancers can send a clear quote in minutes. Add the items, quantity and price, set tax or discount, choose how many days the quote is valid, and save as PDF.</p><h2>What to put in a quote</h2><p>Item descriptions, quantities, unit prices, total, validity period, payment terms and what is not included. A clear quote avoids arguments later. When the customer accepts, turn it into an <a href="/invoice-generator/">invoice</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Is it free?</summary><p>Yes, no watermark and no signup.</p></details>
+<details><summary>Is my data saved?</summary><p>No. It stays in your browser, so save the PDF.</p></details>
+<details><summary>Can I use PKR?</summary><p>Yes. Type any currency code.</p></details>
+<p>More tools: <a href="/invoice-generator/">Invoice generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function f(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+$("dt").value=new Date().toISOString().slice(0,10);
+function row(d,q,p){var tr=document.createElement("tr");tr.innerHTML='<td><input class="t d" value=""></td><td><input class="t q" type="number" min="0" value="1" style="width:70px"></td><td><input class="t p" type="number" min="0" value="0" style="width:100px"></td><td class="a" align="right">0.00</td><td><button class="btn ghost x" type="button">x</button></td>';
+ tr.querySelector(".d").value=d||"";tr.querySelector(".q").value=q===undefined?1:q;tr.querySelector(".p").value=p||0;
+ tr.querySelector(".x").onclick=function(){tr.remove();calc()};tr.addEventListener("input",calc);$("items").tBodies[0].appendChild(tr)}
+function lines(){return Array.prototype.map.call($("items").tBodies[0].rows,function(r){var q=+r.querySelector(".q").value||0,p=+r.querySelector(".p").value||0;r.querySelector(".a").textContent=f(q*p);return{d:r.querySelector(".d").value,q:q,p:p,a:q*p}})}
+var T={};
+function calc(){var L=lines(),sub=L.reduce(function(s,x){return s+x.a},0),disc=Math.max(0,+$("disc").value||0),base=Math.max(0,sub-disc),tx=base*(+$("tax").value||0)/100,tot=base+tx,c=$("cur").value;
+ $("sub").textContent=f(sub);$("tx").textContent=f(tx);$("tot").textContent=f(tot)+" "+c;T={L:L,sub:sub,disc:disc,tx:tx,tot:tot,c:c}}
+$("add").onclick=function(){row("",1,0)};
+["tax","disc","cur"].forEach(function(i){$(i).addEventListener("input",calc)});row("Service or product",1,1000);calc();
+$("pdf").onclick=function(){calc();var h='<h1 style="margin:0">QUOTATION</h1><p><b>Quote no:</b> '+esc($("no").value)+' &nbsp; <b>Date:</b> '+esc($("dt").value)+' &nbsp; <b>Valid for:</b> '+esc($("vd").value)+' days</p><div style="display:flex;justify-content:space-between;gap:20px"><div style="white-space:pre-line"><b>From</b><br>'+esc($("from").value)+'</div><div style="white-space:pre-line"><b>Prepared for</b><br>'+esc($("to").value)+'</div></div><table><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr>';
+ T.L.forEach(function(x){h+="<tr><td>"+esc(x.d)+"</td><td>"+x.q+"</td><td>"+f(x.p)+"</td><td>"+f(x.a)+"</td></tr>"});
+ h+='</table><p style="text-align:right">Subtotal: '+f(T.sub)+(T.disc?'<br>Discount: -'+f(T.disc):'')+'<br>Tax: '+f(T.tx)+'<br><b style="font-size:18px">Total: '+esc(T.c)+" "+f(T.tot)+'</b></p><p style="white-space:pre-line">'+esc($("notes").value)+"</p>";
+ $("sheet").innerHTML=h;window.print()};
+})();
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free CV and Resume Builder: Make a PDF Resume Online (No Signup)</title>
+<meta name="description" content="Build a clean one-page CV or resume online. Add experience, education and skills, pick a colour and save as PDF. Free, no signup, nothing uploaded.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/resume-cv-builder/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<style>#sheet{display:none}@media print{header.top,footer.foot,.hero,.prose,.tool>*:not(#sheet){display:none!important}html,body{background:#fff!important}.wrap,.tool{padding:0!important;margin:0!important;border:0!important;box-shadow:none!important}#sheet{display:block!important;color:#111;font:13px/1.5 system-ui,sans-serif}#sheet h1{margin:0;font-size:28px}#sheet h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid var(--c);padding-bottom:2px;margin:16px 0 6px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free CV and Resume Builder", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/resume-cv-builder/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no watermark."}}, {"@type": "Question", "name": "How do I add several jobs?", "acceptedAnswer": {"@type": "Answer", "text": "Put each job on its own line in the format Role | Company | Years | details."}}, {"@type": "Question", "name": "Is my CV stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. It stays in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Free CV and Resume Builder</h1>
+<p class="lead">Type your details, press Save as PDF.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<div><label class="f">Full name</label><input class="t" id="nm" value="Your Name"></div><div><label class="f">Job title</label><input class="t" id="jt" value="Web Developer"></div>
+<div><label class="f">Phone</label><input class="t" id="ph" value="+92 300 0000000"></div><div><label class="f">Email</label><input class="t" id="em" value="you@example.com"></div>
+<div><label class="f">City / country</label><input class="t" id="ct" value="Lahore, Pakistan"></div><div><label class="f">Link (LinkedIn / portfolio)</label><input class="t" id="lk" value=""></div></div>
+<label class="f">Summary</label><textarea class="io" id="sm" style="min-height:70px">Developer with experience building websites for small businesses.</textarea>
+<label class="f">Experience (one job per line: Role | Company | Years | what you did)</label><textarea class="io" id="ex" style="min-height:90px">Web Developer | Watech | 2022-Present | Built and maintained client websites</textarea>
+<label class="f">Education (Degree | Institute | Year)</label><textarea class="io" id="ed" style="min-height:60px">BS Computer Science | University name | 2021</textarea>
+<label class="f">Skills (comma separated)</label><input class="t" id="sk" value="HTML, CSS, JavaScript, SEO">
+<div class="row" style="margin-top:8px"><label class="opt">Colour <input type="color" id="co" value="#0b6e4f"></label><button class="btn" id="pdf">Save as PDF / Print</button></div>
+<p class="note">Your data stays in your browser. Use Save as PDF in the print window.</p><div id="sheet"></div>
+</section>
+<section class="prose">
+<h2>Simple one-page CV</h2><p>Fill in your details, choose an accent colour and save the CV as PDF. The layout is plain and easy for employers and applicant tracking systems to read. Nothing is uploaded; everything is made in your browser.</p><h2>Tips</h2><p>Keep it to one page, list the newest job first, start each achievement with an action word and add numbers where you can. Pair it with a <a href="/cover-letter-generator/">cover letter</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Is it free?</summary><p>Yes, with no watermark.</p></details>
+<details><summary>How do I add several jobs?</summary><p>Put each job on its own line in the format Role | Company | Years | details.</p></details>
+<details><summary>Is my CV stored?</summary><p>No. It stays in your browser.</p></details>
+<p>More tools: <a href="/cover-letter-generator/">Cover letter generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lines(id){return $(id).value.split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+$("pdf").onclick=function(){var c=$("co").value;var h='<div style="--c:'+c+'"><h1 style="color:'+c+'">'+esc($("nm").value)+'</h1><div style="font-size:15px">'+esc($("jt").value)+'</div><div>'+[$("ph").value,$("em").value,$("ct").value,$("lk").value].filter(Boolean).map(esc).join(" &middot; ")+'</div>';
+ if($("sm").value.trim())h+='<h2>Summary</h2><p>'+esc($("sm").value)+'</p>';
+ var ex=lines("ex");if(ex.length){h+="<h2>Experience</h2>";ex.forEach(function(l){var p=l.split("|").map(function(x){return x.trim()});h+='<div style="margin-bottom:8px"><b>'+esc(p[0]||"")+'</b>'+(p[1]?" - "+esc(p[1]):"")+(p[2]?'<span style="float:right">'+esc(p[2])+'</span>':"")+(p[3]?'<div>'+esc(p.slice(3).join(" | "))+'</div>':"")+'</div>'})}
+ var ed=lines("ed");if(ed.length){h+="<h2>Education</h2>";ed.forEach(function(l){var p=l.split("|").map(function(x){return x.trim()});h+='<div><b>'+esc(p[0]||"")+'</b>'+(p[1]?" - "+esc(p[1]):"")+(p[2]?'<span style="float:right">'+esc(p[2])+'</span>':"")+'</div>'})}
+ if($("sk").value.trim())h+='<h2>Skills</h2><p>'+$("sk").value.split(",").map(function(x){return esc(x.trim())}).filter(Boolean).join(" &middot; ")+'</p>';
+ $("sheet").innerHTML=h+"</div>";window.print()};})();
+</script>
+</body></html>

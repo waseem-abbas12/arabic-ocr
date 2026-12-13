@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print Size and DPI Calculator: Pixels Needed with Bleed</title>
+<meta name="description" content="Find the pixel size needed for print at 300 DPI including bleed, or the maximum print size of an image. For flyers, cards and banners.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/print-dpi-bleed-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Print Size, DPI and Bleed Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/print-dpi-bleed-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is bleed?", "acceptedAnswer": {"@type": "Answer", "text": "Extra image area beyond the trim line, normally 3 mm, so cutting does not leave white edges."}}, {"@type": "Question", "name": "Is 72 DPI enough?", "acceptedAnswer": {"@type": "Answer", "text": "72 DPI is for screens. For print use 300 DPI, or 100-150 DPI for large banners seen from far away."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Print Size, DPI and Bleed Calculator</h1>
+<p class="lead">Pixels needed for a print size, and the DPI of your image.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="w">Print width (mm)</label><input class="t" id="w" type="number" step="any" value="210"></div><div><label class="f" for="h">Print height (mm)</label><input class="t" id="h" type="number" step="any" value="297"></div><div><label class="f" for="dpi">Target DPI</label><input class="t" id="dpi" type="number" step="any" value="300"></div><div><label class="f" for="bl">Bleed each side (mm)</label><input class="t" id="bl" type="number" step="any" value="3"></div><div><label class="f" for="iw">Your image width (px)</label><input class="t" id="iw" type="number" step="any" value="2480"></div><div><label class="f" for="ih">Your image height (px)</label><input class="t" id="ih" type="number" step="any" value="3508"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Pixels needed (with bleed): <b id="o_px">-</b></div><div class="stat">Size with bleed: <b id="o_tot">-</b></div><div class="stat">Your image DPI at this size: <b id="o_d">-</b></div><div class="stat">Verdict: <b id="o_q">-</b></div><div class="stat">Max print size of your image at target DPI: <b id="o_mx">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Print-ready files</h2><p>Printers want about 300 DPI and extra artwork past the cut line called bleed (usually 3 mm each side) so no white edge shows after trimming. This tool gives the pixel size you should design at and checks whether your image is large enough.</p><h2>Examples</h2><p>A4 (210 x 297 mm) with 3 mm bleed at 300 DPI needs 2,552 x 3,579 px. A business card (90 x 50 mm) needs 1,134 x 661 px.</p>
+<h2>FAQ</h2>
+<details><summary>What is bleed?</summary><p>Extra image area beyond the trim line, normally 3 mm, so cutting does not leave white edges.</p></details>
+<details><summary>Is 72 DPI enough?</summary><p>72 DPI is for screens. For print use 300 DPI, or 100-150 DPI for large banners seen from far away.</p></details>
+<p>More tools: <a href="/business-card-maker/">Business card maker</a>, <a href="/image-compressor/">Image compressor</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["w", "h", "dpi", "bl", "iw", "ih"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var k=v.dpi/25.4;var pw=Math.ceil((v.w+2*v.bl)*k),ph=Math.ceil((v.h+2*v.bl)*k);var dpiw=v.iw/((v.w+2*v.bl)/25.4);var dpih=v.ih/((v.h+2*v.bl)/25.4);var d=Math.min(dpiw,dpih);return {px:f(pw,0)+" x "+f(ph,0)+" px",tot:f((v.w+2*v.bl),1)+" x "+f(v.h+2*v.bl,1)+" mm",d:f(d,0)+" DPI",q:d>=v.dpi?"Good for print":d>=150?"Acceptable for large banners only":"Too low, will look blurry",mx:f(v.iw/k,0)+" x "+f(v.ih/k,0)+" mm"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

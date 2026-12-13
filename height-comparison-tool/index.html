@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Height Comparison Tool: Compare Two Heights Visually</title>
+<meta name="description" content="Compare two people&#x27;s heights side by side in feet/inches or cm. See the exact difference and a visual chart. Free online tool.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/height-comparison-tool/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Height Comparison Tool", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/height-comparison-tool/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert cm to feet?", "acceptedAnswer": {"@type": "Answer", "text": "Divide centimetres by 30.48 for feet, or by 2.54 for inches."}}, {"@type": "Question", "name": "Can I enter decimals in inches?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for example 5 feet 7.5 inches."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Height Comparison Tool</h1>
+<p class="lead">Enter two heights and see who is taller and by how much.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Name A <input class="t" id="na" value="Me" style="width:110px"></label><label class="opt">Feet <input class="t" type="number" id="fa" value="5" style="width:70px"></label><label class="opt">Inches <input class="t" type="number" id="ia" value="8" step="any" style="width:70px"></label></div>
+<div class="row"><label class="opt">Name B <input class="t" id="nb" value="Friend" style="width:110px"></label><label class="opt">Feet <input class="t" type="number" id="fb" value="5" style="width:70px"></label><label class="opt">Inches <input class="t" type="number" id="ib" value="11" step="any" style="width:70px"></label></div>
+<div class="stat" style="margin:10px 0" id="res"></div><svg id="svg" viewBox="0 0 320 300" style="width:100%;max-width:360px;display:block"></svg>
+</section>
+<section class="prose">
+<h2>Compare heights</h2><p>Enter two heights in feet and inches and the tool shows both in feet and centimetres, the difference, and bars drawn to scale. Useful for curiosity, for clothing and for checking height requirements.</p><h2>Conversion</h2><p>1 foot = 12 inches = 30.48 cm. 1 inch = 2.54 cm. For more units use the <a href="/length-converter/">length converter</a>.</p>
+<h2>FAQ</h2>
+<details><summary>How do I convert cm to feet?</summary><p>Divide centimetres by 30.48 for feet, or by 2.54 for inches.</p></details>
+<details><summary>Can I enter decimals in inches?</summary><p>Yes, for example 5 feet 7.5 inches.</p></details>
+<p>More tools: <a href="/length-converter/">Length converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function cm(f,i){return (f*12+i)*2.54}
+function run(){var a=cm(+$("fa").value||0,+$("ia").value||0),b=cm(+$("fb").value||0,+$("ib").value||0),d=Math.abs(a-b),t=Math.max(a,b,1);
+ function ft(c){var t=c/2.54;return Math.floor(t/12)+"' "+(Math.round(t%12*10)/10)+'"'}
+ $("res").innerHTML="<b>"+$("na").value+"</b>: "+ft(a)+" ("+a.toFixed(1)+" cm) &nbsp; <b>"+$("nb").value+"</b>: "+ft(b)+" ("+b.toFixed(1)+" cm)<br>"+(d<0.05?"Same height":(a>b?$("na").value:$("nb").value)+" is taller by "+d.toFixed(1)+" cm ("+(d/2.54).toFixed(1)+" inches)");
+ var H=260,ha=a/t*H,hb=b/t*H,s='<line x1="10" y1="280" x2="310" y2="280" stroke="#999"/>';
+ s+='<rect x="70" y="'+(280-ha)+'" width="60" height="'+ha+'" rx="6" fill="#0b6e4f"/><rect x="190" y="'+(280-hb)+'" width="60" height="'+hb+'" rx="6" fill="#d9822b"/>';
+ s+='<text x="100" y="296" text-anchor="middle" font-size="12" fill="currentColor">'+$("na").value.replace(/[<>&]/g,"")+'</text><text x="220" y="296" text-anchor="middle" font-size="12" fill="currentColor">'+$("nb").value.replace(/[<>&]/g,"")+'</text>';
+ $("svg").innerHTML=s}
+document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",run)});run();})();
+</script>
+</body></html>

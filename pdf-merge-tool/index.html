@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merge PDF Files Online: Combine PDFs in Your Browser (Private, Free)</title>
+<meta name="description" content="Combine several PDF files into one. Files stay on your device and are never uploaded. Reorder and download the merged PDF free.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/pdf-merge-tool/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script src="/lib/pdf-lib.min.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Merge PDF Files", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/pdf-merge-tool/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are processed on your device."}}, {"@type": "Question", "name": "Is there a page limit?", "acceptedAnswer": {"@type": "Answer", "text": "No fixed limit, but very large files depend on your device memory."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Merge PDF Files</h1>
+<p class="lead">Select PDFs, put them in order, download one file.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="application/pdf" multiple class="t"><ol id="list" style="padding-left:20px"></ol>
+<div class="row"><button class="btn" id="go">Merge and download</button><span class="note" id="msg"></span></div>
+</section>
+<section class="prose">
+<h2>Merge PDFs privately</h2><p>Choose two or more PDF files, arrange them in the order you want and download a single merged PDF. The merge happens inside your browser, so your documents are never uploaded to a server.</p><h2>Tips</h2><p>Password-protected PDFs cannot be merged. Large files may take a few seconds on a phone.</p>
+<h2>FAQ</h2>
+<details><summary>Are my files uploaded?</summary><p>No. They are processed on your device.</p></details>
+<details><summary>Is there a page limit?</summary><p>No fixed limit, but very large files depend on your device memory.</p></details>
+<p>More tools: <a href="/image-compressor/">Image compressor</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var files=[];
+function draw(){var l=$("list");l.innerHTML="";files.forEach(function(f,i){var li=document.createElement("li");li.innerHTML=f.name.replace(/[<>&]/g,"")+" ("+Math.round(f.size/1024)+" KB) ";[["up","Up",-1],["dn","Down",1],["rm","Remove",0]].forEach(function(b){var e=document.createElement("button");e.className="btn ghost";e.textContent=b[1];e.type="button";e.onclick=function(){if(b[2]===0)files.splice(i,1);else{var j=i+b[2];if(j<0||j>=files.length)return;var t=files[i];files[i]=files[j];files[j]=t}draw()};li.appendChild(e)});l.appendChild(li)})}
+$("fi").onchange=function(){Array.prototype.forEach.call(this.files,function(f){files.push(f)});this.value="";draw()};
+$("go").onclick=function(){if(files.length<2){$("msg").textContent="Choose at least 2 PDFs.";return}$("msg").textContent="Working...";
+ var P=window.PDFLib;P.PDFDocument.create().then(function(out){var chain=Promise.resolve();files.forEach(function(f){chain=chain.then(function(){return f.arrayBuffer()}).then(function(b){return P.PDFDocument.load(b,{ignoreEncryption:true})}).then(function(d){return out.copyPages(d,d.getPageIndices())}).then(function(pgs){pgs.forEach(function(p){out.addPage(p)})})});
+  return chain.then(function(){return out.save()}).then(function(bytes){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));a.download="merged.pdf";document.body.appendChild(a);a.click();a.remove();$("msg").textContent="Done: "+out.getPageCount()+" pages."})}).catch(function(e){$("msg").textContent="Could not merge (a file may be password protected or damaged)."})};})();
+</script>
+</body></html>

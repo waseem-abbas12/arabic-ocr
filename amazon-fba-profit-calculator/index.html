@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon FBA Profit Calculator: Fees, Margin and ROI</title>
+<meta name="description" content="Estimate Amazon FBA profit per unit from price, product cost, referral fee, FBA fee, inbound shipping and ads. Enter your own fee numbers.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/amazon-fba-profit-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Amazon FBA Profit Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/amazon-fba-profit-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the Amazon fees built in?", "acceptedAnswer": {"@type": "Answer", "text": "No. You enter the referral and FBA fees so the result matches current rules and your product size."}}, {"@type": "Question", "name": "What margin should I aim for?", "acceptedAnswer": {"@type": "Answer", "text": "Many sellers look for at least 20-30% margin after ads, but it depends on your costs and volume."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Amazon FBA Profit Calculator</h1>
+<p class="lead">Per-unit profit, margin and ROI.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="sp">Selling price ($)</label><input class="t" id="sp" type="number" step="any" value="25"></div><div><label class="f" for="cost">Product cost ($)</label><input class="t" id="cost" type="number" step="any" value="6"></div><div><label class="f" for="ref">Referral fee (%)</label><input class="t" id="ref" type="number" step="any" value="15"></div><div><label class="f" for="fba">FBA fulfilment fee ($)</label><input class="t" id="fba" type="number" step="any" value="4.5"></div><div><label class="f" for="inb">Inbound shipping per unit ($)</label><input class="t" id="inb" type="number" step="any" value="0.8"></div><div><label class="f" for="ads">Ads per unit sold ($)</label><input class="t" id="ads" type="number" step="any" value="2"></div><div><label class="f" for="ret">Return rate (%)</label><input class="t" id="ret" type="number" step="any" value="4"></div><div><label class="f" for="oth">Other costs per unit ($)</label><input class="t" id="oth" type="number" step="any" value="0.5"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Referral fee: <b id="o_rf">-</b></div><div class="stat">Profit per unit: <b id="o_p">-</b></div><div class="stat">Margin: <b id="o_m">-</b></div><div class="stat">ROI on inventory cost: <b id="o_roi">-</b></div><div class="stat">Units to earn $1,000: <b id="o_u">-</b></div></div>
+</section>
+<section class="prose">
+<h2>FBA profit per unit</h2><p>Enter the price, your landed product cost and the fees from Amazon's fee tables for your product size and category. The calculator subtracts the referral fee, FBA fulfilment fee, inbound shipping, advertising, returns and other costs.</p><p>Fee rates change, so use current numbers from Seller Central. Results are estimates.</p>
+<h2>FAQ</h2>
+<details><summary>Are the Amazon fees built in?</summary><p>No. You enter the referral and FBA fees so the result matches current rules and your product size.</p></details>
+<details><summary>What margin should I aim for?</summary><p>Many sellers look for at least 20-30% margin after ads, but it depends on your costs and volume.</p></details>
+<p>More tools: <a href="/roi-break-even-calculator/">ROI and break-even</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["sp", "cost", "ref", "fba", "inb", "ads", "ret", "oth"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var refund=v.sp*v.ret/100;var refee=v.sp*v.ref/100;var profit=v.sp-v.cost-refee-v.fba-v.inb-v.ads-refund-v.oth;var inv=v.cost+v.inb+v.oth;return {rf:f(refee),p:f(profit),m:f(v.sp?profit/v.sp*100:0,1)+"%",roi:f(inv?profit/inv*100:0,1)+"%",u:f(profit>0?1000/profit:0,0)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>
