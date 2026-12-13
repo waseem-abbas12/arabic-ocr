@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Converter: JPG, PNG and WebP Online (Free, Private)</title>
+<meta name="description" content="Convert images between JPG, PNG and WebP in your browser. No upload, no signup. Choose quality and download.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/image-format-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Format Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/image-format-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is quality lost?", "acceptedAnswer": {"@type": "Answer", "text": "JPG and WebP are lossy; use a high quality value. PNG is lossless."}}, {"@type": "Question", "name": "Are files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No, conversion runs in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Image Format Converter</h1>
+<p class="lead">Convert JPG, PNG and WebP images.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="image/*" class="t"><div class="row" style="margin-top:8px"><label class="opt">Convert to <select class="t" id="fmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label><label class="opt">Quality <input type="range" id="q" min="40" max="100" value="90"></label><button class="btn" id="go">Convert and download</button></div><p class="note" id="st"></p>
+</section>
+<section class="prose">
+<h2>Convert image formats</h2><p>Choose an image and the format you need. PNG keeps transparency and is lossless, JPG is small for photos, and WebP is smaller than both for the web. Transparent areas turn white when converting to JPG. Nothing is uploaded.</p>
+<h2>FAQ</h2>
+<details><summary>Is quality lost?</summary><p>JPG and WebP are lossy; use a high quality value. PNG is lossless.</p></details>
+<details><summary>Are files uploaded?</summary><p>No, conversion runs in your browser.</p></details>
+<p>More tools: <a href="/image-compressor/">Image compressor</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("Could not read this image"))};im.src=u})}
+function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function cv(im,w,h,bg){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);return c}
+$("go").onclick=function(){var f=$("fi").files[0];if(!f){$("st").textContent="Choose an image first.";return}var t=$("fmt").value;load(f).then(function(im){var c=cv(im,im.naturalWidth,im.naturalHeight,t==="image/jpeg"?"#fff":null);c.toBlob(function(b){if(!b){$("st").textContent="This browser cannot make "+t;return}var ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp"}[t];dl(b,f.name.replace(/\.[^.]+$/,"")+"."+ext);$("st").textContent="Done: "+Math.round(b.size/1024)+" KB"},t,$("q").value/100)}).catch(function(e){$("st").textContent=e.message})}})();
+</script>
+</body></html>

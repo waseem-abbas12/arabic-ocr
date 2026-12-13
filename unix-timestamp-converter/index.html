@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unix Timestamp Converter: Epoch to Date and Date to Epoch</title>
+<meta name="description" content="Convert Unix timestamps (seconds or milliseconds) to readable dates in UTC, Pakistan time and your local time, and convert dates back to timestamps.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/unix-timestamp-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unix Timestamp Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/unix-timestamp-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Seconds or milliseconds?", "acceptedAnswer": {"@type": "Answer", "text": "The tool guesses by size: 10 digits are seconds, 13 digits are milliseconds."}}, {"@type": "Question", "name": "What is 0?", "acceptedAnswer": {"@type": "Answer", "text": "1 January 1970, 00:00:00 UTC."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Unix Timestamp Converter</h1>
+<p class="lead">Epoch to date, and date to epoch.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="ts">Timestamp (leave empty for now)</label><input class="t" id="ts" value=""></div><div><label class="f" for="dt">Or a date/time (e.g. 2026-12-13 14:30 UTC)</label><input class="t" id="dt" value=""></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:200px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Epoch time</h2><p>Unix time counts seconds since 1 January 1970 UTC. Numbers below about 100 billion are treated as seconds, larger as milliseconds. Leave both boxes empty to see the current time, or type a date to get its timestamp.</p>
+<h2>FAQ</h2>
+<details><summary>Seconds or milliseconds?</summary><p>The tool guesses by size: 10 digits are seconds, 13 digits are milliseconds.</p></details>
+<details><summary>What is 0?</summary><p>1 January 1970, 00:00:00 UTC.</p></details>
+<p>More tools: <a href="/time-zone-converter/">Time zone converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["ts", "dt"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var t=v.ts.trim(),ms;if(v.dt.trim()){ms=Date.parse(v.dt.trim());if(isNaN(ms))return "Could not read that date. Try 2026-12-13T14:30:00Z"}else if(t===""){ms=Date.now()}else{var n=Number(t);if(!isFinite(n))return "Enter a number";ms=Math.abs(n)<1e11?n*1000:n}var d=new Date(ms);function z(tz){return d.toLocaleString("en-GB",{timeZone:tz,dateStyle:"full",timeStyle:"long"})}return "Seconds: "+Math.floor(ms/1000)+"\nMilliseconds: "+ms+"\nISO (UTC): "+d.toISOString()+"\nUTC: "+z("UTC")+"\nPakistan (PKT): "+z("Asia/Karachi")+"\nYour browser time: "+d.toString()})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV to JSON and JSON to CSV Converter (Free, Private)</title>
+<meta name="description" content="Convert CSV text to JSON and JSON arrays back to CSV in your browser. Handles quoted fields and commas.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/csv-json-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CSV and JSON Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/csv-json-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are numbers converted?", "acceptedAnswer": {"@type": "Answer", "text": "No. CSV values stay as strings."}}, {"@type": "Question", "name": "Can it handle large files?", "acceptedAnswer": {"@type": "Answer", "text": "It works for a few MB; very large files may be slow in the browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>CSV and JSON Converter</h1>
+<p class="lead">Convert between CSV and JSON.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">CSV to JSON</button><button class="btn ghost" data-i="1">JSON to CSV</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>CSV and JSON</h2><p>Paste CSV with a header row to get a JSON array of objects, or paste a JSON array of objects to get CSV. Quoted fields with commas and line breaks are handled. All values from CSV stay as text.</p>
+<h2>FAQ</h2>
+<details><summary>Are numbers converted?</summary><p>No. CSV values stay as strings.</p></details>
+<details><summary>Can it handle large files?</summary><p>It works for a few MB; very large files may be slow in the browser.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var rows=[],r=[],f='',q=false;for(var i=0;i<s.length;i++){var c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;r.push(f);f='';rows.push(r);r=[]}else f+=c}if(f!==''||r.length){r.push(f);rows.push(r)}rows=rows.filter(function(x){return x.join('')!==''});if(!rows.length)return '[]';var h=rows[0];return JSON.stringify(rows.slice(1).map(function(x){var o={};h.forEach(function(k,i){o[k]=x[i]===undefined?'':x[i]});return o}),null,2)},function(s){var a=JSON.parse(s);if(!Array.isArray(a))a=[a];var k=[];a.forEach(function(o){Object.keys(o).forEach(function(x){if(k.indexOf(x)<0)k.push(x)})});function q(v){v=v===undefined||v===null?'':typeof v==='object'?JSON.stringify(v):String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}return [k.map(q).join(',')].concat(a.map(function(o){return k.map(function(x){return q(o[x])}).join(',')})).join('\n')}],cur=0,SMP="name,city,age\nAli,\"Lahore, PK\",30\nSara,Chiniot,25";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add Watermark to Image Online: Text Watermark (Free, Private)</title>
+<meta name="description" content="Add a text watermark to a photo. Choose text, size, colour, opacity and position. Runs in your browser, no upload.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/add-watermark-to-image/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Add Watermark to Image", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/add-watermark-to-image/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I add a logo?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet; this tool adds text."}}, {"@type": "Question", "name": "Is my photo uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Add Watermark to Image</h1>
+<p class="lead">Protect your photos with a text watermark.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="image/*" class="t"><div class="row" style="margin-top:8px"><label class="opt">Text <input class="t" id="tx" value="© Your Name" style="width:180px"></label><label class="opt">Size % <input class="t" type="number" id="sz" value="5" style="width:70px"></label><label class="opt">Opacity <input type="range" id="op" min="10" max="100" value="55"></label><label class="opt">Colour <input type="color" id="co" value="#ffffff"></label><label class="opt">Position <select class="t" id="ps"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="c">Centre</option><option value="tile">Tiled</option></select></label></div><canvas id="cv" style="max-width:100%;margin-top:10px;border:1px solid var(--line)"></canvas><div class="row"><button class="btn" id="go">Download</button></div>
+</section>
+<section class="prose">
+<h2>Add a text watermark</h2><p>Type your name or brand, choose size, opacity, colour and position, then download the result as PNG. Tiled mode repeats the text diagonally, which is harder to crop out. A watermark discourages casual copying but cannot fully prevent it.</p>
+<h2>FAQ</h2>
+<details><summary>Can I add a logo?</summary><p>Not yet; this tool adds text.</p></details>
+<details><summary>Is my photo uploaded?</summary><p>No.</p></details>
+<p>More tools: <a href="/image-compressor/">Image compressor</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("Could not read this image"))};im.src=u})}
+function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function cv(im,w,h,bg){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);return c}
+var im=null;function draw(){if(!im)return;var W=im.naturalWidth,Hh=im.naturalHeight,c=$("cv");c.width=W;c.height=Hh;var x=c.getContext("2d");x.drawImage(im,0,0);var fs=Math.max(10,Math.round(Math.min(W,Hh)*(+$("sz").value||5)/100));x.font="bold "+fs+"px sans-serif";x.globalAlpha=$("op").value/100;x.fillStyle=$("co").value;x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=fs/8;var t=$("tx").value,p=$("ps").value,m=fs*0.6;
+ if(p==="tile"){x.save();x.rotate(-Math.PI/6);var tw=x.measureText(t).width+fs*2;for(var yy=-Hh;yy<Hh*2;yy+=fs*3)for(var xx=-W;xx<W*2;xx+=tw)x.fillText(t,xx,yy);x.restore()}else{x.textBaseline="alphabetic";var tw2=x.measureText(t).width;var px=p==="bl"?m:p==="c"?(W-tw2)/2:W-tw2-m,py=p==="c"?Hh/2+fs/3:Hh-m;x.fillText(t,px,py)}}
+$("fi").onchange=function(){var f=this.files[0];if(f)load(f).then(function(i){im=i;draw()})};["tx","sz","op","co","ps"].forEach(function(i){$(i).addEventListener("input",draw)});
+$("go").onclick=function(){if(!im)return;$("cv").toBlob(function(b){dl(b,"watermarked.png")},"image/png")}})();
+</script>
+</body></html>

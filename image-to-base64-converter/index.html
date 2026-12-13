@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to Base64 Converter: Data URI for HTML and CSS (Free)</title>
+<meta name="description" content="Convert an image to a Base64 data URI to embed in HTML or CSS. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/image-to-base64-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image to Base64 Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/image-to-base64-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I use Base64 images?", "acceptedAnswer": {"@type": "Answer", "text": "For tiny icons or email templates. Large images are better as normal files."}}, {"@type": "Question", "name": "Is the image uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Image to Base64 Converter</h1>
+<p class="lead">Get a data URI for your image.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="image/*" class="t"><img id="pv" alt="" style="max-width:200px;display:none;margin:8px 0"><label class="f" for="dst">Data URI</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy</button><button class="btn ghost" id="copyh">Copy as img tag</button></div><p class="note" id="st"></p>
+</section>
+<section class="prose">
+<h2>Embed images as Base64</h2><p>A data URI puts the image inside your HTML or CSS, saving a request. It makes the text about a third larger, so use it only for small icons, not large photos. Related: <a href="/base64-encode-decode/">Base64 text encoder</a>.</p>
+<h2>FAQ</h2>
+<details><summary>When should I use Base64 images?</summary><p>For tiny icons or email templates. Large images are better as normal files.</p></details>
+<details><summary>Is the image uploaded?</summary><p>No.</p></details>
+<p>More tools: <a href="/base64-encode-decode/">Base64 encoder</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var nm="";
+$("fi").onchange=function(){var f=this.files[0];if(!f)return;nm=f.name;var r=new FileReader();r.onload=function(){$("dst").value=r.result;$("pv").src=r.result;$("pv").style.display="block";$("st").textContent=Math.round(f.size/1024)+" KB image, "+Math.round(r.result.length/1024)+" KB as Base64 text (about 33% larger)"};r.readAsDataURL(f)};
+function cp(t,b,o){navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent=o},1200)})}
+$("copy").onclick=function(){cp($("dst").value,this,"Copy")};$("copyh").onclick=function(){cp('<img src="'+$("dst").value+'" alt="'+nm.replace(/"/g,"")+'">',this,"Copy as img tag")}})();
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to PDF Converter: JPG, PNG to PDF Online (Free, Private)</title>
+<meta name="description" content="Combine one or more images into a single PDF. Reorder, choose page size and download. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/image-to-pdf-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script src="/lib/pdf-lib.min.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image to PDF Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/image-to-pdf-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I mix JPG and PNG?", "acceptedAnswer": {"@type": "Answer", "text": "Yes."}}, {"@type": "Question", "name": "How do I reorder pages?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Up and Down buttons next to each file."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Image to PDF Converter</h1>
+<p class="lead">Turn photos and scans into one PDF.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="image/*" multiple class="t"><ol id="ls" style="padding-left:20px"></ol><div class="row"><label class="opt">Page <select class="t" id="pg"><option value="fit">Same size as image</option><option value="a4">A4</option></select></label><button class="btn" id="go">Create PDF</button></div><p class="note" id="st"></p>
+</section>
+<section class="prose">
+<h2>Images to one PDF</h2><p>Add photos, scans or screenshots, put them in order and create a PDF. Choose A4 pages with margins or pages that match each image. Images are converted to JPEG inside the PDF, so transparency becomes white. Nothing is uploaded.</p>
+<h2>FAQ</h2>
+<details><summary>Can I mix JPG and PNG?</summary><p>Yes.</p></details>
+<details><summary>How do I reorder pages?</summary><p>Use the Up and Down buttons next to each file.</p></details>
+<p>More tools: <a href="/pdf-merge-tool/">Merge PDF</a>, <a href="/image-compressor/">Image compressor</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("Could not read this image"))};im.src=u})}
+function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function cv(im,w,h,bg){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);return c}
+var F=[];function draw(){var l=$("ls");l.innerHTML="";F.forEach(function(f,i){var li=document.createElement("li");li.textContent=f.name+" ";[["Up",-1],["Down",1],["x",0]].forEach(function(b){var e=document.createElement("button");e.className="btn ghost";e.type="button";e.textContent=b[0];e.onclick=function(){if(!b[1])F.splice(i,1);else{var j=i+b[1];if(j<0||j>=F.length)return;var t=F[i];F[i]=F[j];F[j]=t}draw()};li.appendChild(e)});l.appendChild(li)})}
+$("fi").onchange=function(){Array.prototype.forEach.call(this.files,function(f){F.push(f)});this.value="";draw()};
+$("go").onclick=function(){if(!F.length){$("st").textContent="Add images first.";return}$("st").textContent="Working...";var P=window.PDFLib;P.PDFDocument.create().then(function(doc){var ch=Promise.resolve();F.forEach(function(f){ch=ch.then(function(){return load(f)}).then(function(im){var c=cv(im,im.naturalWidth,im.naturalHeight,"#fff");return new Promise(function(r){c.toBlob(r,"image/jpeg",0.92)}).then(function(b){return b.arrayBuffer()}).then(function(buf){return doc.embedJpg(buf)}).then(function(img){var w=img.width,h=img.height,pw=w,ph=h;if($("pg").value==="a4"){pw=595.28;ph=841.89;var s=Math.min((pw-40)/w,(ph-40)/h);w=w*s;h=h*s}else{var s2=Math.min(1,1400/Math.max(w,h));pw=w*s2;ph=h*s2;w=pw;h=ph}var pg=doc.addPage([pw,ph]);pg.drawImage(img,{x:(pw-w)/2,y:(ph-h)/2,width:w,height:h})})})});return ch.then(function(){return doc.save()})}).then(function(bytes){dl(new Blob([bytes],{type:"application/pdf"}),"images.pdf");$("st").textContent="Done: "+F.length+" page(s)."}).catch(function(e){$("st").textContent="Error: "+e.message})}})();
+</script>
+</body></html>

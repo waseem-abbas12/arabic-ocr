@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu OCR Online: Extract Urdu Text from Image (Free, Private)</title>
+<meta name="description" content="Convert an image of printed Urdu text into editable text for free. Runs in your browser, nothing is uploaded. Best on typed Naskh-style text.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/urdu-ocr/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script src="/arabic-ocr/vendor/tesseract.min.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Urdu OCR: Image to Urdu Text", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/urdu-ocr/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Urdu OCR free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no signup and no daily limit."}}, {"@type": "Question", "name": "Are my images uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The recognition runs in your browser."}}, {"@type": "Question", "name": "Why are some words wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Nastaliq fonts, handwriting and blurry images are hard for this engine. Proofread the result."}}, {"@type": "Question", "name": "Does it read English too?", "acceptedAnswer": {"@type": "Answer", "text": "This tool is set to Urdu. English words may be read poorly."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Urdu OCR: Image to Urdu Text</h1>
+<p class="lead">Upload an image and get editable Urdu text.</p></section>
+<section class="tool">
+<div id="drop" style="border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center"><input type="file" id="fi" accept="image/*"><p class="note">Choose a clear image of printed Urdu text (screenshot, scan or photo).</p></div>
+<img id="pv" alt="" style="max-width:100%;max-height:260px;display:none;margin:10px 0">
+<div class="row"><button class="btn" id="go" disabled>Extract Urdu text</button><span class="note" id="st"></span></div>
+<progress id="bar" max="100" value="0" style="width:100%;display:none"></progress>
+<label class="f" for="out">Extracted text (you can edit it)</label><textarea id="out" class="io" dir="rtl" style="min-height:180px;font-size:20px"></textarea>
+<div class="row"><button class="btn" id="copy">Copy</button><button class="btn ghost" id="dl">Download .txt</button></div>
+<p class="note">Runs in your browser; the image is never uploaded. The language file (about 1 MB) downloads once. Best on printed, typed Urdu in Naskh-style fonts; Nastaliq (newspapers, books) and handwriting are less accurate, so always proofread.</p>
+</section>
+<section class="prose">
+<h2>Urdu OCR in your browser</h2><p>This tool reads Urdu text from screenshots, scanned pages and photos and returns editable text you can copy or download. It uses the open-source Tesseract engine with its Urdu model, run on your device, so your documents stay private.</p><h2>What to expect</h2><p>Clear, typed Urdu in Naskh-style fonts is read well. Nastaliq text such as newspapers and printed books, low-quality photos and handwriting are read less accurately and will need correction. Crop to the text, use good lighting and a high-resolution image for better results.</p><h2>Related</h2><p>For Arabic text use <a href="/arabic-ocr/">Arabic OCR</a>. To type Urdu use the <a href="/urdu-keyboard-online/">Urdu keyboard</a>, and to save text as PDF use <a href="/urdu-text-to-pdf/">Urdu text to PDF</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Is Urdu OCR free?</summary><p>Yes, with no signup and no daily limit.</p></details>
+<details><summary>Are my images uploaded?</summary><p>No. The recognition runs in your browser.</p></details>
+<details><summary>Why are some words wrong?</summary><p>Nastaliq fonts, handwriting and blurry images are hard for this engine. Proofread the result.</p></details>
+<details><summary>Does it read English too?</summary><p>This tool is set to Urdu. English words may be read poorly.</p></details>
+<p>More tools: <a href="/arabic-ocr/">Arabic OCR</a>, <a href="/urdu-text-to-pdf/">Urdu text to PDF</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var file=null,worker=null;
+$("fi").onchange=function(){file=this.files[0];if(!file)return;$("pv").src=URL.createObjectURL(file);$("pv").style.display="block";$("go").disabled=false;$("st").textContent=""};
+function prep(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var s=Math.min(1,2200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c)};im.onerror=function(){rej(new Error("Could not read this image"))};im.src=u})}
+$("go").onclick=function(){if(!file)return;var b=$("go");b.disabled=true;$("bar").style.display="block";$("st").textContent="Loading Urdu language data...";
+ var base=new URL("/",location.href).href;
+ var wp=worker?Promise.resolve(worker):Tesseract.createWorker("urd",1,{workerPath:base+"arabic-ocr/vendor/worker.min.js",corePath:base+"arabic-ocr/core/",langPath:base+"urdu-ocr/lang/",gzip:true,logger:function(m){if(m.status==="recognizing text"){$("st").textContent="Reading text...";$("bar").value=Math.round((m.progress||0)*100)}}});
+ wp.then(function(w){worker=w;return prep(file).then(function(c){return w.recognize(c)})}).then(function(r){$("out").value=r.data.text.replace(/[ \t]+\n/g,"\n").trim();$("st").textContent="Done. Confidence "+Math.round(r.data.confidence)+"%. Please proofread."}).catch(function(e){$("st").textContent="Error: "+e.message}).then(function(){b.disabled=false;$("bar").style.display="none"})};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("out").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1200)})};
+$("dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+$("out").value],{type:"text/plain;charset=utf-8"}));a.download="urdu-ocr.txt";document.body.appendChild(a);a.click();a.remove()};})();
+</script>
+</body></html>

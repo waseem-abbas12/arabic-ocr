@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Resizer: Resize Photos by Width and Height Online (Free)</title>
+<meta name="description" content="Resize an image to exact pixels or by percentage. Keeps the aspect ratio. Runs in your browser, no upload.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/image-resizer/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Resizer", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/image-resizer/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the maximum size?", "acceptedAnswer": {"@type": "Answer", "text": "8,000 px per side, limited by browser memory."}}, {"@type": "Question", "name": "Does it keep transparency?", "acceptedAnswer": {"@type": "Answer", "text": "PNG, WebP and GIF inputs are saved as PNG with transparency; others are saved as JPG."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Image Resizer</h1>
+<p class="lead">Set a new width and height and download.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="image/*" class="t"><p class="note" id="info"></p><div class="row"><label class="opt">Width <input class="t" type="number" id="w" style="width:100px"></label><label class="opt">Height <input class="t" type="number" id="h" style="width:100px"></label><label class="opt"><input type="checkbox" id="lk" checked> Keep ratio</label><button class="btn" id="go">Resize and download</button></div><p class="note" id="st"></p>
+</section>
+<section class="prose">
+<h2>Resize an image</h2><p>Enter a width or height and the other follows if Keep ratio is on. Use it to fit upload limits, email or social posts. Enlarging a small image makes it blurry, so resize down when you can. For file size use the <a href="/image-compressor/">image compressor</a>.</p>
+<h2>FAQ</h2>
+<details><summary>What is the maximum size?</summary><p>8,000 px per side, limited by browser memory.</p></details>
+<details><summary>Does it keep transparency?</summary><p>PNG, WebP and GIF inputs are saved as PNG with transparency; others are saved as JPG.</p></details>
+<p>More tools: <a href="/image-compressor/">Image compressor</a>, <a href="/image-format-converter/">Image converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("Could not read this image"))};im.src=u})}
+function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function cv(im,w,h,bg){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);return c}
+var im=null,r=1;$("fi").onchange=function(){var f=this.files[0];if(!f)return;load(f).then(function(i){im=i;r=i.naturalWidth/i.naturalHeight;$("w").value=i.naturalWidth;$("h").value=i.naturalHeight;$("info").textContent="Original: "+i.naturalWidth+" x "+i.naturalHeight+" px"})};
+$("w").oninput=function(){if($("lk").checked)$("h").value=Math.round($("w").value/r)};$("h").oninput=function(){if($("lk").checked)$("w").value=Math.round($("h").value*r)};
+$("go").onclick=function(){if(!im){$("st").textContent="Choose an image first.";return}var w=Math.max(1,Math.min(8000,+$("w").value|0)),h=Math.max(1,Math.min(8000,+$("h").value|0));var f=$("fi").files[0],png=/png|webp|gif/.test(f.type);cv(im,w,h,png?null:"#fff").toBlob(function(b){dl(b,f.name.replace(/\.[^.]+$/,"")+"-"+w+"x"+h+(png?".png":".jpg"));$("st").textContent="Saved "+w+" x "+h+" px, "+Math.round(b.size/1024)+" KB"},png?"image/png":"image/jpeg",0.92)}})();
+</script>
+</body></html>

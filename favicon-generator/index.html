@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Favicon Generator: Make Favicon PNG and ICO from an Image or Text</title>
+<meta name="description" content="Create favicon PNG files (16, 32, 48, 180, 192, 512 px) from an image or from a letter and colour. Free, private, in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/favicon-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Favicon Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/favicon-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it make .ico files?", "acceptedAnswer": {"@type": "Answer", "text": "No, PNG icons, which all modern browsers support."}}, {"@type": "Question", "name": "Which image should I use?", "acceptedAnswer": {"@type": "Answer", "text": "A simple, square logo that is readable at 16 px."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Favicon Generator</h1>
+<p class="lead">Make favicon sizes from an image or a letter.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="image/*" class="t"><p class="note">Or leave the image empty and use a letter:</p><div class="row"><label class="opt">Letter <input class="t" id="lt" value="W" maxlength="2" style="width:60px"></label><label class="opt">Background <input type="color" id="bg" value="#0b6e4f"></label><label class="opt">Text <input type="color" id="fg" value="#ffffff"></label><label class="opt"><input type="checkbox" id="rd" checked> Rounded</label></div><div class="row" id="pv"></div><div class="row"><button class="btn" id="go">Download all sizes</button></div>
+</section>
+<section class="prose">
+<h2>Favicon sizes in one click</h2><p>Make a square icon from a logo or from a letter on a colour, preview every size and download the PNG files. Use 32 px for browser tabs, 180 px for Apple touch icon, and 192 and 512 px for web app manifests. Add them in your page head with link tags.</p><h2>HTML</h2><p>Example: a link tag with rel icon, type image/png, sizes 32x32 and href /favicon-32.png.</p>
+<h2>FAQ</h2>
+<details><summary>Does it make .ico files?</summary><p>No, PNG icons, which all modern browsers support.</p></details>
+<details><summary>Which image should I use?</summary><p>A simple, square logo that is readable at 16 px.</p></details>
+<p>More tools: <a href="/image-resizer/">Image resizer</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};function load(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){res(im)};im.onerror=function(){rej(new Error("Could not read this image"))};im.src=u})}
+function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function cv(im,w,h,bg){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}x.drawImage(im,0,0,w,h);return c}
+var S=[16,32,48,180,192,512],im=null;function mk(s){var c=document.createElement("canvas");c.width=c.height=s;var x=c.getContext("2d");if($("rd").checked){x.beginPath();x.moveTo(s*.2,0);x.arcTo(s,0,s,s,s*.2);x.arcTo(s,s,0,s,s*.2);x.arcTo(0,s,0,0,s*.2);x.arcTo(0,0,s,0,s*.2);x.closePath();x.clip()}
+ if(im){var m=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-m)/2,sy=(im.naturalHeight-m)/2;x.drawImage(im,sx,sy,m,m,0,0,s,s)}else{x.fillStyle=$("bg").value;x.fillRect(0,0,s,s);x.fillStyle=$("fg").value;x.font="bold "+Math.round(s*.62)+"px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText($("lt").value||"W",s/2,s/2+s*.04)}return c}
+function pv(){$("pv").innerHTML="";S.forEach(function(s){var c=mk(s);c.style.width=Math.min(s,96)+"px";c.title=s+"px";$("pv").appendChild(c)})}
+$("fi").onchange=function(){var f=this.files[0];if(f)load(f).then(function(i){im=i;pv()})};["lt","bg","fg","rd"].forEach(function(i){$(i).addEventListener("input",pv)});pv();
+$("go").onclick=function(){S.forEach(function(s,i){setTimeout(function(){mk(s).toBlob(function(b){dl(b,"favicon-"+s+".png")})},i*250)})}})();
+</script>
+</body></html>

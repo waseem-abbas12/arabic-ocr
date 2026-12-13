@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hash Generator: SHA-256, SHA-1, SHA-512 Online (Free, Private)</title>
+<meta name="description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text in your browser. Nothing is sent to a server.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/hash-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hash Generator (SHA)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/hash-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to paste passwords?", "acceptedAnswer": {"@type": "Answer", "text": "The hash is computed locally, but avoid pasting real secrets into any website out of habit."}}, {"@type": "Question", "name": "Why no MD5?", "acceptedAnswer": {"@type": "Answer", "text": "MD5 is not provided by the browser's secure crypto API and is not secure."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Hash Generator (SHA)</h1>
+<p class="lead">Type text, get its SHA hashes.</p></section>
+<section class="tool">
+<label class="f" for="src">Text</label><textarea id="src" class="io" style="min-height:100px">hello</textarea><div id="out" style="margin-top:10px"></div>
+</section>
+<section class="prose">
+<h2>SHA hashes</h2><p>A hash is a fixed-length fingerprint of text. The same text always gives the same hash, and a tiny change gives a completely different one. SHA-256 is the common choice. MD5 is not included because it is broken for security uses. Hashes are one-way, so they are not encryption. The text is hashed on your device.</p>
+<h2>FAQ</h2>
+<details><summary>Is it safe to paste passwords?</summary><p>The hash is computed locally, but avoid pasting real secrets into any website out of habit.</p></details>
+<details><summary>Why no MD5?</summary><p>MD5 is not provided by the browser&#x27;s secure crypto API and is not secure.</p></details>
+<p>More tools: <a href="/password-generator/">Password generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var A=["SHA-1","SHA-256","SHA-384","SHA-512"];
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}
+function run(){var d=new TextEncoder().encode($("src").value);Promise.all(A.map(function(a){return crypto.subtle.digest(a,d)})).then(function(r){$("out").innerHTML="";A.forEach(function(a,i){var p=document.createElement("p");p.style.wordBreak="break-all";var b=document.createElement("b");b.textContent=a+": ";var s=document.createElement("code");s.textContent=hex(r[i]);p.append(b,s);$("out").appendChild(p)})})}
+$("src").addEventListener("input",run);run();})();
+</script>
+</body></html>

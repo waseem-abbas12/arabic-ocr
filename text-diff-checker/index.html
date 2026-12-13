@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text Diff Checker: Compare Two Texts Line by Line (Free)</title>
+<meta name="description" content="Compare two pieces of text and see added and removed lines. Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/text-diff-checker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text Diff Checker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/text-diff-checker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it compare words?", "acceptedAnswer": {"@type": "Answer", "text": "No, whole lines."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Text Diff Checker</h1>
+<p class="lead">Paste two versions and see what changed.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div style="grid-column:1/-1"><label class="f" for="a">Original text</label><textarea class="io" id="a" style="min-height:110px">line one
+line two
+line three</textarea></div><div style="grid-column:1/-1"><label class="f" for="b">Changed text</label><textarea class="io" id="b" style="min-height:110px">line one
+line 2
+line three
+line four</textarea></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:240px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Find what changed</h2><p>Paste the original and the changed text. Lines starting with - were removed, lines starting with + were added and unmarked lines are the same. It compares whole lines using the longest common subsequence method.</p>
+<h2>FAQ</h2>
+<details><summary>Does it compare words?</summary><p>No, whole lines.</p></details>
+<details><summary>Is my text uploaded?</summary><p>No.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["a", "b"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var A=v.a.split("\n"),B=v.b.split("\n"),n=A.length,m=B.length;if(n*m>4000000)return "Texts are too long for this tool (max about 2000 lines each).";var T=[];for(var i=0;i<=n;i++){T.push(new Array(m+1).fill(0))}for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)T[i][j]=A[i]===B[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);var o=[],ad=0,rm=0;i=0;j=0;while(i<n&&j<m){if(A[i]===B[j]){o.push("  "+A[i]);i++;j++}else if(T[i+1][j]>=T[i][j+1]){o.push("- "+A[i]);i++;rm++}else{o.push("+ "+B[j]);j++;ad++}}while(i<n){o.push("- "+A[i++]);rm++}while(j<m){o.push("+ "+B[j++]);ad++}return "Removed: "+rm+"  Added: "+ad+"\n\n"+o.join("\n")})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

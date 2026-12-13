@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regex Tester: Test JavaScript Regular Expressions Online (Free)</title>
+<meta name="description" content="Test a regular expression against text and see every match with its position. Supports flags. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/regex-tester/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Regex Tester", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/regex-tester/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which regex flavour is it?", "acceptedAnswer": {"@type": "Answer", "text": "JavaScript (ECMAScript), the same as in browsers and Node.js."}}, {"@type": "Question", "name": "Why only one match?", "acceptedAnswer": {"@type": "Answer", "text": "Add the g flag to find all matches."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Regex Tester</h1>
+<p class="lead">See matches for a pattern and flags.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="pat">Pattern (without slashes)</label><input class="t" id="pat" value="(\d{4})-(\d{2})-(\d{2})"></div><div><label class="f" for="fl">Flags</label><input class="t" id="fl" value="g"></div><div style="grid-column:1/-1"><label class="f" for="txt">Test text</label><textarea class="io" id="txt" style="min-height:110px">Dates: 2026-12-13 and 2027-01-05.</textarea></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:200px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>Test your regex</h2><p>Enter a JavaScript regular expression without the slashes, set flags (g global, i ignore case, m multiline, s dotAll, u unicode) and paste text. Each match is listed with its position and capture groups. Matches stop at 500 to protect your browser.</p>
+<h2>FAQ</h2>
+<details><summary>Which regex flavour is it?</summary><p>JavaScript (ECMAScript), the same as in browsers and Node.js.</p></details>
+<details><summary>Why only one match?</summary><p>Add the g flag to find all matches.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["pat", "fl", "txt"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var re;try{re=new RegExp(v.pat,v.fl)}catch(e){return "Invalid pattern: "+e.message}var o=[],m,n=0;if(!re.global){m=re.exec(v.txt);if(m)o.push(fmt(m,++n))}else{var g=0;while((m=re.exec(v.txt))!==null&&g++<500){o.push(fmt(m,++n));if(m[0]==="")re.lastIndex++}}function fmt(m,i){return i+". \""+m[0]+"\" at index "+m.index+(m.length>1?"  groups: "+m.slice(1).map(function(x){return x===undefined?"-":"\""+x+"\""}).join(", "):"")}return o.length?o.length+" match(es)\n"+o.join("\n"):"No matches"})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>

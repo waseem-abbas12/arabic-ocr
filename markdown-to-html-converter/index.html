@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markdown to HTML Converter: Headings, Lists, Links (Free)</title>
+<meta name="description" content="Convert basic Markdown to clean HTML. Supports headings, bold, italic, code, links, lists and paragraphs. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/markdown-to-html-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Markdown to HTML Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/markdown-to-html-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it support tables?", "acceptedAnswer": {"@type": "Answer", "text": "No, only the basics listed above."}}, {"@type": "Question", "name": "Is raw HTML allowed?", "acceptedAnswer": {"@type": "Answer", "text": "It is escaped for safety."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Markdown to HTML Converter</h1>
+<p class="lead">Paste Markdown, get HTML.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Markdown to HTML</h2><p>This converter handles the common basics: # headings, **bold**, *italic*, `code`, [links](https://example.com), bullet and numbered lists and paragraphs. HTML in the input is escaped, so the output is safe to paste. It is not a full CommonMark implementation (no tables or code blocks).</p>
+<h2>FAQ</h2>
+<details><summary>Does it support tables?</summary><p>No, only the basics listed above.</p></details>
+<details><summary>Is raw HTML allowed?</summary><p>It is escaped for safety.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){function e(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}function il(t){t=e(t);t=t.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2">$1</a>');return t}var L=s.split(/\r?\n/),o=[],ul=false,ol=false,p=[];function fp(){if(p.length){o.push('<p>'+il(p.join(' '))+'</p>');p=[]}}function cl(){if(ul){o.push('</ul>');ul=false}if(ol){o.push('</ol>');ol=false}}L.forEach(function(l){var m;if(m=l.match(/^(#{1,6})\s+(.*)$/)){fp();cl();o.push('<h'+m[1].length+'>'+il(m[2])+'</h'+m[1].length+'>')}else if(m=l.match(/^\s*[-*]\s+(.*)$/)){fp();if(ol){o.push('</ol>');ol=false}if(!ul){o.push('<ul>');ul=true}o.push('<li>'+il(m[1])+'</li>')}else if(m=l.match(/^\s*\d+\.\s+(.*)$/)){fp();if(ul){o.push('</ul>');ul=false}if(!ol){o.push('<ol>');ol=true}o.push('<li>'+il(m[1])+'</li>')}else if(/^\s*$/.test(l)){fp();cl()}else{cl();p.push(l.trim())}});fp();cl();return o.join('\n')}],cur=0,SMP="# Title\n\nSome **bold** and *italic* text with a [link](https://example.com).\n\n- one\n- two\n\n1. first\n2. second";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>
