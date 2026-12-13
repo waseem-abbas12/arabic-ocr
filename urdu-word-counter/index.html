@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu Word Counter: Count Words, Characters &amp; Sentences Online (Free)</title>
+<meta name="description" content="Free Urdu and Arabic word counter. Paste your text to count words, characters, sentences, paragraphs, reading time and the most used words. Works with Urdu, Arabic and English. No upload.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/urdu-word-counter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Urdu Word Counter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://arabic-ocr.waseemabbas.online/urdu-word-counter/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does this word counter work for Urdu and Arabic?","acceptedAnswer":{"@type":"Answer","text":"Yes. It counts words separated by spaces and recognises Urdu and Arabic sentence marks such as the Urdu full stop (۔) and the Arabic question mark (؟), as well as English punctuation."}},
+{"@type":"Question","name":"How is reading time calculated?","acceptedAnswer":{"@type":"Answer","text":"Reading time assumes about 200 words per minute and speaking time about 130 words per minute. These are rough averages, so real times vary by reader."}},
+{"@type":"Question","name":"Is my text saved or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Counting happens in your browser and the text is never sent anywhere."}}
+]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Urdu &amp; Arabic Word Counter</h1>
+<p class="lead">Paste or type your text to count words, characters, sentences, paragraphs and reading time instantly.</p></section>
+<section class="tool">
+<label class="f" for="inp">Your text</label>
+<textarea id="inp" class="io" dir="auto" style="min-height:210px" placeholder="یہاں اپنا متن لکھیں یا پیسٹ کریں &nbsp;·&nbsp; اكتب أو الصق النص هنا"></textarea>
+<div class="stats">
+<div class="stat"><b id="w">0</b><small>words</small></div>
+<div class="stat"><b id="c">0</b><small>characters</small></div>
+<div class="stat"><b id="cn">0</b><small>characters, no spaces</small></div>
+<div class="stat"><b id="s">0</b><small>sentences</small></div>
+<div class="stat"><b id="p">0</b><small>paragraphs</small></div>
+<div class="stat"><b id="l">0</b><small>lines</small></div>
+<div class="stat"><b id="u">0</b><small>unique words</small></div>
+<div class="stat"><b id="rt">0 min</b><small>reading time</small></div>
+<div class="stat"><b id="st">0 min</b><small>speaking time</small></div>
+</div>
+<div class="row"><button class="btn ghost" id="clear">Clear</button><button class="btn ghost" id="sample">Try a sample</button></div>
+<h2 style="font-size:18px;margin:16px 0 6px">Most used words</h2>
+<div id="top" class="note">Type something to see the most used words.</div>
+<p class="note">Everything runs in your browser. Nothing is uploaded.</p>
+</section>
+<section class="prose">
+<h2>How the counts work</h2>
+<ul>
+<li><b>Words:</b> groups of letters separated by spaces or line breaks. This works the same for Urdu, Arabic and English.</li>
+<li><b>Sentences:</b> split at the Urdu full stop (۔), the Arabic question mark (؟), and the usual . ! ? marks.</li>
+<li><b>Paragraphs:</b> blocks of text separated by a blank line.</li>
+<li><b>Reading time:</b> about 200 words per minute. <b>Speaking time:</b> about 130 words per minute. Treat both as rough guides.</li>
+</ul>
+<h2>When a word counter helps</h2>
+<p>Use it for essays and assignments with a word limit, social media posts, article drafts, translations and subtitles. The unique-word count and the most used words list also help spot repeated words while editing.</p>
+<h2>FAQ</h2>
+<details><summary>Does it work for Urdu and Arabic?</summary><p>Yes. It handles Urdu, Arabic and English text, including the Urdu full stop and Arabic question mark.</p></details>
+<details><summary>How is reading time calculated?</summary><p>About 200 words per minute for reading and 130 for speaking. Real speeds vary.</p></details>
+<details><summary>Is my text saved?</summary><p>No. Counting happens in your browser only.</p></details>
+<p>Working from an image or screenshot? Use the <a href="/arabic-ocr/">free Arabic OCR</a> first, then paste the text here. To clean Arabic marks, see the <a href="/arabic-diacritics-remover/">diacritics remover</a>.</p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function fmt(m){if(m<=0)return '0 min';if(m<1)return '<1 min';return Math.round(m)+' min'}
+function run(){
+  var t=$('inp').value, trimmed=t.trim();
+  var words=trimmed?trimmed.split(/\s+/).filter(function(x){return /[\p{L}\p{N}]/u.test(x)}):[];
+  var nw=words.length;
+  $('w').textContent=nw;
+  $('c').textContent=t.length;
+  $('cn').textContent=t.replace(/\s/g,'').length;
+  var sents=trimmed?trimmed.split(/[.!?۔؟।]+/).filter(function(x){return /[\p{L}\p{N}]/u.test(x)}).length:0;
+  $('s').textContent=sents;
+  $('p').textContent=trimmed?trimmed.split(/\n\s*\n/).filter(function(x){return x.trim()}).length:0;
+  $('l').textContent=t?t.split(/\n/).length:0;
+  var freq={},seen=0;
+  words.forEach(function(x){var k=x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'').toLowerCase();if(!k)return;if(!freq[k]){freq[k]=0;seen++}freq[k]++});
+  $('u').textContent=seen;
+  $('rt').textContent=fmt(nw/200);$('st').textContent=fmt(nw/130);
+  var arr=Object.keys(freq).map(function(k){return [k,freq[k]]}).sort(function(a,b){return b[1]-a[1]}).filter(function(a){return a[1]>1}).slice(0,10);
+  var box=$('top');box.textContent='';
+  if(!arr.length){box.textContent=nw?'No word is repeated yet.':'Type something to see the most used words.';return}
+  arr.forEach(function(a){var s=document.createElement('span');s.className='stat';s.style.display='inline-block';s.style.margin='3px 6px 3px 0';s.textContent=a[0]+' × '+a[1];box.appendChild(s)});
+}
+$('inp').addEventListener('input',run);
+$('clear').onclick=function(){$('inp').value='';run()};
+$('sample').onclick=function(){$('inp').value='اردو ایک خوبصورت زبان ہے۔ اردو پاکستان کی قومی زبان ہے۔ ہم اردو بولتے ہیں!\n\nالعربية لغة جميلة. هل تتحدث العربية؟';run()};
+run();
+})();
+</script>
+</body></html>
