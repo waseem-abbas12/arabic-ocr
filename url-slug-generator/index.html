@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>URL Slug Generator: Turn a Title into an SEO-Friendly Slug</title>
+<meta name="description" content="Convert a page title into a clean lowercase URL slug with hyphens. Removes accents and special characters.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/url-slug-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL Slug Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/url-slug-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use hyphens or underscores?", "acceptedAnswer": {"@type": "Answer", "text": "Hyphens. Search engines treat them as word separators."}}, {"@type": "Question", "name": "How long should a slug be?", "acceptedAnswer": {"@type": "Answer", "text": "Keep it under about 60 characters and include the main keyword."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>URL Slug Generator</h1>
+<p class="lead">Make clean URL slugs from titles, one per line.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>SEO-friendly URLs</h2><p>A good slug is short, lowercase, uses hyphens between words and has no special characters. Enter one title per line to get one slug per line. Accented letters are simplified and non-Latin letters such as Urdu are removed, so write an English slug for Urdu pages.</p>
+<h2>FAQ</h2>
+<details><summary>Should I use hyphens or underscores?</summary><p>Hyphens. Search engines treat them as word separators.</p></details>
+<details><summary>How long should a slug be?</summary><p>Keep it under about 60 characters and include the main keyword.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){return s.split(/\r?\n/).map(function(l){return l.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}).join('\n')}],cur=0,SMP="10 Best Tools for Urdu Typing & OCR!";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

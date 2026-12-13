@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Extra Spaces and Line Breaks: Clean Pasted Text</title>
+<meta name="description" content="Remove double spaces, trim lines and delete extra line breaks from pasted text. Free online text cleaner.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/remove-extra-spaces/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remove Extra Spaces and Line Breaks", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/remove-extra-spaces/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it change my words?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only whitespace is changed."}}, {"@type": "Question", "name": "Does it work for Urdu text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It handles spaces and line breaks in any language."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Remove Extra Spaces and Line Breaks</h1>
+<p class="lead">Clean up text copied from PDFs, emails and websites.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">Collapse spaces</button><button class="btn ghost" data-i="1">Remove blank lines</button><button class="btn ghost" data-i="2">Join into one line</button><button class="btn ghost" data-i="3">Remove all spaces</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Clean up messy text</h2><p>Text copied from PDFs or chat apps often has double spaces, broken lines and blank rows. Pick an option to collapse spaces, remove blank lines, join everything into a single line or strip all spaces.</p>
+<h2>FAQ</h2>
+<details><summary>Will it change my words?</summary><p>No. Only whitespace is changed.</p></details>
+<details><summary>Does it work for Urdu text?</summary><p>Yes. It handles spaces and line breaks in any language.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){return s.replace(/[ \t]+/g,' ').split(/\r?\n/).map(function(l){return l.trim()}).join('\n').trim()},function(s){return s.split(/\r?\n/).filter(function(l){return l.trim()}).join('\n')},function(s){return s.replace(/\s*\r?\n\s*/g,' ').replace(/[ \t]+/g,' ').trim()},function(s){return s.replace(/\s+/g,'')}],cur=0,SMP="This   is  a   messy\n\n\n text   with   extra   spaces.   \n\nPDF  copied   lines.";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

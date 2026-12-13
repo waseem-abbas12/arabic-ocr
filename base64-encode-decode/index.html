@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base64 Encode and Decode Online (UTF-8, Urdu and Arabic Safe)</title>
+<meta name="description" content="Encode text to Base64 or decode Base64 to text. Handles UTF-8 including Urdu and Arabic. Free and private.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/base64-encode-decode/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Base64 Encode and Decode", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/base64-encode-decode/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Base64 secure?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only changes the format. Use real encryption for secrets."}}, {"@type": "Question", "name": "Why does decoding fail?", "acceptedAnswer": {"@type": "Answer", "text": "The input may contain characters that are not valid Base64, or the original data was not text."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Base64 Encode and Decode</h1>
+<p class="lead">Convert text to Base64 and back, with full Unicode support.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">Encode</button><button class="btn ghost" data-i="1">Decode</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>What is Base64?</h2><p>Base64 turns data into plain letters and digits so it can travel in emails, URLs and JSON. It is an encoding, not encryption: anyone can decode it, so never use it to hide passwords.</p><h2>Unicode safe</h2><p>This tool encodes text as UTF-8 first, so Urdu, Arabic and emoji round-trip correctly, unlike the basic browser function.</p>
+<h2>FAQ</h2>
+<details><summary>Is Base64 secure?</summary><p>No. It only changes the format. Use real encryption for secrets.</p></details>
+<details><summary>Why does decoding fail?</summary><p>The input may contain characters that are not valid Base64, or the original data was not text.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var b=new TextEncoder().encode(s),r='';b.forEach(function(x){r+=String.fromCharCode(x)});return btoa(r)},function(s){var r=atob(s.trim().replace(/-/g,'+').replace(/_/g,'/'));var a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return new TextDecoder().decode(a)}],cur=0,SMP="اردو متن Hello";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character Counter: Count Characters, Words and Lines (Twitter, SMS, SEO)</title>
+<meta name="description" content="Count characters with and without spaces, words and lines in your text. Check limits for tweets, SMS, meta titles and descriptions.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/character-counter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Character Counter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/character-counter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are spaces counted?", "acceptedAnswer": {"@type": "Answer", "text": "Yes in the first number; the second number excludes all whitespace."}}, {"@type": "Question", "name": "Why does an emoji count as 2?", "acceptedAnswer": {"@type": "Answer", "text": "Many emoji use two UTF-16 units. Platforms may count them differently."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Character Counter</h1>
+<p class="lead">Count characters, words and lines, and check common limits.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Count characters online</h2><p>Paste your text to see characters with and without spaces, words and lines, plus how many characters you have left for a post on X, a meta title, a meta description and SMS parts. Characters are counted as in JavaScript strings, so an emoji can count as two.</p><h2>Urdu text</h2><p>For Urdu and Arabic text with sentences and reading time, use the <a href="/urdu-word-counter/">Urdu word counter</a>. SMS in Urdu uses Unicode, which allows only 70 characters per part.</p>
+<h2>FAQ</h2>
+<details><summary>Are spaces counted?</summary><p>Yes in the first number; the second number excludes all whitespace.</p></details>
+<details><summary>Why does an emoji count as 2?</summary><p>Many emoji use two UTF-16 units. Platforms may count them differently.</p></details>
+<p>More tools: <a href="/urdu-word-counter/">Urdu word counter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var c=s.length,nsp=s.replace(/\s/g,'').length,w=(s.match(/\S+/g)||[]).length,l=s?s.split(/\r?\n/).length:0;var sms=c<=160?1:Math.ceil(c/153);return 'Characters: '+c+'\nCharacters without spaces: '+nsp+'\nWords: '+w+'\nLines: '+l+'\n\nLimits\nX / Twitter post (280): '+(280-c)+' left\nMeta title (about 60): '+(60-c)+' left\nMeta description (about 155): '+(155-c)+' left\nSMS (GSM, 160 per part): '+sms+' part(s)'}],cur=0,SMP="Free Urdu and Arabic tools that run in your browser.";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

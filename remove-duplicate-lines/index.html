@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Duplicate Lines Online: Dedupe, Sort and Clean a List</title>
+<meta name="description" content="Remove duplicate lines from a list, optionally sort, trim spaces and ignore case. Free and private.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/remove-duplicate-lines/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remove Duplicate Lines", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/remove-duplicate-lines/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the first occurrence kept?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The first copy of each line stays and later copies are removed."}}, {"@type": "Question", "name": "How big a list can I paste?", "acceptedAnswer": {"@type": "Answer", "text": "Tens of thousands of lines work fine in a modern browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Remove Duplicate Lines</h1>
+<p class="lead">Clean a list: remove repeats, empty lines and extra spaces.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">Remove duplicates</button><button class="btn ghost" data-i="1">Sort A-Z</button><button class="btn ghost" data-i="2">Dedupe + sort</button><button class="btn ghost" data-i="3">Reverse lines</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Remove duplicate lines</h2><p>Paste a list of emails, keywords, URLs or names, one per line. The tool removes repeated lines (ignoring case and spaces at the ends) and drops empty lines. You can also sort the list or reverse it.</p><h2>Good for</h2><p>Cleaning keyword lists, mailing lists and exported data before you import them elsewhere.</p>
+<h2>FAQ</h2>
+<details><summary>Is the first occurrence kept?</summary><p>Yes. The first copy of each line stays and later copies are removed.</p></details>
+<details><summary>How big a list can I paste?</summary><p>Tens of thousands of lines work fine in a modern browser.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var seen={},o=[];s.split(/\r?\n/).forEach(function(l){var t=l.trim();if(!t)return;var k=t.toLowerCase();if(!seen[k]){seen[k]=1;o.push(t)}});return o.join('\n')},function(s){return s.split(/\r?\n/).filter(function(l){return l.trim()}).sort(function(a,b){return a.localeCompare(b)}).join('\n')},function(s){var seen={},o=[];s.split(/\r?\n/).forEach(function(l){var t=l.trim();if(t&&!seen[t.toLowerCase()]){seen[t.toLowerCase()]=1;o.push(t)}});return o.sort(function(a,b){return a.localeCompare(b)}).join('\n')},function(s){return s.split(/\r?\n/).reverse().join('\n')}],cur=0,SMP="apple\nBanana\napple\n\ncherry\nbanana ";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

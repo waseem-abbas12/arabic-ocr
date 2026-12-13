@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu Lorem Ipsum Generator: Dummy Urdu Text for Designs</title>
+<meta name="description" content="Generate placeholder Urdu text for web designs, mockups and layouts. Choose the number of paragraphs.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/urdu-lorem-ipsum-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Urdu Lorem Ipsum Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/urdu-lorem-ipsum-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the text meaningful?", "acceptedAnswer": {"@type": "Answer", "text": "No. Words are picked at random, so sentences do not make sense. It is for layout only."}}, {"@type": "Question", "name": "Can I copy it into Figma or Word?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy the output and paste it anywhere that supports Unicode Urdu."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Urdu Lorem Ipsum Generator</h1>
+<p class="lead">Dummy Urdu paragraphs for layouts and mockups.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Dummy Urdu text</h2><p>Type the number of paragraphs (1 to 20) in the input box and the generator creates placeholder Urdu text. It is made from common Urdu words in random order, so it has no real meaning. Use it to check fonts, line height and layout in right-to-left designs.</p><h2>Do not publish it</h2><p>Replace placeholder text with real content before launch. For fonts see the <a href="/urdu-font-generator/">Urdu font generator</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Is the text meaningful?</summary><p>No. Words are picked at random, so sentences do not make sense. It is for layout only.</p></details>
+<details><summary>Can I copy it into Figma or Word?</summary><p>Yes. Copy the output and paste it anywhere that supports Unicode Urdu.</p></details>
+<p>More tools: <a href="/urdu-font-generator/">Urdu font generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var n=Math.max(1,Math.min(20,parseInt(s)||3));var W='اردو زبان کتاب علم وقت شہر دوست محنت گھر بازار سفر خبر موسم رنگ روشنی پانی راستہ خواب کام لوگ دنیا صبح شام باغ پھول درخت آسمان زمین سمندر پہاڑ دریا کھیل کھانا چائے لباس تحفہ خط نقشہ مدرسہ دفتر دکان سڑک گاڑی ریل ہوا بارش دھوپ سردی گرمی بہار خزاں'.split(' ');var E=['اور','کے','میں','سے','کی','کا','ہے','تھا','بہت','ایک','یہ','وہ','نہیں','بھی','لیے'];var out=[];var seed=7;function r(m){seed=(seed*9301+49297)%233280;return Math.floor(seed/233280*m)}for(var p=0;p<n;p++){var sent=[];var ns=3+r(3);for(var i=0;i<ns;i++){var w=[];var nw=6+r(6);for(var j=0;j<nw;j++){w.push(j%3===1?E[r(E.length)]:W[r(W.length)])}sent.push(w.join(' ')+'۔')}out.push(sent.join(' '))}return out.join('\n\n')}],cur=0,SMP="3";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON Formatter and Validator: Beautify, Minify and Check JSON</title>
+<meta name="description" content="Format, minify and validate JSON online. Shows an error message if the JSON is invalid. Free and runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/json-formatter-validator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JSON Formatter and Validator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/json-formatter-validator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing happens in your browser."}}, {"@type": "Question", "name": "Why do I get 'Unexpected token'?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a trailing comma, single quotes or a missing bracket near the position shown."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>JSON Formatter and Validator</h1>
+<p class="lead">Beautify, minify and validate JSON.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">Format</button><button class="btn ghost" data-i="1">Minify</button><button class="btn ghost" data-i="2">Validate</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Format and validate JSON</h2><p>Paste JSON and press Format to indent it, Minify to remove spaces or Validate to check syntax. Errors show the message from the browser's JSON parser.</p><h2>Common JSON mistakes</h2><p>Single quotes instead of double quotes, trailing commas, unquoted keys and comments are not allowed in JSON.</p>
+<h2>FAQ</h2>
+<details><summary>Is my data uploaded?</summary><p>No. Parsing happens in your browser.</p></details>
+<details><summary>Why do I get &#x27;Unexpected token&#x27;?</summary><p>Usually a trailing comma, single quotes or a missing bracket near the position shown.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){return JSON.stringify(JSON.parse(s),null,2)},function(s){return JSON.stringify(JSON.parse(s))},function(s){JSON.parse(s);return 'Valid JSON'}],cur=0,SMP="{\"name\":\"Waseem\",\"tools\":[1,2,3],\"active\":true}";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>
