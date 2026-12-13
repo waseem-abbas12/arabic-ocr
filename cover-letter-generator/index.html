@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cover Letter Generator: Fill-in Template for Job Applications</title>
+<meta name="description" content="Create a professional cover letter from your name, the job, company and skills. A clean template you can edit. No AI, no signup.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/cover-letter-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cover Letter Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/cover-letter-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. It fills a fixed template with your words, so nothing is invented."}}, {"@type": "Question", "name": "How can I improve it?", "acceptedAnswer": {"@type": "Answer", "text": "Replace the generic sentences with a real achievement and why you want this company."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Cover Letter Generator</h1>
+<p class="lead">Lines: your name, job title, company, years of experience, 3 skills separated by commas, one achievement.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>A simple cover letter template</h2><p>Fill in your details on the lines shown and get a clean first draft. It is a template, not a written-for-you letter: add specific numbers and one detail about the company to make it yours. Keep a cover letter to one page.</p>
+<h2>FAQ</h2>
+<details><summary>Does it use AI?</summary><p>No. It fills a fixed template with your words, so nothing is invented.</p></details>
+<details><summary>How can I improve it?</summary><p>Replace the generic sentences with a real achievement and why you want this company.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var L=s.split(/\r?\n/).map(function(x){return x.trim()}),n=L[0]||'Your Name',j=L[1]||'the position',c=L[2]||'your company',y=L[3]||'several',sk=(L[4]||'').split(',').map(function(x){return x.trim()}).filter(Boolean),a=L[5]||'';var s2=sk.length?sk.slice(0,-1).join(', ')+(sk.length>1?' and ':'')+sk[sk.length-1]:'my core skills';return 'Dear Hiring Manager,\n\nI am writing to apply for the '+j+' role at '+c+'. With '+y+' years of experience, I have built strong skills in '+s2+', and I would like to bring them to your team.\n\n'+(a?'In my recent work, '+a+(/[.!?]$/.test(a)?'':'.')+' I focus on results and clear communication.\n\n':'')+'I would welcome the chance to discuss how I can contribute to '+c+'. Thank you for your time and consideration.\n\nSincerely,\n'+n}],cur=0,SMP="Ali Khan\nWeb Developer\nTechnova\n4\nReact, Node.js, SEO\nI built an online store that doubled monthly orders in six months";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

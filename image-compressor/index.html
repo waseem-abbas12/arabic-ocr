@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Compressor: Reduce JPG, PNG and WebP Size in Your Browser</title>
+<meta name="description" content="Compress and resize images online without uploading them. Choose quality and maximum width, convert to JPG or WebP, and download.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/image-compressor/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image Compressor and Resizer", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/image-compressor/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The image is processed with your browser's canvas; no server is involved."}}, {"@type": "Question", "name": "Why did my PNG get bigger?", "acceptedAnswer": {"@type": "Answer", "text": "PNG is lossless and the quality slider does not apply. Try WebP or JPG, or reduce the width."}}, {"@type": "Question", "name": "Does it keep EXIF data?", "acceptedAnswer": {"@type": "Answer", "text": "No. Re-encoding removes metadata such as camera and location information."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Image Compressor and Resizer</h1>
+<p class="lead">Shrink image files in your browser. Nothing is uploaded.</p></section>
+<section class="tool">
+<div class="row"><input type="file" id="files" accept="image/*" multiple class="t" style="max-width:320px"></div>
+<div class="row" style="margin:8px 0"><label class="opt">Quality <input type="range" id="q" min="30" max="100" value="75"> <b id="qv">75</b>%</label><label class="opt">Max width (px, 0 = keep) <input class="t" type="number" id="mw" value="1600" min="0" style="width:100px"></label><label class="opt">Format <select class="t" id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label></div>
+<div id="list"></div>
+<p class="note">Files stay on your device. PNG ignores the quality slider and is only reduced by lowering the width. Transparent areas become white in JPG.</p>
+</section>
+<section class="prose">
+<h2>Compress images without uploading</h2><p>Select one or more images, set the quality and a maximum width and the compressed files are ready to download at once. Because everything runs in your browser, your photos never leave your device.</p><h2>Settings that work</h2><p>For websites, JPG or WebP at 70 to 80% quality and a maximum width of 1200 to 1600 pixels cuts file size a lot with little visible loss. WebP is usually smaller than JPG at the same quality.</p>
+<h2>FAQ</h2>
+<details><summary>Is it really private?</summary><p>Yes. The image is processed with your browser&#x27;s canvas; no server is involved.</p></details>
+<details><summary>Why did my PNG get bigger?</summary><p>PNG is lossless and the quality slider does not apply. Try WebP or JPG, or reduce the width.</p></details>
+<details><summary>Does it keep EXIF data?</summary><p>No. Re-encoding removes metadata such as camera and location information.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function kb(n){return n>1048576?(n/1048576).toFixed(2)+" MB":(n/1024).toFixed(1)+" KB"}
+var files=[];
+function one(file,row){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var mw=+$("mw").value||0,w=img.naturalWidth,h=img.naturalHeight;if(mw&&w>mw){h=Math.round(h*mw/w);w=mw}
+ var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d"),t=$("fmt").value;if(t==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,w,h)}x.drawImage(img,0,0,w,h);
+ c.toBlob(function(b){var ext=t==="image/jpeg"?"jpg":t==="image/webp"?"webp":"png",name=file.name.replace(/\.[^.]+$/,"")+"-small."+ext;
+  var pct=Math.round((1-b.size/file.size)*100),url=URL.createObjectURL(b);
+  row.innerHTML="";var s=document.createElement("span");s.textContent=file.name+": "+kb(file.size)+" \u2192 "+kb(b.size)+" ("+(pct>=0?"-"+pct+"%":"+"+Math.abs(pct)+"%")+", "+w+"x"+h+") ";var a=document.createElement("a");a.href=url;a.download=name;a.className="btn";a.textContent="Download";a.style.cssText="margin-left:8px;display:inline-block";row.appendChild(s);row.appendChild(a);row.setAttribute("data-out",b.size)},t,t==="image/png"?undefined:(+$("q").value)/100);URL.revokeObjectURL(u)};img.src=u}
+function render(){var L=$("list");L.innerHTML="";files.forEach(function(f){var r=document.createElement("div");r.style.cssText="padding:8px 0;border-top:1px solid var(--line)";r.textContent="Working on "+f.name+"...";L.appendChild(r);one(f,r)})}
+$("files").onchange=function(){files=[].slice.call(this.files);render()};["q","mw","fmt"].forEach(function(i){$(i).addEventListener("input",function(){$("qv").textContent=$("q").value;if(files.length)render()})});})();
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pakistan Salary Tax Calculator 2026-27: Monthly Tax and Take-Home Pay</title>
+<meta name="description" content="Estimate income tax and take-home pay for salaried individuals in Pakistan using the FY2026-27 slabs. Enter monthly salary.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/pakistan-salary-tax-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pakistan Salary Tax Calculator 2026-27", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/pakistan-salary-tax-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the tax-free limit Rs 600,000?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the budget kept the tax-free annual income at Rs 600,000."}}, {"@type": "Question", "name": "Does it work for freelancers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Freelancers, IT exporters and businesses have different rules. Use this for salaried income only."}}, {"@type": "Question", "name": "Which year is this for?", "acceptedAnswer": {"@type": "Answer", "text": "Tax year 2027, July 2026 to June 2027."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Pakistan Salary Tax Calculator 2026-27</h1>
+<p class="lead">Monthly and yearly income tax for salaried individuals.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="m">Monthly taxable salary (PKR)</label><input class="t" id="m" type="number" step="any" value="250000"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Annual taxable income: <b id="o_a">-</b></div><div class="stat">Annual tax: <b id="o_t">-</b></div><div class="stat">Monthly tax: <b id="o_m">-</b></div><div class="stat">Monthly take-home: <b id="o_h">-</b></div><div class="stat">Effective tax rate: <b id="o_e">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Salaried income tax slabs, FY2026-27</h2><p>This calculator uses the reported FY2026-27 slabs for salaried individuals: nothing up to Rs 600,000 a year, then 1% up to 1.2 million, 11% up to 2.2 million, 20% up to 3.2 million, 25% up to 4.1 million, 29% up to 5.6 million, 32% up to 7 million and 35% above 7 million. The 9% surcharge was reported as abolished for salaried individuals.</p><h2>Limits of this estimate</h2><p>It treats your input as fully taxable salary. Real tax depends on exempt allowances, tax credits, other income and rule changes. Rates change with each budget, so confirm with FBR or your employer's payroll before relying on it.</p>
+<h2>FAQ</h2>
+<details><summary>Is the tax-free limit Rs 600,000?</summary><p>Yes, the budget kept the tax-free annual income at Rs 600,000.</p></details>
+<details><summary>Does it work for freelancers?</summary><p>No. Freelancers, IT exporters and businesses have different rules. Use this for salaried income only.</p></details>
+<details><summary>Which year is this for?</summary><p>Tax year 2027, July 2026 to June 2027.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["m"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var a=v.m*12,t=0;var S=[[600000,0,0],[1200000,6000,0.01],[2200000,116000,0.11],[3200000,316000,0.2],[4100000,541000,0.25],[5600000,976000,0.29],[7000000,1424000,0.32]];
+ if(a<=600000)t=0;else if(a<=1200000)t=(a-600000)*0.01;else if(a<=2200000)t=6000+(a-1200000)*0.11;else if(a<=3200000)t=116000+(a-2200000)*0.2;else if(a<=4100000)t=316000+(a-3200000)*0.25;else if(a<=5600000)t=541000+(a-4100000)*0.29;else if(a<=7000000)t=976000+(a-5600000)*0.32;else t=1424000+(a-7000000)*0.35;
+ return {a:f(a),t:f(t),m:f(t/12),h:f(v.m-t/12),e:f(a?t/a*100:0,2)+"%"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

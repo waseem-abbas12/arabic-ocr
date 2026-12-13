@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Link Generator: Create a wa.me Click-to-Chat Link</title>
+<meta name="description" content="Create a WhatsApp click-to-chat link with a ready message. Enter your number with country code. Free, no signup.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/whatsapp-link-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "WhatsApp Link Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/whatsapp-link-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a plus sign?", "acceptedAnswer": {"@type": "Answer", "text": "No. Digits only, country code first."}}, {"@type": "Question", "name": "Does the other person need to save my number?", "acceptedAnswer": {"@type": "Answer", "text": "No. The link opens a chat with the number directly."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>WhatsApp Link Generator</h1>
+<p class="lead">Line 1: phone number with country code. Line 2 onwards: the message.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Click-to-chat link</h2><p>Type the number with country code on line 1 (for Pakistan 92 then the number without the leading zero) and an optional pre-filled message from line 2. The tool creates a wa.me link and an HTML button you can paste on a website, bio or invoice.</p>
+<h2>FAQ</h2>
+<details><summary>Do I need a plus sign?</summary><p>No. Digits only, country code first.</p></details>
+<details><summary>Does the other person need to save my number?</summary><p>No. The link opens a chat with the number directly.</p></details>
+<p>More tools: <a href="/qr-code-generator/">QR code generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var L=s.split(/\r?\n/),n=(L[0]||'').replace(/\D/g,'').replace(/^00/,''),m=L.slice(1).join('\n').trim();if(!n)return 'Enter the phone number on line 1';if(n.charAt(0)==='0')return 'Use the international format without the leading 0, e.g. 923001234567';var u='https://wa.me/'+n+(m?'?text='+encodeURIComponent(m):'');return u+'\n\nHTML button:\n<a href="'+u+'" target="_blank" rel="noopener">Chat on WhatsApp</a>'}],cur=0,SMP="923001234567\nHello, I want a quote for a tensile shade.";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

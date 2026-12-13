@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upwork Proposal Template Generator: Cover Letter for Freelance Jobs</title>
+<meta name="description" content="Fill in the client&#x27;s need, your skill and a relevant project to get a short proposal draft for Upwork and other freelance platforms.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/upwork-proposal-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Proposal Template Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/upwork-proposal-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it for Upwork only?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works for Fiverr messages, LinkedIn and email pitches."}}, {"@type": "Question", "name": "How long should a proposal be?", "acceptedAnswer": {"@type": "Answer", "text": "Under 150 words is a good target."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Freelance Proposal Template Generator</h1>
+<p class="lead">Lines: client name, their need, your solution, a similar project, a question for the client, your name.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Short proposals get replies</h2><p>Clients read many proposals. The structure here is: address the client, show you understood the need, state your approach, give one relevant example, ask one smart question and end with a clear next step. Edit the draft so it sounds like you and mentions details from the job post.</p>
+<h2>FAQ</h2>
+<details><summary>Is it for Upwork only?</summary><p>No. It works for Fiverr messages, LinkedIn and email pitches.</p></details>
+<details><summary>How long should a proposal be?</summary><p>Under 150 words is a good target.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var L=s.split(/\r?\n/).map(function(x){return x.trim()}),c=L[0]||'there',need=L[1]||'your project',sol=L[2]||'deliver it step by step',pr=L[3]||'',q=L[4]||'',n=L[5]||'Your Name';return 'Hi '+c+',\n\nI read your post about '+need+'. I can '+sol+'.\n\n'+(pr?'A similar project I completed: '+pr+(/[.!?]$/.test(pr)?'':'.')+'\n\n':'')+(q?'One question before I start: '+q+(/\?$/.test(q)?'':'?')+'\n\n':'')+'I can begin right away and will share progress often. Happy to start with a quick call or message.\n\nBest regards,\n'+n}],cur=0,SMP="Sara\nan online store for handmade furniture\nbuild a fast Shopify store with product pages and checkout\nI built a furniture store with 200 products and 1.5 second load times\nDo you already have product photos?\nWaseem";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

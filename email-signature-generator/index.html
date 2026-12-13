@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Email Signature Generator: Simple HTML Signature for Gmail and Outlook</title>
+<meta name="description" content="Create a clean HTML email signature with name, title, phone, website and email. Copy the code and paste it into your email settings.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/email-signature-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Email Signature Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/email-signature-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it include a logo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Images in signatures are often blocked by email clients; add one by hand if you need it."}}, {"@type": "Question", "name": "Will it look the same everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "Table-based HTML is the most compatible format, but clients can differ slightly."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Email Signature Generator</h1>
+<p class="lead">Lines: name, title, company, phone, email, website.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>HTML email signature</h2><p>Fill the six lines and copy the HTML. In Gmail, pasting HTML into the signature box does not render code, so use a browser extension or paste the rendered result: open the code in a browser, select the signature and copy it into Gmail's signature editor. Outlook allows HTML signature files.</p>
+<h2>FAQ</h2>
+<details><summary>Does it include a logo?</summary><p>No. Images in signatures are often blocked by email clients; add one by hand if you need it.</p></details>
+<details><summary>Will it look the same everywhere?</summary><p>Table-based HTML is the most compatible format, but clients can differ slightly.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var L=s.split(/\r?\n/).map(function(x){return x.trim()});function e(x){return (x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}var h='<table cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;font-size:14px;color:#222"><tr><td style="padding-right:12px;border-right:3px solid #0b6e4f"></td><td style="padding-left:12px"><div style="font-size:16px;font-weight:bold">'+e(L[0])+'</div><div>'+e(L[1])+(L[2]?' | '+e(L[2]):'')+'</div>';if(L[3])h+='<div>Phone: <a href="tel:'+e(L[3].replace(/\s/g,''))+'" style="color:#0b6e4f">'+e(L[3])+'</a></div>';if(L[4])h+='<div>Email: <a href="mailto:'+e(L[4])+'" style="color:#0b6e4f">'+e(L[4])+'</a></div>';if(L[5])h+='<div>Web: <a href="'+e(L[5])+'" style="color:#0b6e4f">'+e(L[5].replace(/^https?:\/\//,''))+'</a></div>';return h+'</td></tr></table>'}],cur=0,SMP="Waseem Abbas\nFounder & CEO\nWatech\n+92 300 0000000\nname@example.com\nhttps://example.com";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>
