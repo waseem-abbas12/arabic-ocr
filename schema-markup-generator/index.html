@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schema Markup Generator: JSON-LD for FAQ, LocalBusiness, Article, Product</title>
+<meta name="description" content="Generate JSON-LD structured data for FAQ, local business, article and product pages. Copy and paste into your page. Free.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/schema-markup-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Schema Markup Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/schema-markup-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I paste the code?", "acceptedAnswer": {"@type": "Answer", "text": "Inside the head or body of the page, in a script tag of type application/ld+json."}}, {"@type": "Question", "name": "Does schema guarantee rich results?", "acceptedAnswer": {"@type": "Answer", "text": "No. It makes a page eligible; search engines decide whether to show them."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Schema Markup Generator</h1>
+<p class="lead">Create JSON-LD structured data to paste into your page head.</p></section>
+<section class="tool">
+<label class="f">Type</label><select class="t" id="type" style="max-width:260px"><option value="faq">FAQ page</option><option value="biz">Local business</option><option value="art">Article</option><option value="prod">Product</option></select>
+<div id="fields" style="margin:10px 0"></div>
+<label class="f">JSON-LD</label><textarea id="dst" class="io" style="min-height:260px;font-family:monospace" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy with script tag</button></div>
+<p class="note">Only mark up content that is visible on the page. Test the result with Google's Rich Results Test before publishing.</p>
+</section>
+<section class="prose">
+<h2>What is schema markup?</h2><p>Schema markup is structured data in JSON-LD format that tells search engines what a page is about: a FAQ, a business, an article or a product. It can make results eligible for rich features. Choose a type, fill the fields and paste the generated script into your page.</p><h2>Rules to follow</h2><p>The markup must match what visitors see on the page. Google has limited FAQ rich results to a small set of sites, but the markup is still valid and helps other search and AI systems read the page.</p>
+<h2>FAQ</h2>
+<details><summary>Where do I paste the code?</summary><p>Inside the head or body of the page, in a script tag of type application/ld+json.</p></details>
+<details><summary>Does schema guarantee rich results?</summary><p>No. It makes a page eligible; search engines decide whether to show them.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var F={faq:[["q1","Question 1","What are your opening hours?"],["a1","Answer 1","We are open Monday to Saturday, 9am to 6pm."],["q2","Question 2",""],["a2","Answer 2",""],["q3","Question 3",""],["a3","Answer 3",""]],
+biz:[["name","Business name","Watech"],["url","Website","https://example.com"],["tel","Phone","+92 300 0000000"],["street","Street","Main Road"],["city","City","Chiniot"],["region","Region / state","Punjab"],["country","Country code","PK"],["hours","Opening hours (e.g. Mo-Sa 09:00-18:00)","Mo-Sa 09:00-18:00"],["btype","Business type","LocalBusiness"]],
+art:[["head","Headline","My article title"],["author","Author name","Your Name"],["pub","Published (YYYY-MM-DD)","2026-12-13"],["img","Image URL",""],["url","Page URL","https://example.com/article"]],
+prod:[["name","Product name","Sheesham Wood Table"],["desc","Description","Handmade solid wood table"],["img","Image URL",""],["brand","Brand","Your Brand"],["price","Price","45000"],["cur","Currency","PKR"],["avail","Availability (InStock/OutOfStock)","InStock"]]};
+function gen(){var t=$("type").value,v={};F[t].forEach(function(f){v[f[0]]=$(f[0]).value.trim()});var o;
+ if(t==="faq"){var me=[];[1,2,3].forEach(function(i){if(v["q"+i]&&v["a"+i])me.push({"@type":"Question",name:v["q"+i],acceptedAnswer:{"@type":"Answer",text:v["a"+i]}})});o={"@context":"https://schema.org","@type":"FAQPage",mainEntity:me}}
+ else if(t==="biz"){o={"@context":"https://schema.org","@type":v.btype||"LocalBusiness",name:v.name,url:v.url,telephone:v.tel,address:{"@type":"PostalAddress",streetAddress:v.street,addressLocality:v.city,addressRegion:v.region,addressCountry:v.country},openingHours:v.hours}}
+ else if(t==="art"){o={"@context":"https://schema.org","@type":"Article",headline:v.head,author:{"@type":"Person",name:v.author},datePublished:v.pub,mainEntityOfPage:v.url};if(v.img)o.image=v.img}
+ else{o={"@context":"https://schema.org","@type":"Product",name:v.name,description:v.desc,brand:{"@type":"Brand",name:v.brand},offers:{"@type":"Offer",price:v.price,priceCurrency:v.cur,availability:"https://schema.org/"+(v.avail||"InStock")}};if(v.img)o.image=v.img}
+ $("dst").value=JSON.stringify(o,null,2)}
+function fields(){var d=$("fields");d.innerHTML="";F[$("type").value].forEach(function(f){var l=document.createElement("label");l.className="f";l.textContent=f[1];var i=document.createElement("input");i.className="t";i.id=f[0];i.value=f[2];i.addEventListener("input",gen);d.appendChild(l);d.appendChild(i)});gen()}
+$("type").onchange=fields;
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText('<script type="application/ld+json">\n'+$("dst").value+'\n<\/script>').then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy with script tag"},1200)})};fields();})();
+</script>
+</body></html>

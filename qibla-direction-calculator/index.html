@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qibla Direction Calculator: Find Qibla Bearing from Your Location</title>
+<meta name="description" content="Calculate the Qibla direction in degrees from true north for any latitude and longitude, or use your device location. Free.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/qibla-direction-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Qibla Direction Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/qibla-direction-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Qibla bearing in Lahore?", "acceptedAnswer": {"@type": "Answer", "text": "About 260 degrees, a little north of due west."}}, {"@type": "Question", "name": "Does the tool send my location anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculation runs in your browser; location is only read if you press the button."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Qibla Direction Calculator</h1>
+<p class="lead">Find the Qibla bearing for your city or current location.</p></section>
+<section class="tool">
+<div class="row"><select class="t" id="city" style="max-width:240px"><option value="">Choose a city</option><option value="31.5204,74.3587">Lahore</option><option value="24.8607,67.0011">Karachi</option><option value="33.6844,73.0479">Islamabad</option><option value="31.7167,72.9833">Chiniot</option><option value="25.2048,55.2708">Dubai</option><option value="51.5072,-0.1276">London</option><option value="40.7128,-74.006">New York</option></select><button class="btn ghost" id="loc">Use my location</button></div>
+<div class="row" style="margin-top:8px"><label class="opt">Latitude <input class="t" type="number" step="any" id="lat" value="31.7167" style="width:130px"></label><label class="opt">Longitude <input class="t" type="number" step="any" id="lon" value="72.9833" style="width:130px"></label></div>
+<div class="stats" style="margin-top:12px"><div class="stat">Qibla bearing: <b id="br">-</b></div><div class="stat">Direction: <b id="dir">-</b></div><div class="stat">Distance to Kaaba: <b id="di">-</b></div></div>
+<div style="display:flex;justify-content:center;margin-top:12px"><svg width="220" height="220" viewBox="-110 -110 220 220"><circle r="100" fill="#fff" stroke="#c9d3dd" stroke-width="2"/><text y="-84" text-anchor="middle" font-size="14" fill="#14213d">N</text><g id="needle"><line y1="10" y2="-80" stroke="#0b6e4f" stroke-width="5" stroke-linecap="round"/><polygon points="0,-90 -9,-70 9,-70" fill="#0b6e4f"/></g><circle r="5" fill="#14213d"/></svg></div>
+<p class="note">Bearing is measured clockwise from true north (not magnetic north). On a phone compass, allow for magnetic declination.</p>
+</section>
+<section class="prose">
+<h2>Qibla direction from your location</h2><p>The Qibla is the direction of the Kaaba in Makkah (21.4225 N, 39.8262 E). This calculator gives the great-circle bearing from your latitude and longitude, measured clockwise from true north, plus the distance to the Kaaba.</p><h2>Using the bearing</h2><p>Face the bearing on a compass. A phone compass shows magnetic north, which differs from true north by a few degrees depending on where you are, so check your local declination or compare with a known landmark. From Pakistan the Qibla is roughly west, slightly north of west.</p>
+<h2>FAQ</h2>
+<details><summary>What is the Qibla bearing in Lahore?</summary><p>About 260 degrees, a little north of due west.</p></details>
+<details><summary>Does the tool send my location anywhere?</summary><p>No. The calculation runs in your browser; location is only read if you press the button.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var KL=21.4225*Math.PI/180,KO=39.8262*Math.PI/180;
+function run(){var la=parseFloat($("lat").value),lo=parseFloat($("lon").value);if(isNaN(la)||isNaN(lo)||Math.abs(la)>90||Math.abs(lo)>180)return;
+ var p=la*Math.PI/180,d=(KO-lo*Math.PI/180);var y=Math.sin(d),x=Math.cos(p)*Math.tan(KL)-Math.sin(p)*Math.cos(d);var b=(Math.atan2(y,x)*180/Math.PI+360)%360;
+ var a=Math.sin((KL-p)/2),c=Math.sin(d/2),h=a*a+Math.cos(p)*Math.cos(KL)*c*c,dist=2*6371*Math.asin(Math.sqrt(h));
+ var N=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+ $("br").textContent=b.toFixed(1)+"\u00b0";$("dir").textContent=N[Math.round(b/22.5)%16];$("di").textContent=Math.round(dist).toLocaleString("en-US")+" km";$("needle").setAttribute("transform","rotate("+b+")")}
+$("city").onchange=function(){if(this.value){var p=this.value.split(",");$("lat").value=p[0];$("lon").value=p[1];run()}};
+["lat","lon"].forEach(function(i){$(i).addEventListener("input",run)});
+$("loc").onclick=function(){if(!navigator.geolocation){alert("Location is not available");return}navigator.geolocation.getCurrentPosition(function(p){$("lat").value=p.coords.latitude.toFixed(4);$("lon").value=p.coords.longitude.toFixed(4);run()},function(){$("loc").textContent="Location blocked"})};run();})();
+</script>
+</body></html>

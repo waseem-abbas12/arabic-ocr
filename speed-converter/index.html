@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speed Converter: km/h, mph, m/s and Knots</title>
+<meta name="description" content="Convert speed between kilometres per hour, miles per hour, metres per second and knots.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/speed-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Speed Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/speed-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 100 km/h in mph?", "acceptedAnswer": {"@type": "Answer", "text": "About 62.14 mph."}}, {"@type": "Question", "name": "What is a knot?", "acceptedAnswer": {"@type": "Answer", "text": "One nautical mile per hour."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Speed Converter</h1>
+<p class="lead">km/h, mph, m/s and knots.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="v">Value</label><input class="t" id="v" type="number" step="any" value="100"></div><div><label class="f" for="u">From</label><select class="t" id="u"><option value="kmh" selected>km/h</option><option value="mph">mph</option><option value="ms">m/s</option><option value="kn">Knots</option></select></div></div><div class="stats" style="margin-top:14px"><div class="stat">km/h: <b id="o_a">-</b></div><div class="stat">mph: <b id="o_b">-</b></div><div class="stat">m/s: <b id="o_c">-</b></div><div class="stat">Knots: <b id="o_d">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Speed conversions</h2><p>1 mph = 1.609344 km/h, 1 m/s = 3.6 km/h and 1 knot = 1.852 km/h.</p>
+<h2>FAQ</h2>
+<details><summary>What is 100 km/h in mph?</summary><p>About 62.14 mph.</p></details>
+<details><summary>What is a knot?</summary><p>One nautical mile per hour.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["v", "u"],SEL=["u"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var ms=({kmh:1/3.6,mph:.44704,ms:1,kn:.514444})[v.u]*v.v;return {a:f(ms*3.6,3),b:f(ms/.44704,3),c:f(ms,3),d:f(ms/.514444,3)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Length Converter: Feet, Inches, Metres, Centimetres, Km, Miles</title>
+<meta name="description" content="Convert length between metres, centimetres, millimetres, kilometres, inches, feet, yards and miles.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/length-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Length Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/length-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cm in 5 feet 7 inches?", "acceptedAnswer": {"@type": "Answer", "text": "67 inches x 2.54 = 170.18 cm."}}, {"@type": "Question", "name": "Is a nautical mile the same?", "acceptedAnswer": {"@type": "Answer", "text": "No. A nautical mile is 1,852 m."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Length Converter</h1>
+<p class="lead">Convert between metric and imperial lengths.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="v">Value</label><input class="t" id="v" type="number" step="any" value="1"></div><div><label class="f" for="u">From</label><select class="t" id="u"><option value="mm">Millimetre</option><option value="cm">Centimetre</option><option value="m">Metre</option><option value="km">Kilometre</option><option value="in">Inch</option><option value="ft" selected>Foot</option><option value="yd">Yard</option><option value="mi">Mile</option></select></div></div><div class="stats" style="margin-top:14px"><div class="stat">Millimetres: <b id="o_mm">-</b></div><div class="stat">Centimetres: <b id="o_cm">-</b></div><div class="stat">Metres: <b id="o_m">-</b></div><div class="stat">Kilometres: <b id="o_km">-</b></div><div class="stat">Inches: <b id="o_i">-</b></div><div class="stat">Feet: <b id="o_ft">-</b></div><div class="stat">Yards: <b id="o_y">-</b></div><div class="stat">Miles: <b id="o_mi">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Exact conversions</h2><p>1 inch = 2.54 cm exactly, 1 foot = 0.3048 m, 1 yard = 0.9144 m and 1 mile = 1,609.344 m. Pick the unit you have and read all the others at once.</p>
+<h2>FAQ</h2>
+<details><summary>How many cm in 5 feet 7 inches?</summary><p>67 inches x 2.54 = 170.18 cm.</p></details>
+<details><summary>Is a nautical mile the same?</summary><p>No. A nautical mile is 1,852 m.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["v", "u"],SEL=["u"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var m=({mm:.001,cm:.01,m:1,km:1000,"in":.0254,ft:.3048,yd:.9144,mi:1609.344})[v.u]*v.v;return {mm:f(m*1000,3),cm:f(m*100,3),m:f(m,4),km:f(m/1000,6),i:f(m/.0254,3),ft:f(m/.3048,4),y:f(m/.9144,4),mi:f(m/1609.344,6)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

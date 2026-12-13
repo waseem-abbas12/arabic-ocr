@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keyword Density Checker: Word Frequency Counter for SEO</title>
+<meta name="description" content="Count how often each word appears in your text and see the percentage. Spot overused keywords. Works with English, Urdu and Arabic.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/keyword-density-checker/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Keyword Density Checker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/keyword-density-checker/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work for Urdu?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Words are found using Unicode letters, so Urdu, Arabic and English work."}}, {"@type": "Question", "name": "What density should I aim for?", "acceptedAnswer": {"@type": "Answer", "text": "No fixed number. Use the keyword where it fits naturally."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Keyword Density Checker</h1>
+<p class="lead">Find the most repeated words in your content.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">Single words</button><button class="btn ghost" data-i="1">Two-word phrases</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Check keyword density</h2><p>Paste your article to see the 25 most used words and their share of the total. Switch to two-word phrases to find repeated phrases. Stop words such as 'the' appear too, so look for your target keyword in the list.</p><h2>How much is too much?</h2><p>There is no ideal percentage. Write naturally; if one phrase makes up several percent of the text it probably sounds repetitive.</p>
+<h2>FAQ</h2>
+<details><summary>Does it work for Urdu?</summary><p>Yes. Words are found using Unicode letters, so Urdu, Arabic and English work.</p></details>
+<details><summary>What density should I aim for?</summary><p>No fixed number. Use the keyword where it fits naturally.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var w=(s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]),t=w.length,m={};w.forEach(function(x){if(x.length>1)m[x]=(m[x]||0)+1});var a=Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b)}).slice(0,25);return 'Total words: '+t+'\n\n'+a.map(function(k){return k+' - '+m[k]+' ('+(m[k]/t*100).toFixed(2)+'%)'}).join('\n')},function(s){var w=(s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]),m={};for(var i=0;i<w.length-1;i++){var k=w[i]+' '+w[i+1];m[k]=(m[k]||0)+1}var a=Object.keys(m).filter(function(k){return m[k]>1}).sort(function(a,b){return m[b]-m[a]}).slice(0,25);return a.length?a.map(function(k){return k+' - '+m[k]}).join('\n'):'No repeated two-word phrases.'}],cur=0,SMP="Urdu keyboard online. Type with the Urdu keyboard and copy text. The keyboard works on phones and laptops.";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

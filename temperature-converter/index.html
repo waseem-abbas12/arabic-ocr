@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temperature Converter: Celsius, Fahrenheit and Kelvin</title>
+<meta name="description" content="Convert temperature between Celsius, Fahrenheit and Kelvin instantly.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/temperature-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Temperature Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/temperature-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 98.6 F in Celsius?", "acceptedAnswer": {"@type": "Answer", "text": "37 C, normal body temperature."}}, {"@type": "Question", "name": "Can Kelvin be negative?", "acceptedAnswer": {"@type": "Answer", "text": "No. 0 K is absolute zero."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Temperature Converter</h1>
+<p class="lead">Celsius, Fahrenheit and Kelvin.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="v">Value</label><input class="t" id="v" type="number" step="any" value="25"></div><div><label class="f" for="u">From</label><select class="t" id="u"><option value="c" selected>Celsius</option><option value="f">Fahrenheit</option><option value="k">Kelvin</option></select></div></div><div class="stats" style="margin-top:14px"><div class="stat">Celsius: <b id="o_c">-</b></div><div class="stat">Fahrenheit: <b id="o_f">-</b></div><div class="stat">Kelvin: <b id="o_k">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Formulas</h2><p>F = C x 9/5 + 32. C = (F - 32) x 5/9. K = C + 273.15. Water freezes at 0 C (32 F) and boils at 100 C (212 F) at sea level.</p>
+<h2>FAQ</h2>
+<details><summary>What is 98.6 F in Celsius?</summary><p>37 C, normal body temperature.</p></details>
+<details><summary>Can Kelvin be negative?</summary><p>No. 0 K is absolute zero.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["v", "u"],SEL=["u"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var c=v.u==="c"?v.v:v.u==="f"?(v.v-32)*5/9:v.v-273.15;return {c:f(c,2)+" \u00b0C",f:f(c*9/5+32,2)+" \u00b0F",k:f(c+273.15,2)+" K"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

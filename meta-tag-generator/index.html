@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta Tag Generator: Title, Description and Open Graph Tags</title>
+<meta name="description" content="Generate HTML meta tags, Open Graph and Twitter card tags from a title, description and URL. Copy and paste into your page head.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/meta-tag-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meta Tag Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/meta-tag-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do meta descriptions affect ranking?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly, but a good one improves clicks."}}, {"@type": "Question", "name": "What is Open Graph?", "acceptedAnswer": {"@type": "Answer", "text": "Tags that control how your page looks when shared on Facebook, WhatsApp and LinkedIn."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Meta Tag Generator</h1>
+<p class="lead">Fill the lines below and get ready-to-paste meta tags.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Meta tags for SEO and sharing</h2><p>Enter four lines in the input box: line 1 the page title, line 2 the description, line 3 the page URL and line 4 an image URL (optional). The tool writes the title, description, canonical, Open Graph and Twitter card tags.</p><h2>Length guide</h2><p>Titles around 50 to 60 characters and descriptions around 120 to 155 characters usually display fully in search results. The tool warns when you go over.</p>
+<h2>FAQ</h2>
+<details><summary>Do meta descriptions affect ranking?</summary><p>Not directly, but a good one improves clicks.</p></details>
+<details><summary>What is Open Graph?</summary><p>Tags that control how your page looks when shared on Facebook, WhatsApp and LinkedIn.</p></details>
+<p>More tools: <a href="/schema-markup-generator/">Schema generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var L=s.split(/\r?\n/);var t=(L[0]||'').trim(),d=(L[1]||'').trim(),u=(L[2]||'').trim(),i=(L[3]||'').trim();function e(x){return x.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}var o='<title>'+e(t)+'</title>\n<meta name="description" content="'+e(d)+'">\n';if(u)o+='<link rel="canonical" href="'+e(u)+'">\n';o+='<meta property="og:type" content="website">\n<meta property="og:title" content="'+e(t)+'">\n<meta property="og:description" content="'+e(d)+'">\n';if(u)o+='<meta property="og:url" content="'+e(u)+'">\n';if(i)o+='<meta property="og:image" content="'+e(i)+'">\n';o+='<meta name="twitter:card" content="'+(i?'summary_large_image':'summary')+'">\n<meta name="twitter:title" content="'+e(t)+'">\n<meta name="twitter:description" content="'+e(d)+'">';var w=[];if(t.length>60)w.push('Title is '+t.length+' characters; aim for 60 or fewer.');if(d.length>160)w.push('Description is '+d.length+' characters; aim for 155 or fewer.');return o+(w.length?'\n\n<!-- '+w.join(' ')+' -->':'')}],cur=0,SMP="Free Urdu Tools Online\nUrdu keyboard, OCR and converters that run in your browser.\nhttps://example.com/\nhttps://example.com/preview.png";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

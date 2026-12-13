@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Tasbih Counter: Digital Dhikr Counter with Target</title>
+<meta name="description" content="A simple digital tasbih counter. Tap to count, set a target such as 33 or 100, and reset anytime. Saves your count on your device.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/tasbih-counter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online Tasbih Counter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/tasbih-counter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Once the page has loaded, yes. Counting needs no internet."}}, {"@type": "Question", "name": "Is my count shared?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is stored only in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Online Tasbih Counter</h1>
+<p class="lead">Tap to count your dhikr.</p></section>
+<section class="tool">
+<div style="text-align:center"><div id="n" style="font:700 72px system-ui;margin:10px 0">0</div><div class="stat" style="display:inline-block">Target: <b id="tg">33</b> &nbsp; Rounds: <b id="rd">0</b></div>
+<div class="row" style="justify-content:center;margin:14px 0"><button class="btn" id="tap" style="font-size:28px;padding:22px 60px">Tap</button></div>
+<div class="row" style="justify-content:center"><select class="t" id="target" style="max-width:120px"><option>33</option><option>99</option><option>100</option><option>500</option><option>1000</option></select><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="reset">Reset</button></div></div>
+<p class="note">The count is saved in this browser only.</p>
+</section>
+<section class="prose">
+<h2>Digital tasbih</h2><p>Tap the button to count each dhikr. Choose a target (33, 99, 100, 500 or 1000); when you reach it the counter completes a round and starts again, vibrating on phones that support it. Your count stays on your device when you close the page.</p>
+<h2>FAQ</h2>
+<details><summary>Does it work offline?</summary><p>Once the page has loaded, yes. Counting needs no internet.</p></details>
+<details><summary>Is my count shared?</summary><p>No. It is stored only in your browser.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var c=0,rd=0;
+try{c=+localStorage.getItem("tc")||0;rd=+localStorage.getItem("tr")||0;var t=localStorage.getItem("tt");if(t)$("target").value=t}catch(e){}
+function save(){try{localStorage.setItem("tc",c);localStorage.setItem("tr",rd);localStorage.setItem("tt",$("target").value)}catch(e){}}
+function show(){$("n").textContent=c;$("rd").textContent=rd;$("tg").textContent=$("target").value}
+$("tap").onclick=function(){c++;if(c>=+$("target").value){rd++;c=0;if(navigator.vibrate)navigator.vibrate(200)}save();show()};
+$("undo").onclick=function(){if(c>0)c--;else if(rd>0){rd--;c=+$("target").value-1}save();show()};
+$("reset").onclick=function(){c=0;rd=0;save();show()};$("target").onchange=function(){c=0;save();show()};show();})();
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weight Converter: Kg to Pounds, Grams, Ounces and Tonnes</title>
+<meta name="description" content="Convert weight between kilograms, pounds, grams, ounces and tonnes.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/weight-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Weight Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/weight-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many pounds is 70 kg?", "acceptedAnswer": {"@type": "Answer", "text": "About 154.32 lb."}}, {"@type": "Question", "name": "Which maund does Pakistan use?", "acceptedAnswer": {"@type": "Answer", "text": "Traditional is 37.3242 kg; the metric trade maund is 40 kg. This tool uses 37.3242."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Weight Converter</h1>
+<p class="lead">Kilograms, pounds, ounces and more.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="v">Value</label><input class="t" id="v" type="number" step="any" value="70"></div><div><label class="f" for="u">From</label><select class="t" id="u"><option value="g">Gram</option><option value="kg" selected>Kilogram</option><option value="lb">Pound</option><option value="oz">Ounce</option><option value="t">Tonne</option><option value="maund">Maund (40 kg)</option><option value="seer">Seer (0.9331 kg)</option></select></div></div><div class="stats" style="margin-top:14px"><div class="stat">Grams: <b id="o_g">-</b></div><div class="stat">Kilograms: <b id="o_kg">-</b></div><div class="stat">Pounds: <b id="o_lb">-</b></div><div class="stat">Ounces: <b id="o_oz">-</b></div><div class="stat">Tonnes: <b id="o_t">-</b></div><div class="stat">Maund: <b id="o_m">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Common weights</h2><p>1 kg = 2.2046 lb, 1 lb = 453.59 g, 1 oz = 28.35 g. In South Asia a traditional maund is about 37.32 kg and a seer about 0.933 kg (1 maund = 40 seer); government and trade may use 40 kg for a maund, so confirm the convention for your market.</p>
+<h2>FAQ</h2>
+<details><summary>How many pounds is 70 kg?</summary><p>About 154.32 lb.</p></details>
+<details><summary>Which maund does Pakistan use?</summary><p>Traditional is 37.3242 kg; the metric trade maund is 40 kg. This tool uses 37.3242.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["v", "u"],SEL=["u"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var kg=({g:.001,kg:1,lb:.45359237,oz:.028349523125,t:1000,maund:37.3242,seer:0.93310})[v.u]*v.v;return {g:f(kg*1000,2),kg:f(kg,4),lb:f(kg/.45359237,4),oz:f(kg/.028349523125,3),t:f(kg/1000,6),m:f(kg/37.3242,4)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

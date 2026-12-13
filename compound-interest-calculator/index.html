@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest Calculator: Future Value with Monthly Deposits</title>
+<meta name="description" content="Calculate the future value of savings with compound interest and optional monthly deposits.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/compound-interest-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compound Interest Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/compound-interest-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the return guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a projection using a fixed rate."}}, {"@type": "Question", "name": "Are taxes and inflation included?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Compound Interest Calculator</h1>
+<p class="lead">See how savings grow with compounding.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="p">Starting amount</label><input class="t" id="p" type="number" step="any" value="100000"></div><div><label class="f" for="m">Monthly deposit</label><input class="t" id="m" type="number" step="any" value="10000"></div><div><label class="f" for="r">Yearly rate (%)</label><input class="t" id="r" type="number" step="any" value="10"></div><div><label class="f" for="y">Years</label><input class="t" id="y" type="number" step="any" value="5"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Future value: <b id="o_f">-</b></div><div class="stat">Total you deposited: <b id="o_d">-</b></div><div class="stat">Interest earned: <b id="o_i">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Formula</h2><p>FV = P x (1+i)^n + M x ((1+i)^n - 1) / i, where i is the monthly rate and n the number of months. Interest is compounded monthly and deposits are made at the end of each month.</p><h2>Islamic savings</h2><p>Interest-based returns are not permitted in Islamic finance; for halal profit-sharing products, enter the expected yearly profit rate as an estimate only, since actual profit varies.</p>
+<h2>FAQ</h2>
+<details><summary>Is the return guaranteed?</summary><p>No. It is a projection using a fixed rate.</p></details>
+<details><summary>Are taxes and inflation included?</summary><p>No.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["p", "m", "r", "y"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var i=v.r/1200,n=v.y*12;var fv=v.p*Math.pow(1+i,n)+(i?v.m*(Math.pow(1+i,n)-1)/i:v.m*n);var dep=v.p+v.m*n;return {f:f(fv),d:f(dep),i:f(fv-dep)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

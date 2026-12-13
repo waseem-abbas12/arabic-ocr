@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robots.txt Generator: Create a Robots.txt File for Your Website</title>
+<meta name="description" content="Create a robots.txt file with allow, disallow and sitemap lines. Copy and upload it to your site root.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/robots-txt-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Robots.txt Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/robots-txt-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I upload it?", "acceptedAnswer": {"@type": "Answer", "text": "At the root: https://yourdomain.com/robots.txt."}}, {"@type": "Question", "name": "What does an empty Disallow mean?", "acceptedAnswer": {"@type": "Answer", "text": "It allows everything."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Robots.txt Generator</h1>
+<p class="lead">List the paths to block and your sitemap URL, one per line.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>What robots.txt does</h2><p>A robots.txt file at the root of your site tells crawlers which paths they should not fetch. Write one path per line for blocked paths (for example /admin/) and put your sitemap URL on its own line starting with https.</p><h2>Important</h2><p>Robots.txt is a request, not security. Do not use it to hide private pages, and do not block CSS or JavaScript that your pages need. A blocked page can still appear in search if other sites link to it; use noindex for that.</p>
+<h2>FAQ</h2>
+<details><summary>Where do I upload it?</summary><p>At the root: https://yourdomain.com/robots.txt.</p></details>
+<details><summary>What does an empty Disallow mean?</summary><p>It allows everything.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var L=s.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean),sm=[],dis=[];L.forEach(function(l){if(/^https?:\/\//i.test(l))sm.push(l);else dis.push(l.charAt(0)==='/'?l:'/'+l)});var o='User-agent: *\n';if(!dis.length)o+='Disallow:\n';dis.forEach(function(d){o+='Disallow: '+d+'\n'});sm.forEach(function(x){o+='\nSitemap: '+x});return o.trim()}],cur=0,SMP="/admin/\n/cart/\nhttps://example.com/sitemap.xml";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>
