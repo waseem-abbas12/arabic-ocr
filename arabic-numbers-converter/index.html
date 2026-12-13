@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabic Numbers Converter: ٠١٢٣ to 0123 and Urdu Digits ۰۱۲۳</title>
+<meta name="description" content="Convert Arabic-Indic digits, Urdu/Persian digits and Western numbers in any text. Free, instant, runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/arabic-numbers-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Arabic Numbers Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/arabic-numbers-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between ٤ ٥ ٦ and ۴ ۵ ۶?", "acceptedAnswer": {"@type": "Answer", "text": "They are different Unicode characters. Arabic uses ٤ ٥ ٦ while Urdu and Persian use ۴ ۵ ۶. The digits 0 1 2 3 7 8 9 look similar in both."}}, {"@type": "Question", "name": "Will it change letters?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only digit characters are converted."}}, {"@type": "Question", "name": "Can I convert a whole document?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste the text, convert, then copy it back."}}, {"@type": "Question", "name": "Is anything uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Arabic Numbers Converter</h1>
+<p class="lead">Switch text between 0123, ٠١٢٣ and ۰۱۲۳ digits.</p></section>
+<section class="tool">
+<label class="f" for="src">Paste text with numbers</label>
+<textarea id="src" class="io" style="min-height:120px" placeholder="Order 2024 - ٢٠٢٤ - ۲۰۲۴"></textarea>
+<div class="row"><button class="btn" data-m="west">To 0123 (Western)</button><button class="btn" data-m="arab">To ٠١٢٣ (Arabic-Indic)</button><button class="btn" data-m="pers">To ۰۱۲۳ (Urdu / Persian)</button></div>
+<label class="f" for="dst">Result</label>
+<textarea id="dst" class="io" style="min-height:120px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy result</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Only digits are changed. Letters and punctuation stay as they are.</p>
+</section>
+<section class="prose">
+<h2>Convert Arabic, Persian and Western digits</h2>
+<p>Paste text that contains numbers and pick the digit style you want. The tool converts between Western digits (0 1 2 3), Arabic-Indic digits (٠ ١ ٢ ٣) and the Persian or Urdu digits (۰ ۱ ۲ ۳). Mixed text with all three styles is handled in one pass.</p>
+<h2>Which digits does Urdu use?</h2>
+<p>Urdu uses the extended Arabic-Indic digits ۰۱۲۳۴۵۶۷۸۹, the same as Persian. Their shapes for 4, 5 and 6 differ from the Arabic-Indic digits ٤ ٥ ٦, so pick the right set for your language.</p>
+<h2>Arabic-Indic vs Western digits</h2>
+<p>Many Arabic-language countries use Arabic-Indic digits in print and Western digits online. Use Western digits for databases, spreadsheets and forms, and convert only for display.
+<h2>FAQ</h2>
+<details><summary>What is the difference between ٤ ٥ ٦ and ۴ ۵ ۶?</summary><p>They are different Unicode characters. Arabic uses ٤ ٥ ٦ while Urdu and Persian use ۴ ۵ ۶. The digits 0 1 2 3 7 8 9 look similar in both.</p></details>
+<details><summary>Will it change letters?</summary><p>No. Only digit characters are converted.</p></details>
+<details><summary>Can I convert a whole document?</summary><p>Yes. Paste the text, convert, then copy it back.</p></details>
+<details><summary>Is anything uploaded?</summary><p>No. The conversion runs in your browser.</p></details>
+<p>More tools: <a href="/arabic-keyboard-online/">Arabic keyboard</a>, <a href="/urdu-keyboard-online/">Urdu keyboard</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var A="٠١٢٣٤٥٦٧٨٩",P="۰۱۲۳۴۵۶۷۸۹",mode="west";
+function cv(s,m){return s.replace(/[0-9\u0660-\u0669\u06F0-\u06F9]/g,function(c){var n;
+ if(c>="0"&&c<="9")n=+c;else if(c>="\u0660"&&c<="\u0669")n=c.charCodeAt(0)-0x660;else n=c.charCodeAt(0)-0x6F0;
+ return m==="west"?String(n):m==="arab"?A[n]:P[n]})}
+function run(){$("dst").value=cv($("src").value,mode)}
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){mode=b.getAttribute("data-m");run()}});
+$("src").addEventListener("input",run);
+$("smp").onclick=function(){$("src").value="Invoice 2026-12-13, total 1,250 rupees. رقم ٣٤٥ اور ۷۸۹۰";run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy result"},1200)})};
+})();
+</script>
+</body></html>

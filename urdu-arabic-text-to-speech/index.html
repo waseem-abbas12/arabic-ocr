@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu and Arabic Text to Speech Online (Free, In Your Browser)</title>
+<meta name="description" content="Read Urdu or Arabic text aloud with the voices on your device. Free, no signup, nothing uploaded.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/urdu-arabic-text-to-speech/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Urdu and Arabic Text to Speech", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/urdu-arabic-text-to-speech/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I download the audio?", "acceptedAnswer": {"@type": "Answer", "text": "No. Browsers speak the text out loud but do not give a file. Use a screen recorder if you need a recording."}}, {"@type": "Question", "name": "Why does the Urdu voice list show nothing?", "acceptedAnswer": {"@type": "Answer", "text": "Your device has no Urdu speech voice installed. Add one in the system language and speech settings."}}, {"@type": "Question", "name": "Is the text sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The browser's own speech engine reads it on your device (some browsers may use an online voice, depending on the voice you pick)."}}, {"@type": "Question", "name": "Does it work on phones?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on most modern Android and iOS browsers, with the voices installed on that phone."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Urdu and Arabic Text to Speech</h1>
+<p class="lead">Listen to Urdu or Arabic text using the voices installed on your device.</p></section>
+<section class="tool">
+<label class="f" for="txt">Text</label>
+<textarea id="txt" class="io" dir="rtl" style="min-height:140px" placeholder="یہاں متن لکھیں یا اكتب هنا"></textarea>
+<div class="row"><select class="t" id="lang" style="max-width:150px"><option value="ur">Urdu</option><option value="ar">Arabic</option></select><select class="t" id="voice" style="max-width:300px"></select></div>
+<div class="row" style="margin-top:8px"><label class="opt">Speed <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="1"></label><button class="btn" id="play">Speak</button><button class="btn ghost" id="stop">Stop</button></div>
+<p class="note" id="vnote"></p>
+</section>
+<section class="prose">
+<h2>Urdu and Arabic text to speech</h2>
+<p>Type or paste text, choose Urdu or Arabic and press Speak. The page uses the voices already installed on your device through your browser, so no audio is uploaded or generated on a server.</p>
+<h2>Why is there no voice?</h2>
+<p>Voice availability depends on your device. Many Android phones and Windows PCs have an Arabic voice; an Urdu voice is less common. If none is listed, install a voice pack in your system speech settings and reload the page.</p>
+<h2>Good to know</h2>
+<p>Quality depends on the installed voice. Text without short-vowel marks can be pronounced less accurately in Arabic. This tool cannot save an audio file because browsers do not allow recording system voices.
+<h2>FAQ</h2>
+<details><summary>Can I download the audio?</summary><p>No. Browsers speak the text out loud but do not give a file. Use a screen recorder if you need a recording.</p></details>
+<details><summary>Why does the Urdu voice list show nothing?</summary><p>Your device has no Urdu speech voice installed. Add one in the system language and speech settings.</p></details>
+<details><summary>Is the text sent to a server?</summary><p>No. The browser&#x27;s own speech engine reads it on your device (some browsers may use an online voice, depending on the voice you pick).</p></details>
+<details><summary>Does it work on phones?</summary><p>Yes, on most modern Android and iOS browsers, with the voices installed on that phone.</p></details>
+<p>More tools: <a href="/urdu-keyboard-online/">Urdu keyboard</a>, <a href="/arabic-keyboard-online/">Arabic keyboard</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var ok="speechSynthesis" in window;
+function fill(){if(!ok)return;var L=$("lang").value,vs=speechSynthesis.getVoices().filter(function(v){return v.lang.toLowerCase().indexOf(L)===0});
+ $("voice").innerHTML="";vs.forEach(function(v,i){var o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";$("voice").appendChild(o)});
+ $("vnote").textContent=vs.length?vs.length+" "+(L==="ur"?"Urdu":"Arabic")+" voice(s) found on this device.":"No "+(L==="ur"?"Urdu":"Arabic")+" voice is installed on this device. Install one in your system settings (Windows: Settings > Time & language > Speech; Android/iOS: language settings), or try a browser such as Chrome or Edge."}
+if(!ok){$("vnote").textContent="Your browser does not support speech synthesis."}else{fill();speechSynthesis.onvoiceschanged=fill;$("lang").onchange=function(){fill();$("txt").dir=$("lang").value==="ur"?"rtl":"rtl"}}
+$("play").onclick=function(){if(!ok)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance($("txt").value);u.lang=$("lang").value==="ur"?"ur-PK":"ar-SA";u.rate=+$("rate").value;
+ var v=speechSynthesis.getVoices().filter(function(x){return x.name===$("voice").value})[0];if(v){u.voice=v;u.lang=v.lang}speechSynthesis.speak(u)};
+$("stop").onclick=function(){ok&&speechSynthesis.cancel()};
+})();
+</script>
+</body></html>
