@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ohm's Law Calculator: Voltage, Current, Resistance and Power</title>
+<meta name="description" content="Calculate current and power from voltage and resistance using Ohm&#x27;s law. Free online calculator for electronics and wiring.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/ohms-law-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ohm's Law Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/ohms-law-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find resistance from power?", "acceptedAnswer": {"@type": "Answer", "text": "R = V&sup2; / P. A 2,000 W heater on 220 V has R = 24.2 ohms."}}, {"@type": "Question", "name": "Does it work for AC?", "acceptedAnswer": {"@type": "Answer", "text": "For purely resistive loads yes. Motors and electronics need power factor."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Ohm's Law Calculator</h1>
+<p class="lead">Enter voltage and resistance to get current and power.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="v">Voltage (V)</label><input class="t" id="v" type="number" step="any" value="220"></div><div><label class="f" for="r">Resistance (ohms)</label><input class="t" id="r" type="number" step="any" value="48.4"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Current (I = V / R): <b id="o_i">-</b></div><div class="stat">Power (P = V x I): <b id="o_p">-</b></div><div class="stat">Power in kW: <b id="o_e">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Ohm's law</h2><p>Current I = V / R, power P = V x I = V&sup2; / R = I&sup2; x R. A 220 V heater with 48.4 ohm resistance draws about 4.55 A and 1,000 W. Use a cable and breaker rated above the current. For energy cost use the <a href="/electricity-bill-calculator/">electricity bill calculator</a>.</p><h2>Safety</h2><p>This is for learning and quick estimates. Have a qualified electrician design and check wiring.</p>
+<h2>FAQ</h2>
+<details><summary>How do I find resistance from power?</summary><p>R = V&amp;sup2; / P. A 2,000 W heater on 220 V has R = 24.2 ohms.</p></details>
+<details><summary>Does it work for AC?</summary><p>For purely resistive loads yes. Motors and electronics need power factor.</p></details>
+<p>More tools: <a href="/electricity-bill-calculator/">Electricity bill calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["v", "r"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var i=v.r?v.v/v.r:0;return {i:f(i,3)+" A",p:f(v.v*i,2)+" W",e:f(v.v*i/1000,3)+" kW"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

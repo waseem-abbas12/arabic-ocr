@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Number Generator: Number, Dice Roll and Coin Flip</title>
+<meta name="description" content="Generate random numbers between any two values, roll dice, or flip a coin. Uses your browser&#x27;s secure random generator.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/random-number-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Random Number Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/random-number-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it truly random?", "acceptedAnswer": {"@type": "Answer", "text": "It uses crypto.getRandomValues, which is suitable for fair draws, though it is not a certified lottery system."}}, {"@type": "Question", "name": "Can I pick a winner from a list of names?", "acceptedAnswer": {"@type": "Answer", "text": "Use the <a href='/random-picker-wheel/'>picker wheel</a>."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Random Number Generator</h1>
+<p class="lead">Random numbers, dice and coin flips.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Min <input class="t" type="number" id="mn" value="1" style="width:100px"></label><label class="opt">Max <input class="t" type="number" id="mx" value="100" style="width:100px"></label><label class="opt">How many <input class="t" type="number" id="cnt" value="1" min="1" max="100" style="width:80px"></label><label class="opt"><input type="checkbox" id="uq"> No repeats</label><button class="btn" id="go">Generate</button></div>
+<div class="stat" style="margin:10px 0;font-size:22px"><b id="res">-</b></div>
+<div class="row"><button class="btn ghost" id="dice">Roll a die</button><button class="btn ghost" id="coin">Flip a coin</button></div>
+</section>
+<section class="prose">
+<h2>Random numbers</h2><p>Enter a minimum and maximum, choose how many numbers you want and press Generate. Tick No repeats for unique numbers, for example a lucky draw. You can also roll a six-sided die or flip a coin. The numbers come from the browser's cryptographic random generator and each value in the range is equally likely.</p>
+<h2>FAQ</h2>
+<details><summary>Is it truly random?</summary><p>It uses crypto.getRandomValues, which is suitable for fair draws, though it is not a certified lottery system.</p></details>
+<details><summary>Can I pick a winner from a list of names?</summary><p>Use the &lt;a href=&#x27;/random-picker-wheel/&#x27;&gt;picker wheel&lt;/a&gt;.</p></details>
+<p>More tools: <a href="/random-picker-wheel/">Picker wheel</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function rnd(n){var a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n,x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
+$("go").onclick=function(){var a=Math.ceil(+$("mn").value),b=Math.floor(+$("mx").value),c=Math.max(1,Math.min(100,+$("cnt").value||1));if(b<a){var t=a;a=b;b=t}var span=b-a+1;if($("uq").checked&&c>span){$("res").textContent="Range too small for "+c+" unique numbers";return}
+ var o=[],seen={};while(o.length<c){var n=a+rnd(span);if($("uq").checked){if(seen[n])continue;seen[n]=1}o.push(n)}$("res").textContent=o.join(", ")};
+$("dice").onclick=function(){$("res").textContent="Die: "+(1+rnd(6))};$("coin").onclick=function(){$("res").textContent=rnd(2)?"Heads":"Tails"};})();
+</script>
+</body></html>

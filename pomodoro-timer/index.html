@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pomodoro Timer: 25 Minute Focus Timer with Breaks</title>
+<meta name="description" content="Online Pomodoro timer with focus, short break and long break. Adjust the minutes, start and get a sound alert.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/pomodoro-timer/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pomodoro Timer", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/pomodoro-timer/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I change the times?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Change the minutes for focus, short break and long break."}}, {"@type": "Question", "name": "Will the timer run in a background tab?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers may slow background timers, but the tab title keeps updating. Keep the tab open."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Pomodoro Timer</h1>
+<p class="lead">Focus in blocks, rest between them.</p></section>
+<section class="tool">
+<div style="text-align:center"><div id="mode" class="stat" style="display:inline-block">Focus</div><div id="time" style="font:700 84px system-ui;margin:10px 0">25:00</div>
+<div class="row" style="justify-content:center"><button class="btn" id="start">Start</button><button class="btn ghost" id="pause">Pause</button><button class="btn ghost" id="rst">Reset</button></div>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" data-m="focus">Focus</button><button class="btn ghost" data-m="short">Short break</button><button class="btn ghost" data-m="long">Long break</button></div>
+<div class="row" style="justify-content:center;margin-top:10px"><label class="opt">Focus <input class="t" type="number" id="fm" value="25" min="1" style="width:70px"> min</label><label class="opt">Short <input class="t" type="number" id="sm" value="5" min="1" style="width:70px"></label><label class="opt">Long <input class="t" type="number" id="lm" value="15" min="1" style="width:70px"></label></div>
+<p class="note">Completed focus sessions today: <b id="cnt">0</b></p></div>
+</section>
+<section class="prose">
+<h2>The Pomodoro technique</h2><p>Work for 25 minutes without distractions, then take a 5 minute break. After four focus sessions take a longer break of 15 to 30 minutes. This timer shows the countdown in the tab title so you can see it while working in another tab, and plays a short sound when time is up.</p>
+<h2>FAQ</h2>
+<details><summary>Can I change the times?</summary><p>Yes. Change the minutes for focus, short break and long break.</p></details>
+<details><summary>Will the timer run in a background tab?</summary><p>Browsers may slow background timers, but the tab title keeps updating. Keep the tab open.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var mode="focus",left=1500,t=null,cnt=0;
+function mins(){return {focus:+$("fm").value||25,short:+$("sm").value||5,long:+$("lm").value||15}[mode]}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function show(){$("time").textContent=fmt(left);$("mode").textContent={focus:"Focus",short:"Short break",long:"Long break"}[mode];document.title=fmt(left)+" - Pomodoro Timer"}
+function beep(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.2;o.start();setTimeout(function(){o.stop();c.close()},600)}catch(e){}}
+function setMode(m){mode=m;clearInterval(t);t=null;left=mins()*60;show()}
+function tick(){left--;if(left<=0){left=0;clearInterval(t);t=null;beep();if(mode==="focus"){cnt++;$("cnt").textContent=cnt}}show()}
+$("start").onclick=function(){if(!t&&left>0)t=setInterval(tick,1000)};$("pause").onclick=function(){clearInterval(t);t=null};$("rst").onclick=function(){setMode(mode)};
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){setMode(b.getAttribute("data-m"))}});["fm","sm","lm"].forEach(function(i){$(i).addEventListener("change",function(){setMode(mode)})});
+window.__fast=function(){left=2;show()};show();})();
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPA Calculator: Semester GPA on a 4.0 Scale</title>
+<meta name="description" content="Calculate your semester GPA from credit hours and grade points for up to six courses.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/gpa-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GPA Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/gpa-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this CGPA?", "acceptedAnswer": {"@type": "Answer", "text": "For CGPA add all courses of all semesters with their credits."}}, {"@type": "Question", "name": "My university uses a different scale.", "acceptedAnswer": {"@type": "Answer", "text": "Enter the grade points from your own grade table."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>GPA Calculator</h1>
+<p class="lead">Weighted GPA from credits and grade points.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="c1">Course 1 credits</label><input class="t" id="c1" type="number" step="any" value="3"></div><div><label class="f" for="g1">Course 1 grade points (A=4, B=3)</label><input class="t" id="g1" type="number" step="any" value="4"></div><div><label class="f" for="c2">Course 2 credits</label><input class="t" id="c2" type="number" step="any" value="3"></div><div><label class="f" for="g2">Course 2 grade points</label><input class="t" id="g2" type="number" step="any" value="3.7"></div><div><label class="f" for="c3">Course 3 credits</label><input class="t" id="c3" type="number" step="any" value="3"></div><div><label class="f" for="g3">Course 3 grade points</label><input class="t" id="g3" type="number" step="any" value="3.3"></div><div><label class="f" for="c4">Course 4 credits</label><input class="t" id="c4" type="number" step="any" value="2"></div><div><label class="f" for="g4">Course 4 grade points</label><input class="t" id="g4" type="number" step="any" value="3"></div><div><label class="f" for="c5">Course 5 credits</label><input class="t" id="c5" type="number" step="any" value="0"></div><div><label class="f" for="g5">Course 5 grade points</label><input class="t" id="g5" type="number" step="any" value="0"></div><div><label class="f" for="c6">Course 6 credits</label><input class="t" id="c6" type="number" step="any" value="0"></div><div><label class="f" for="g6">Course 6 grade points</label><input class="t" id="g6" type="number" step="any" value="0"></div></div><div class="stats" style="margin-top:14px"><div class="stat">GPA: <b id="o_g">-</b></div><div class="stat">Total credit hours: <b id="o_c">-</b></div><div class="stat">Total grade points: <b id="o_p">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How GPA is calculated</h2><p>GPA = sum of (credit hours x grade points) / total credit hours. A typical 4.0 scale is A = 4.0, A- = 3.7, B+ = 3.3, B = 3.0, B- = 2.7, C+ = 2.3, C = 2.0, D = 1.0, F = 0. Leave unused courses at 0 credits. Your university may use a different table, so check its grading policy.</p>
+<h2>FAQ</h2>
+<details><summary>Is this CGPA?</summary><p>For CGPA add all courses of all semesters with their credits.</p></details>
+<details><summary>My university uses a different scale.</summary><p>Enter the grade points from your own grade table.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["c1", "g1", "c2", "g2", "c3", "g3", "c4", "g4", "c5", "g5", "c6", "g6"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var tc=0,tp=0;for(var i=1;i<=6;i++){tc+=v["c"+i];tp+=v["c"+i]*v["g"+i]}return {g:tc?f(tp/tc,2):"-",c:f(tc),p:f(tp,2)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

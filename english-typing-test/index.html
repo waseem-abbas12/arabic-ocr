@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing Speed Test: Check Your WPM and Accuracy Online (Free)</title>
+<meta name="description" content="Free typing speed test with 1, 2 and 3 minute options. See your words per minute and accuracy. No signup.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/english-typing-test/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Typing Speed Test", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/english-typing-test/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good typing speed?", "acceptedAnswer": {"@type": "Answer", "text": "40 WPM is average, 60 WPM is good and above 80 WPM is fast."}}, {"@type": "Question", "name": "Is my result saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Nothing is stored or sent."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Typing Speed Test</h1>
+<p class="lead">Type the passage and see your WPM and accuracy.</p></section>
+<section class="tool">
+<div class="row"><select class="t" id="dur" style="max-width:160px"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select><button class="btn" id="newp">New passage</button></div>
+<div id="passage" style="font:20px/1.9 Georgia,serif;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:10px 0"></div>
+<textarea id="inp" class="io" style="min-height:90px" placeholder="Start typing here"></textarea>
+<div class="stats"><div class="stat">Time left: <b id="tl">60</b>s</div><div class="stat">WPM: <b id="wpm">0</b></div><div class="stat">Accuracy: <b id="acc">100</b>%</div></div>
+<div class="row"><button class="btn ghost" id="reset">Restart</button></div>
+</section>
+<section class="prose">
+<h2>Typing speed test</h2><p>Type the passage as fast and as accurately as you can. Correct letters turn green and mistakes red. When time is up you see words per minute (WPM) and accuracy. WPM counts every five correct characters as one word.</p><h2>Improve your speed</h2><p>Use all ten fingers, keep your eyes on the text and practise daily. Accuracy first; speed follows. For Urdu typing, try the <a href="/urdu-typing-test/">Urdu typing test</a>.</p>
+<h2>FAQ</h2>
+<details><summary>What is a good typing speed?</summary><p>40 WPM is average, 60 WPM is good and above 80 WPM is fast.</p></details>
+<details><summary>Is my result saved?</summary><p>No. Nothing is stored or sent.</p></details>
+<p>More tools: <a href="/urdu-typing-test/">Urdu typing test</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var P=["Good habits are built one day at a time. Practise typing for a few minutes every morning and your speed will rise without much effort. Keep your wrists relaxed and your eyes on the screen.","A small business grows when it solves a real problem for real people. Listen to your customers, fix what annoys them and tell them clearly what you offer. Trust is earned slowly and lost quickly.","The internet connects people across the world in seconds. A student in Lahore can learn from a teacher in London, and a shop in Chiniot can sell to a buyer in Dubai with a few clicks.","Reading every day improves your vocabulary and your writing. Choose books that interest you, take short notes and share what you learn with a friend. Curiosity is the best teacher."];
+var $=function(i){return document.getElementById(i)};var txt="",started=false,t0=0,timer=null,done=false,dur=60,last=-1;
+function show(){var el=$("passage");el.innerHTML="";var cur=$("inp").value;for(var i=0;i<txt.length;i++){var s=document.createElement("span");s.textContent=txt[i];if(i<cur.length){s.style.color=cur[i]===txt[i]?"#0b6e4f":"#c0392b";if(cur[i]!==txt[i])s.style.background="#fde8e6"}else if(i===cur.length){s.style.background="#fff3b0"}el.appendChild(s)}}
+function stats(){var cur=$("inp").value,ok=0;for(var i=0;i<cur.length;i++)if(cur[i]===txt[i])ok++;var el=started?(Date.now()-t0)/60000:0;$("wpm").textContent=el>0?Math.round(ok/5/el):0;$("acc").textContent=cur.length?Math.round(ok/cur.length*100):100}
+function end(){done=true;clearInterval(timer);$("inp").disabled=true;stats();}
+function tick(){var left=Math.max(0,Math.ceil(dur-(Date.now()-t0)/1000));$("tl").textContent=left;stats();if(left<=0)end()}
+function reset(np){clearInterval(timer);started=false;done=false;dur=+$("dur").value;$("tl").textContent=dur;$("wpm").textContent=0;$("acc").textContent=100;$("inp").value="";$("inp").disabled=false;if(np||!txt){var n;do{n=Math.floor(Math.random()*P.length)}while(n===last);last=n;txt=P[n]}show()}
+$("inp").addEventListener("input",function(){if(done)return;if(!started){started=true;t0=Date.now();timer=setInterval(tick,250)}if($("inp").value.length>=txt.length)end();else stats();show()});
+$("newp").onclick=function(){reset(true)};$("reset").onclick=function(){reset(false)};$("dur").onchange=function(){reset(false)};reset(true);})();
+</script>
+</body></html>

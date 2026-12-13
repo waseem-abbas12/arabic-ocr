@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time Zone Converter: Pakistan Time (PKT) to UAE, UK, USA and More</title>
+<meta name="description" content="Convert a date and time between Pakistan, Dubai, London, New York, Los Angeles, Saudi Arabia and other time zones. Daylight saving handled automatically.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/time-zone-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Time Zone Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/time-zone-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the time difference between Pakistan and the UK?", "acceptedAnswer": {"@type": "Answer", "text": "5 hours in winter (UK on GMT) and 4 hours in summer (UK on BST)."}}, {"@type": "Question", "name": "Does Pakistan use daylight saving?", "acceptedAnswer": {"@type": "Answer", "text": "Not at present. Pakistan Standard Time is UTC+5."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Time Zone Converter</h1>
+<p class="lead">Pick a date and time in one city and see it in others.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Date <input class="t" type="date" id="d"></label><label class="opt">Time <input class="t" type="time" id="t" value="15:00"></label><label class="opt">In <select class="t" id="z"></select></label></div>
+<div id="out" style="margin-top:12px"></div><p class="note">Daylight saving time is handled using your browser's time zone data.</p>
+</section>
+<section class="prose">
+<h2>Convert time between countries</h2><p>Choose the date, the time and the city it applies to, and the table shows the same moment in the other cities. It is handy for scheduling calls with clients in the UAE, UK, USA and Australia. Pakistan Standard Time is UTC+5 all year with no daylight saving; the USA and Europe change clocks in spring and autumn, which the tool handles automatically.</p>
+<h2>FAQ</h2>
+<details><summary>What is the time difference between Pakistan and the UK?</summary><p>5 hours in winter (UK on GMT) and 4 hours in summer (UK on BST).</p></details>
+<details><summary>Does Pakistan use daylight saving?</summary><p>Not at present. Pakistan Standard Time is UTC+5.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var Z=[["Pakistan (Karachi)","Asia/Karachi"],["UAE (Dubai)","Asia/Dubai"],["Saudi Arabia (Riyadh)","Asia/Riyadh"],["UK (London)","Europe/London"],["Germany (Berlin)","Europe/Berlin"],["India (Kolkata)","Asia/Kolkata"],["USA East (New York)","America/New_York"],["USA Central (Chicago)","America/Chicago"],["USA West (Los Angeles)","America/Los_Angeles"],["Canada (Toronto)","America/Toronto"],["Australia (Sydney)","Australia/Sydney"],["Turkey (Istanbul)","Europe/Istanbul"],["Malaysia (Kuala Lumpur)","Asia/Kuala_Lumpur"]];
+Z.forEach(function(z,i){var o=document.createElement("option");o.value=z[1];o.textContent=z[0];$("z").appendChild(o)});
+function offs(tz,utc){var p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(utc)),o={};p.forEach(function(x){o[x.type]=+x.value});return Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second)-Math.floor(utc/1000)*1000}
+function toUTC(y,mo,d,h,mi,tz){var guess=Date.UTC(y,mo-1,d,h,mi);var u=guess-offs(tz,guess);u=guess-offs(tz,u);return u}
+function run(){var dv=$("d").value,tv=$("t").value;if(!dv||!tv)return;var a=dv.split("-").map(Number),b=tv.split(":").map(Number);var utc=toUTC(a[0],a[1],a[2],b[0],b[1],$("z").value);var h="<table style='width:100%;border-collapse:collapse'>";
+ Z.forEach(function(z){var s=new Intl.DateTimeFormat("en-GB",{timeZone:z[1],weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(utc));var abbr=new Intl.DateTimeFormat("en-US",{timeZone:z[1],timeZoneName:"short"}).formatToParts(new Date(utc)).filter(function(p){return p.type==="timeZoneName"})[0].value;h+="<tr style='border-top:1px solid var(--line)'><td style='padding:8px'>"+z[0]+"</td><td style='padding:8px'><b>"+s+"</b></td><td style='padding:8px;color:var(--mut)'>"+abbr+"</td></tr>"});
+ $("out").innerHTML=h+"</table>"}
+$("d").value=new Date().toISOString().slice(0,10);["d","t","z"].forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

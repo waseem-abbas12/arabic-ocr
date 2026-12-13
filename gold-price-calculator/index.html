@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Price Calculator: Cost from Tola, Masha and Making Charges</title>
+<meta name="description" content="Calculate the price of gold jewellery from weight in tola and masha, the rate per tola and making charges.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/gold-price-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gold Price Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/gold-price-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the rate include 24k?", "acceptedAnswer": {"@type": "Answer", "text": "Use the rate for the purity you are buying (24k, 22k or 21k)."}}, {"@type": "Question", "name": "Are stones included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add the stone price separately."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Gold Price Calculator</h1>
+<p class="lead">Price of gold from weight, rate and making charges.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="t">Weight: tola</label><input class="t" id="t" type="number" step="any" value="2"></div><div><label class="f" for="m">Weight: masha</label><input class="t" id="m" type="number" step="any" value="0"></div><div><label class="f" for="r">Rate per tola</label><input class="t" id="r" type="number" step="any" value="450000"></div><div><label class="f" for="mk">Making charges per tola</label><input class="t" id="mk" type="number" step="any" value="0"></div><div><label class="f" for="wp">Wastage (%)</label><input class="t" id="wp" type="number" step="any" value="0"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Weight: <b id="o_w">-</b></div><div class="stat">Gold value: <b id="o_b">-</b></div><div class="stat">Making and wastage: <b id="o_k">-</b></div><div class="stat">Total price: <b id="o_t">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How jeweller pricing works</h2><p>The gold value is weight x rate. Jewellers add making charges per tola or a percentage and sometimes wastage. Enter today's rate per tola from a local source; this tool does not fetch live prices. 1 tola = 12 masha = 11.664 grams. For other units see the <a href="/tola-gram-converter/">tola converter</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Does the rate include 24k?</summary><p>Use the rate for the purity you are buying (24k, 22k or 21k).</p></details>
+<details><summary>Are stones included?</summary><p>No. Add the stone price separately.</p></details>
+<p>More tools: <a href="/tola-gram-converter/">Tola converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["t", "m", "r", "mk", "wp"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var tola=v.t+v.m/12;var base=tola*v.r;var waste=base*v.wp/100;var mk=tola*v.mk;return {w:f(tola,3)+" tola ("+f(tola*11.664,2)+" g)",b:f(base),k:f(mk+waste),t:f(base+waste+mk)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

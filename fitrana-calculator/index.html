@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitrana (Sadaqat al-Fitr) Calculator: Amount per Person</title>
+<meta name="description" content="Estimate fitrana per person and for the family from the weight of wheat or flour and the current price per kg. Confirm the amount with your scholar.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/fitrana-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fitrana (Sadaqat al-Fitr) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/fitrana-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who pays fitrana?", "acceptedAnswer": {"@type": "Answer", "text": "The head of the household pays for himself and his dependants."}}, {"@type": "Question", "name": "Can I pay in cash?", "acceptedAnswer": {"@type": "Answer", "text": "Many scholars allow cash equal to the value of the grain; ask your scholar."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Fitrana (Sadaqat al-Fitr) Calculator</h1>
+<p class="lead">Estimate fitrana for your household.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="kg">Weight of wheat per person (kg)</label><input class="t" id="kg" type="number" step="any" value="2"></div><div><label class="f" for="p">Price per kg (PKR)</label><input class="t" id="p" type="number" step="any" value="120"></div><div><label class="f" for="n">Number of people</label><input class="t" id="n" type="number" step="any" value="5"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Fitrana per person: <b id="o_a">-</b></div><div class="stat">Total for the household: <b id="o_b">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How fitrana is estimated</h2><p>Fitrana is paid before the Eid prayer for each member of the household. Many Hanafi scholars use about 2 kg (more exactly 1.633 to 2 kg, depending on the opinion) of wheat or its price. Enter the weight your scholar advises and the current price of wheat or flour to get the amount.</p><h2>Check the official rate</h2><p>Mosques and religious bodies usually announce the amount each Ramadan. Use their figure if you follow it. Dates and prices change each year.</p>
+<h2>FAQ</h2>
+<details><summary>Who pays fitrana?</summary><p>The head of the household pays for himself and his dependants.</p></details>
+<details><summary>Can I pay in cash?</summary><p>Many scholars allow cash equal to the value of the grain; ask your scholar.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["kg", "p", "n"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){return {a:f(v.kg*v.p),b:f(v.kg*v.p*v.n)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

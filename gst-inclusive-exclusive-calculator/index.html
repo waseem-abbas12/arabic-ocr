@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST Calculator: Add or Remove Sales Tax from a Price</title>
+<meta name="description" content="Add GST or VAT to a price, or find the amount before tax from a tax-inclusive price.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/gst-inclusive-exclusive-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GST Inclusive and Exclusive Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/gst-inclusive-exclusive-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why not just subtract 18%?", "acceptedAnswer": {"@type": "Answer", "text": "Because the tax was charged on the smaller pre-tax amount, so it is 18/118 of the total, not 18%."}}, {"@type": "Question", "name": "Which rate applies in Pakistan?", "acceptedAnswer": {"@type": "Answer", "text": "The standard GST rate has been 18%, with other rates for some goods. Check FBR."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>GST Inclusive and Exclusive Calculator</h1>
+<p class="lead">Add tax to a price or take it out.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="p">Price</label><input class="t" id="p" type="number" step="any" value="11800"></div><div><label class="f" for="t">Tax rate (%)</label><input class="t" id="t" type="number" step="any" value="18"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Price + tax (if price is before tax): <b id="o_a">-</b></div><div class="stat">Tax added: <b id="o_b">-</b></div><div class="stat">Price before tax (if price includes tax): <b id="o_n">-</b></div><div class="stat">Tax inside the price: <b id="o_x">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Add or remove tax</h2><p>To add tax multiply by (1 + rate). To remove tax from an inclusive price divide by (1 + rate); do not subtract the rate percent from the total. For example 11,800 including 18% tax is 10,000 before tax and 1,800 of tax.</p>
+<h2>FAQ</h2>
+<details><summary>Why not just subtract 18%?</summary><p>Because the tax was charged on the smaller pre-tax amount, so it is 18/118 of the total, not 18%.</p></details>
+<details><summary>Which rate applies in Pakistan?</summary><p>The standard GST rate has been 18%, with other rates for some goods. Check FBR.</p></details>
+<p>More tools: <a href="/discount-sales-tax-calculator/">Discount and tax</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["p", "t"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var add=v.p*v.t/100;var net=v.p/(1+v.t/100);return {a:f(v.p+add),b:f(add),n:f(net),x:f(v.p-net)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

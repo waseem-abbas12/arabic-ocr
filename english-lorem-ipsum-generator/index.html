@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lorem Ipsum Generator: Dummy Text Paragraphs for Designs</title>
+<meta name="description" content="Generate lorem ipsum placeholder text. Enter the number of paragraphs (1 to 20) and copy the result.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/english-lorem-ipsum-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lorem Ipsum Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/english-lorem-ipsum-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it real Latin?", "acceptedAnswer": {"@type": "Answer", "text": "It is scrambled words derived from a classical text, so it reads like Latin but has no meaning."}}, {"@type": "Question", "name": "Should I publish it?", "acceptedAnswer": {"@type": "Answer", "text": "No. Replace it with real copy before launch."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Lorem Ipsum Generator</h1>
+<p class="lead">Type the number of paragraphs.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Placeholder text</h2><p>Lorem ipsum is nonsense Latin-like text used to fill layouts before the real content is ready. Enter 1 to 20 for the number of paragraphs. For right-to-left designs use the <a href="/urdu-lorem-ipsum-generator/">Urdu lorem ipsum generator</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Is it real Latin?</summary><p>It is scrambled words derived from a classical text, so it reads like Latin but has no meaning.</p></details>
+<details><summary>Should I publish it?</summary><p>No. Replace it with real copy before launch.</p></details>
+<p>More tools: <a href="/urdu-lorem-ipsum-generator/">Urdu lorem ipsum</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var n=Math.max(1,Math.min(20,parseInt(s)||3));var W='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');var seed=11;function r(m){seed=(seed*9301+49297)%233280;return Math.floor(seed/233280*m)}var out=[];for(var p=0;p<n;p++){var ss=[];var k=3+r(3);for(var i=0;i<k;i++){var w=[];var c=7+r(8);for(var j=0;j<c;j++)w.push(W[r(W.length)]);var t=w.join(' ');ss.push(t.charAt(0).toUpperCase()+t.slice(1)+'.')}out.push(ss.join(' '))}out[0]='Lorem ipsum dolor sit amet, consectetur adipiscing elit. '+out[0];return out.join('\n\n')}],cur=0,SMP="3";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

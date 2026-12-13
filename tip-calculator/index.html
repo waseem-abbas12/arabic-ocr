@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tip Calculator: Tip Amount and Split the Bill</title>
+<meta name="description" content="Calculate a tip and split a restaurant bill between people.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/tip-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tip Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/tip-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should I tip?", "acceptedAnswer": {"@type": "Answer", "text": "Customs differ by country. 5 to 10% is common in Pakistan when no service charge applies; 15 to 20% in the US."}}, {"@type": "Question", "name": "Is tax included?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the bill amount you want the tip calculated on."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Tip Calculator</h1>
+<p class="lead">Tip and per-person amount.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="b">Bill amount</label><input class="t" id="b" type="number" step="any" value="4500"></div><div><label class="f" for="t">Tip (%)</label><input class="t" id="t" type="number" step="any" value="10"></div><div><label class="f" for="n">People</label><input class="t" id="n" type="number" step="any" value="4"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Tip: <b id="o_a">-</b></div><div class="stat">Total: <b id="o_t">-</b></div><div class="stat">Each person pays: <b id="o_p">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Tip and split</h2><p>Enter the bill, the tip percent and the number of people. Many places add a service charge already, so check the bill before tipping.</p>
+<h2>FAQ</h2>
+<details><summary>How much should I tip?</summary><p>Customs differ by country. 5 to 10% is common in Pakistan when no service charge applies; 15 to 20% in the US.</p></details>
+<details><summary>Is tax included?</summary><p>Enter the bill amount you want the tip calculated on.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["b", "t", "n"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var tip=v.b*v.t/100;var tot=v.b+tip;return {a:f(tip),t:f(tot),p:f(v.n?tot/v.n:0)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

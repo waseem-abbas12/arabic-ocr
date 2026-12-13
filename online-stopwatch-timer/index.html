@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Stopwatch and Countdown Timer with Laps</title>
+<meta name="description" content="Free online stopwatch with lap times and a countdown timer. Start, pause and reset in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/online-stopwatch-timer/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online Stopwatch and Countdown Timer", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/online-stopwatch-timer/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate is it?", "acceptedAnswer": {"@type": "Answer", "text": "The stopwatch uses the system clock, so it stays accurate even if the display updates slowly."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once the page has loaded."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Online Stopwatch and Countdown Timer</h1>
+<p class="lead">Stopwatch with laps, and a countdown timer.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" id="tsw">Stopwatch</button><button class="btn ghost" id="tcd">Countdown</button></div>
+<div id="sw"><div id="swt" style="font:700 64px system-ui;margin:10px 0">00:00.0</div><div class="row"><button class="btn" id="ss">Start</button><button class="btn ghost" id="lap">Lap</button><button class="btn ghost" id="sr">Reset</button></div><ol id="laps"></ol></div>
+<div id="cd" style="display:none"><div class="row"><label class="opt">Minutes <input class="t" type="number" id="cm" value="5" min="0" style="width:80px"></label><label class="opt">Seconds <input class="t" type="number" id="cs" value="0" min="0" max="59" style="width:80px"></label></div><div id="cdt" style="font:700 64px system-ui;margin:10px 0">05:00</div><div class="row"><button class="btn" id="cstart">Start</button><button class="btn ghost" id="cpause">Pause</button><button class="btn ghost" id="creset">Reset</button></div></div>
+</section>
+<section class="prose">
+<h2>Stopwatch and countdown</h2><p>Use the stopwatch to time anything and record laps, or switch to the countdown timer for cooking, study sessions and workouts. A short beep plays when the countdown ends (if your browser allows sound).</p>
+<h2>FAQ</h2>
+<details><summary>How accurate is it?</summary><p>The stopwatch uses the system clock, so it stays accurate even if the display updates slowly.</p></details>
+<details><summary>Does it work offline?</summary><p>Yes, once the page has loaded.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var run=false,t0=0,acc=0,iv=null;function ms(){return acc+(run?Date.now()-t0:0)}
+function f(n){var s=Math.floor(n/1000),m=Math.floor(s/60);return String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+"."+Math.floor(n%1000/100)}
+function tick(){$("swt").textContent=f(ms())}
+$("ss").onclick=function(){if(run){acc+=Date.now()-t0;run=false;clearInterval(iv);this.textContent="Start"}else{run=true;t0=Date.now();iv=setInterval(tick,50);this.textContent="Stop"}tick()};
+$("lap").onclick=function(){if(!ms())return;var li=document.createElement("li");li.textContent=f(ms());$("laps").appendChild(li)};
+$("sr").onclick=function(){run=false;acc=0;clearInterval(iv);$("ss").textContent="Start";$("laps").innerHTML="";tick()};
+$("tsw").onclick=function(){$("sw").style.display="";$("cd").style.display="none";$("tsw").className="btn";$("tcd").className="btn ghost"};
+$("tcd").onclick=function(){$("sw").style.display="none";$("cd").style.display="";$("tcd").className="btn";$("tsw").className="btn ghost"};
+var left=300,ci=null;function g(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function beep(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop();c.close()},800)}catch(e){}}
+function setc(){left=(+$("cm").value||0)*60+(+$("cs").value||0);$("cdt").textContent=g(left)}
+$("cm").oninput=$("cs").oninput=function(){if(!ci)setc()};
+$("cstart").onclick=function(){if(ci||left<=0)return;ci=setInterval(function(){left--;$("cdt").textContent=g(Math.max(0,left));if(left<=0){clearInterval(ci);ci=null;beep()}},1000)};
+$("cpause").onclick=function(){clearInterval(ci);ci=null};$("creset").onclick=function(){clearInterval(ci);ci=null;setc()};setc();})();
+</script>
+</body></html>

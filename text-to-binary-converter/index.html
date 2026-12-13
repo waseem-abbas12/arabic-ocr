@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text to Binary Converter: Convert Text to 0s and 1s and Back</title>
+<meta name="description" content="Convert text to binary (UTF-8 bytes) and binary back to text. Works with English, Urdu and Arabic.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/text-to-binary-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Text to Binary Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/text-to-binary-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is A in binary?", "acceptedAnswer": {"@type": "Answer", "text": "01000001."}}, {"@type": "Question", "name": "Why are Urdu letters 16 bits?", "acceptedAnswer": {"@type": "Answer", "text": "UTF-8 stores Arabic-script characters as two bytes."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Text to Binary Converter</h1>
+<p class="lead">Encode text as binary or decode binary to text.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">Text → Binary</button><button class="btn ghost" data-i="1">Binary → Text</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Text and binary</h2><p>Each character is stored as one or more bytes (UTF-8). This tool writes each byte as 8 bits. English letters use one byte; Urdu and Arabic letters use two. Separate groups with spaces to decode.</p>
+<h2>FAQ</h2>
+<details><summary>What is A in binary?</summary><p>01000001.</p></details>
+<details><summary>Why are Urdu letters 16 bits?</summary><p>UTF-8 stores Arabic-script characters as two bytes.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){return Array.from(new TextEncoder().encode(s)).map(function(b){return b.toString(2).padStart(8,'0')}).join(' ')},function(s){var p=s.trim().split(/\s+/).filter(Boolean);var a=new Uint8Array(p.map(function(x){if(!/^[01]{1,8}$/.test(x))throw new Error('Invalid binary group: '+x);return parseInt(x,2)}));return new TextDecoder().decode(a)}],cur=0,SMP="Hi اردو";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find and Replace Text Online: Replace Words in Bulk</title>
+<meta name="description" content="Find and replace text online with optional case sensitivity. Replace all matches in your text. Free and private.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/find-and-replace-text/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Find and Replace Text", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/find-and-replace-text/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it support regex?", "acceptedAnswer": {"@type": "Answer", "text": "No, it matches plain text so special characters are safe."}}, {"@type": "Question", "name": "Is the original changed?", "acceptedAnswer": {"@type": "Answer", "text": "No. The result appears in the output box."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Find and Replace Text</h1>
+<p class="lead">Type what to find and what to replace it with, then edit your text.</p></section>
+<section class="tool">
+<div class="row"></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<div class="row"><label class="opt">Find <input class="t" id="find" value="colour" style="width:160px"></label><label class="opt">Replace with <input class="t" id="repl" value="color" style="width:160px"></label><label class="opt"><input type="checkbox" id="cs"> Case sensitive</label></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Replace text in bulk</h2><p>Paste your text, enter the word or phrase to find and the replacement. All matches are replaced. Tick case sensitive to match capitalisation exactly. The search is plain text, not a regular expression.</p>
+<h2>FAQ</h2>
+<details><summary>Does it support regex?</summary><p>No, it matches plain text so special characters are safe.</p></details>
+<details><summary>Is the original changed?</summary><p>No. The result appears in the output box.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var f=document.getElementById('find').value,r=document.getElementById('repl').value,c=document.getElementById('cs').checked;if(!f)return s;var esc=f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp(esc,c?'g':'gi'),function(){return r})}],cur=0,SMP="Colour is a nice colour. COLOUR rocks.";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

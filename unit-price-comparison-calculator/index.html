@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Price Comparison: Which Pack Is Cheaper?</title>
+<meta name="description" content="Compare the price per unit of two products to find the better value. Enter price and quantity or weight for each.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/unit-price-comparison-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unit Price Comparison", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/unit-price-comparison-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I compare different units?", "acceptedAnswer": {"@type": "Answer", "text": "Convert them to the same unit first, for example grams to kg."}}, {"@type": "Question", "name": "Does quality matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Unit price only compares cost, not quality."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Unit Price Comparison</h1>
+<p class="lead">Which size or brand is the better deal?</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="p1">Price of option A</label><input class="t" id="p1" type="number" step="any" value="450"></div><div><label class="f" for="q1">Quantity of option A (kg, litre or pieces)</label><input class="t" id="q1" type="number" step="any" value="1.5"></div><div><label class="f" for="p2">Price of option B</label><input class="t" id="p2" type="number" step="any" value="290"></div><div><label class="f" for="q2">Quantity of option B</label><input class="t" id="q2" type="number" step="any" value="0.9"></div></div><div class="stats" style="margin-top:14px"><div class="stat">A per unit: <b id="o_a">-</b></div><div class="stat">B per unit: <b id="o_b">-</b></div><div class="stat">Better value: <b id="o_w">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Compare by unit price</h2><p>Bigger packs are not always cheaper per unit. Enter the price and the amount for both and the tool shows the price per kg, litre or piece. Use the same unit for both options.</p>
+<h2>FAQ</h2>
+<details><summary>Can I compare different units?</summary><p>Convert them to the same unit first, for example grams to kg.</p></details>
+<details><summary>Does quality matter?</summary><p>Yes. Unit price only compares cost, not quality.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["p1", "q1", "p2", "q2"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var a=v.q1?v.p1/v.q1:0,b=v.q2?v.p2/v.q2:0;return {a:f(a,2),b:f(b,2),w:a&&b?(a<b?"Option A is cheaper by "+f((b-a)/b*100,1)+"%":a>b?"Option B is cheaper by "+f((a-b)/a*100,1)+"%":"Same price per unit"):"-"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

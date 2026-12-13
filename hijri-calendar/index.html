@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Islamic (Hijri) Calendar: Month View with Gregorian Dates</title>
+<meta name="description" content="View any Hijri month with the matching Gregorian date for each day. Umm al-Qura calendar, years 1300 to 1600 AH.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/hijri-calendar/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hijri Calendar", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/hijri-calendar/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the current Hijri date?", "acceptedAnswer": {"@type": "Answer", "text": "It is shown at the top of the converter and highlighted in this calendar."}}, {"@type": "Question", "name": "Why can the date differ from my local announcement?", "acceptedAnswer": {"@type": "Answer", "text": "Local moon sighting can differ from the calculated Umm al-Qura calendar by one day."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Hijri Calendar</h1>
+<p class="lead">Pick a Hijri month to see each day with its Gregorian date.</p></section>
+<section class="tool">
+<div class="row"><select class="t" id="m" style="max-width:200px"></select><input class="t" type="number" id="y" min="1300" max="1600" value="1448" style="max-width:110px"><button class="btn ghost" id="prev">&lt;</button><button class="btn ghost" id="next">&gt;</button><button class="btn" id="today">Current month</button></div>
+<h2 id="title" style="font-size:20px;margin:12px 0"></h2><div id="grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:640px"></div>
+<p class="note">Umm al-Qura civil calendar. Local moon sighting may differ by one day.</p>
+</section>
+<section class="prose">
+<h2>Hijri calendar by month</h2><p>Choose a Hijri month and year to see its days with the matching Gregorian dates, laid out by weekday. Use the arrows to move month by month. Months have 29 or 30 days. The current month opens first and today is highlighted.</p><h2>Which calendar?</h2><p>The tool follows the Umm al-Qura calendar. Countries that rely on local moon sighting can differ by a day, most often at the start of Ramadan, Shawwal and Dhu al-Hijjah. To convert a single date use the <a href="/hijri-date-converter/">Hijri date converter</a>.</p>
+<h2>FAQ</h2>
+<details><summary>What is the current Hijri date?</summary><p>It is shown at the top of the converter and highlighted in this calendar.</p></details>
+<details><summary>Why can the date differ from my local announcement?</summary><p>Local moon sighting can differ from the calculated Umm al-Qura calendar by one day.</p></details>
+<p>More tools: <a href="/hijri-date-converter/">Hijri date converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var MN=["Muharram","Safar","Rabi\u2019 al-awwal","Rabi\u2019 al-thani","Jumada al-awwal","Jumada al-thani","Rajab","Sha\u2019ban","Ramadan","Shawwal","Dhu al-Qi\u2019dah","Dhu al-Hijjah"];
+var fmt=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"});
+function toH(d){var o={};fmt.formatToParts(d).forEach(function(p){if(p.type==="year"||p.type==="month"||p.type==="day")o[p.type]=+p.value});return o}
+MN.forEach(function(n,i){var o=document.createElement("option");o.value=i+1;o.textContent=(i+1)+" - "+n;$("m").appendChild(o)});
+function first(y,m){var est=Date.UTC(622,6,19,12)+((y-1)*354.36707+(m-1)*29.530588)*864e5;for(var k=-45;k<=45;k++){var d=new Date(est+k*864e5),h=toH(d);if(h.year===y&&h.month===m&&h.day===1)return d}return null}
+function draw(){var y=+$("y").value,m=+$("m").value;var g=$("grid");g.innerHTML="";if(!(y>=1300&&y<=1600))return;var d0=first(y,m);if(!d0)return;
+ $("title").textContent=MN[m-1]+" "+y+" AH";["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(n){var c=document.createElement("div");c.textContent=n;c.style.cssText="font-weight:600;text-align:center;color:var(--mut)";g.appendChild(c)});
+ for(var i=0;i<d0.getUTCDay();i++)g.appendChild(document.createElement("div"));
+ var tn=new Date(),tz=Date.UTC(tn.getFullYear(),tn.getMonth(),tn.getDate(),12);
+ for(var k=0;k<30;k++){var d=new Date(d0.getTime()+k*864e5),h=toH(d);if(h.month!==m)break;var c=document.createElement("div");c.style.cssText="border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fff";if(d.getTime()===tz)c.style.background="#e6f4ee";
+  c.innerHTML="<b>"+h.day+"</b><br><small style='color:var(--mut)'>"+d.getUTCDate()+" "+d.toLocaleString("en-GB",{month:"short",timeZone:"UTC"})+"</small>";g.appendChild(c)}}
+function cur(){var h=toH(new Date());$("y").value=h.year;$("m").value=h.month;draw()}
+function step(n){var m=+$("m").value+n,y=+$("y").value;if(m>12){m=1;y++}if(m<1){m=12;y--}$("m").value=m;$("y").value=y;draw()}
+$("m").onchange=draw;$("y").oninput=draw;$("prev").onclick=function(){step(-1)};$("next").onclick=function(){step(1)};$("today").onclick=cur;cur();})();
+</script>
+</body></html>
