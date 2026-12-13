@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakat Calculator: Nisab, Gold, Silver, Cash and Business (Free)</title>
+<meta name="description" content="Free zakat calculator. Enter gold, silver, cash, business stock and debts to see your nisab and the 2.5% zakat due. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/zakat-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zakat Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/zakat-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is zakat due on jewellery?", "acceptedAnswer": {"@type": "Answer", "text": "Scholars differ. Many Hanafi scholars say zakat is due on gold and silver jewellery above the nisab. Ask a scholar you trust."}}, {"@type": "Question", "name": "Do I pay zakat on my house or car?", "acceptedAnswer": {"@type": "Answer", "text": "Not on a home you live in or a car you use personally. Property held for trade is counted as business stock."}}, {"@type": "Question", "name": "What is one tola in grams?", "acceptedAnswer": {"@type": "Answer", "text": "One tola is about 11.664 grams. 7.5 tola of gold is 87.48 g and 52.5 tola of silver is 612.36 g."}}, {"@type": "Question", "name": "Does this tool save my data?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything stays in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Zakat Calculator</h1>
+<p class="lead">Work out your nisab and the 2.5% zakat due on gold, silver, cash and business stock.</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Currency <input class="t" id="cur" value="PKR" style="width:80px"></label></div>
+<div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+<div><label class="f">Gold you own (grams)</label><input class="t" type="number" id="gg" value="0" min="0"></div>
+<div><label class="f">Gold price per gram</label><input class="t" type="number" id="gp" value="0" min="0"></div>
+<div><label class="f">Silver you own (grams)</label><input class="t" type="number" id="sg" value="0" min="0"></div>
+<div><label class="f">Silver price per gram</label><input class="t" type="number" id="sp" value="0" min="0"></div>
+<div><label class="f">Cash, bank and savings</label><input class="t" type="number" id="cash" value="0" min="0"></div>
+<div><label class="f">Business stock / trade goods</label><input class="t" type="number" id="biz" value="0" min="0"></div>
+<div><label class="f">Money others owe you (sure to be repaid)</label><input class="t" type="number" id="rec" value="0" min="0"></div>
+<div><label class="f">Debts and bills due now</label><input class="t" type="number" id="debt" value="0" min="0"></div></div>
+<label class="f" style="margin-top:8px">Nisab standard</label>
+<select class="t" id="std" style="max-width:360px"><option value="silver">Silver (612.36 g) - lower, commonly used</option><option value="gold">Gold (87.48 g)</option></select>
+<div class="stats" style="margin-top:12px"><div class="stat">Net zakatable wealth: <b id="net">0</b></div><div class="stat">Nisab: <b id="nis">0</b></div><div class="stat">Zakat due (2.5%): <b id="zk">0</b></div></div>
+<p id="verdict" class="note" style="font-size:16px"></p>
+<p class="note">Enter today's gold and silver prices from a local source; this tool does not fetch live prices. It is a calculator, not a fatwa: ask a scholar for special cases (jewellery rules differ between schools, shares, property).</p>
+</section>
+<section class="prose">
+<h2>How zakat is calculated</h2>
+<p>Zakat is 2.5% of your net zakatable wealth when it reaches the nisab and you have held it for one lunar year (hawl). Add gold, silver, cash, savings, business stock and money owed to you that you expect to get back, then subtract debts that are due now.</p>
+<h2>What is the nisab?</h2>
+<p>The nisab is the minimum wealth on which zakat becomes due. It is 87.48 grams of gold (7.5 tola) or 612.36 grams of silver (52.5 tola). Many scholars use the silver standard because it is lower and protects the poor; follow the opinion you trust.</p>
+<h2>Prices change</h2>
+<p>Gold and silver prices move every day, so enter the current price per gram yourself. Your zakat date is usually fixed, for example the first day of Ramadan, so use the price on that date.
+<h2>FAQ</h2>
+<details><summary>Is zakat due on jewellery?</summary><p>Scholars differ. Many Hanafi scholars say zakat is due on gold and silver jewellery above the nisab. Ask a scholar you trust.</p></details>
+<details><summary>Do I pay zakat on my house or car?</summary><p>Not on a home you live in or a car you use personally. Property held for trade is counted as business stock.</p></details>
+<details><summary>What is one tola in grams?</summary><p>One tola is about 11.664 grams. 7.5 tola of gold is 87.48 g and 52.5 tola of silver is 612.36 g.</p></details>
+<details><summary>Does this tool save my data?</summary><p>No. Everything stays in your browser.</p></details>
+<p>More tools: <a href="/hijri-date-converter/">Hijri date converter</a>, <a href="/arabic-numbers-converter/">Digits converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function v(i){return Math.max(0,parseFloat($(i).value)||0)}
+function f(n){return n.toLocaleString("en-US",{maximumFractionDigits:2})}
+function run(){var c=$("cur").value||"";
+ var assets=v("gg")*v("gp")+v("sg")*v("sp")+v("cash")+v("biz")+v("rec"),net=Math.max(0,assets-v("debt"));
+ var nis=($("std").value==="silver"?612.36*v("sp"):87.48*v("gp"));
+ $("net").textContent=f(net)+" "+c;$("nis").textContent=nis>0?f(nis)+" "+c:"enter the metal price";
+ var due=nis>0&&net>=nis?net*0.025:0;$("zk").textContent=f(due)+" "+c;
+ $("verdict").textContent=nis<=0?"Enter the "+$("std").value+" price per gram to see the nisab.":(net>=nis?"Your net wealth is above the nisab, so zakat is due if you held it for one lunar year.":"Your net wealth is below the nisab, so zakat is not due on this amount.")}
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",run)});run();})();
+</script>
+</body></html>

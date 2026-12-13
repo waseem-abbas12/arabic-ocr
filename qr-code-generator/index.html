@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Code Generator: Link, WhatsApp, Wi-Fi (Free PNG and SVG)</title>
+<meta name="description" content="Free QR code generator for links, WhatsApp chats, Wi-Fi, phone and email. Choose colours, download PNG or SVG. No signup, no expiry.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/qr-code-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script src="/lib/qrcode.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Code Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/qr-code-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do these QR codes expire?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are static codes: the data is stored inside the picture itself."}}, {"@type": "Question", "name": "Can I track scans?", "acceptedAnswer": {"@type": "Answer", "text": "Not with this tool. Static codes cannot be tracked."}}, {"@type": "Question", "name": "Why does my Wi-Fi QR not connect?", "acceptedAnswer": {"@type": "Answer", "text": "Check the exact network name, password and security type. Some older phones cannot scan Wi-Fi QR codes."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The code is generated in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>QR Code Generator</h1>
+<p class="lead">Create QR codes for links, WhatsApp, Wi-Fi, phone and email.</p></section>
+<section class="tool">
+<label class="f">What do you want in the QR code?</label>
+<select class="t" id="type" style="max-width:260px"><option value="url">Website link / text</option><option value="wa">WhatsApp chat</option><option value="wifi">Wi-Fi network</option><option value="tel">Phone number</option><option value="mail">Email</option></select>
+<div id="fields" style="margin:8px 0"></div>
+<div class="row"><label class="opt">Size <input type="range" id="sz" min="160" max="640" value="320"></label><label class="opt">Colour <input type="color" id="fg" value="#000000"></label><label class="opt">Background <input type="color" id="bg" value="#ffffff"></label></div>
+<div id="qr" style="margin:12px 0;min-height:120px"></div>
+<div class="row"><button class="btn" id="dpng">Download PNG</button><button class="btn ghost" id="dsvg">Download SVG</button></div>
+<p class="note">The QR code is a static code made in your browser. It does not expire and no scans are tracked.</p>
+</section>
+<section class="prose">
+<h2>Free QR code generator</h2>
+<p>Make a QR code for a website link, a WhatsApp chat, Wi-Fi login, phone number or email. Choose colours and size, then download a PNG or a scalable SVG for print. No signup, no expiry and no watermark.</p>
+<h2>WhatsApp QR code</h2>
+<p>Choose WhatsApp, enter the number with country code (for Pakistan 92 followed by the number without the leading zero) and an optional first message. Customers who scan it open a chat with you.</p>
+<h2>Printing tips</h2>
+<p>Keep strong contrast between code and background, leave a blank border around the code and test it with your phone before printing. Use SVG for posters and banners so it stays sharp.
+<h2>FAQ</h2>
+<details><summary>Do these QR codes expire?</summary><p>No. They are static codes: the data is stored inside the picture itself.</p></details>
+<details><summary>Can I track scans?</summary><p>Not with this tool. Static codes cannot be tracked.</p></details>
+<details><summary>Why does my Wi-Fi QR not connect?</summary><p>Check the exact network name, password and security type. Some older phones cannot scan Wi-Fi QR codes.</p></details>
+<details><summary>Is my data uploaded?</summary><p>No. The code is generated in your browser.</p></details>
+<p>More tools: <a href="/invoice-generator/">Invoice generator</a>, <a href="/privacy-policy-generator/">Privacy policy generator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var FIELDS={url:[["txt","Link or text","https://example.com"]],wa:[["num","Phone with country code (e.g. 923001234567)","923001234567"],["msg","Message (optional)",""]],wifi:[["ssid","Network name",""],["pw","Password",""],["enc","Security (WPA, WEP or nopass)","WPA"]],tel:[["tel","Phone number","+923001234567"]],mail:[["em","Email address",""],["sub","Subject (optional)",""]]};
+function esc(s){var B=String.fromCharCode(92);return s.split(B).join(B+B).replace(/[;,:"]/g,function(c){return B+c})}
+function draw(){var t=$("type").value,v={};FIELDS[t].forEach(function(f){v[f[0]]=$(f[0]).value});
+ var data=t==="url"?v.txt:t==="wa"?"https://wa.me/"+v.num.replace(/\D/g,"")+(v.msg?"?text="+encodeURIComponent(v.msg):""):t==="wifi"?"WIFI:T:"+(v.enc||"WPA")+";S:"+esc(v.ssid)+";P:"+esc(v.pw)+";;":t==="tel"?"tel:"+v.tel:"mailto:"+v.em+(v.sub?"?subject="+encodeURIComponent(v.sub):"");
+ if(!data){$("qr").innerHTML="";return}
+ var q=qrcode(0,"M");q.addData(data,"Byte");q.make();var n=q.getModuleCount(),px=+$("sz").value,cell=Math.floor(px/(n+8)),size=cell*(n+8),svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'"><rect width="100%" height="100%" fill="'+$("bg").value+'"/>';
+ for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))svg+='<rect x="'+(c+4)*cell+'" y="'+(r+4)*cell+'" width="'+cell+'" height="'+cell+'" fill="'+$("fg").value+'"/>';
+ svg+="</svg>";$("qr").innerHTML=svg;window.__svg=svg;window.__size=size}
+function fields(){var d=$("fields");d.innerHTML="";FIELDS[$("type").value].forEach(function(f){var l=document.createElement("label");l.className="f";l.textContent=f[1];var i=document.createElement("input");i.className="t";i.id=f[0];i.value=f[2];i.addEventListener("input",draw);d.appendChild(l);d.appendChild(i)});draw()}
+$("type").onchange=fields;["sz","fg","bg"].forEach(function(i){$(i).addEventListener("input",draw)});
+function dl(h,n){var a=document.createElement("a");a.href=h;a.download=n;a.click()}
+$("dsvg").onclick=function(){dl(URL.createObjectURL(new Blob([window.__svg],{type:"image/svg+xml"})),"qr-code.svg")};
+$("dpng").onclick=function(){var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=c.height=window.__size;c.getContext("2d").drawImage(img,0,0);dl(c.toDataURL("image/png"),"qr-code.png")};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(window.__svg)};
+fields();})();
+</script>
+</body></html>

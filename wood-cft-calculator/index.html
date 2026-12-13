@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CFT Calculator: Wood and Timber Cubic Feet, Board Feet and Price</title>
+<meta name="description" content="Free CFT calculator for sawn timber and round logs. Get cubic feet, cubic metres, board feet and price from length, width and thickness.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/wood-cft-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CFT Calculator for Wood and Timber", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/wood-cft-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert CFT to cubic metres?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply CFT by 0.0283168. The tool shows this for you."}}, {"@type": "Question", "name": "What is a board foot?", "acceptedAnswer": {"@type": "Answer", "text": "A board foot is 1 ft x 1 ft x 1 in, so 12 board feet equal 1 CFT."}}, {"@type": "Question", "name": "Why is the round-log volume lower than a true cylinder?", "acceptedAnswer": {"@type": "Answer", "text": "The quarter-girth rule allows for bark and waste and is the usual trade measure, so it gives about 21% less than the true geometric volume."}}, {"@type": "Question", "name": "Is this exact for sale invoices?", "acceptedAnswer": {"@type": "Answer", "text": "Agree the measuring method (rounding, bark, quarter-girth) with the seller. The tool uses the standard formulas without rounding."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>CFT Calculator for Wood and Timber</h1>
+<p class="lead">Cubic feet, board feet and price for planks and round logs.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" id="m1">Sawn timber / plank</button><button class="btn ghost" id="m2">Round log</button></div>
+<div id="p1"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+<div><label class="f">Length</label><input class="t" type="number" id="l" value="8" min="0" step="any"></div>
+<div><label class="f">Width</label><input class="t" type="number" id="w" value="12" min="0" step="any"></div>
+<div><label class="f">Thickness</label><input class="t" type="number" id="t" value="2" min="0" step="any"></div>
+<div><label class="f">Pieces</label><input class="t" type="number" id="n" value="1" min="1"></div></div>
+<div class="row" style="margin-top:8px"><label class="opt">Length in <select class="t" id="ul"><option value="ft">feet</option><option value="in">inches</option><option value="cm">cm</option><option value="m">metres</option></select></label>
+<label class="opt">Width and thickness in <select class="t" id="uw"><option value="in">inches</option><option value="ft">feet</option><option value="cm">cm</option></select></label></div></div>
+<div id="p2" style="display:none"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+<div><label class="f">Girth (inches, middle of log)</label><input class="t" type="number" id="g" value="48" min="0" step="any"></div>
+<div><label class="f">Length (feet)</label><input class="t" type="number" id="gl" value="10" min="0" step="any"></div>
+<div><label class="f">Logs</label><input class="t" type="number" id="gn" value="1" min="1"></div></div>
+<p class="note">Uses the common quarter-girth rule: CFT = (girth / 4)&sup2; &times; length / 144. This under-counts a perfect round by about 21%, which is how the trade usually measures logs.</p></div>
+<label class="f" style="margin-top:8px">Rate per CFT (optional)</label><input class="t" type="number" id="rate" value="0" min="0" style="max-width:200px">
+<div class="stats" style="margin-top:12px"><div class="stat">Volume: <b id="cft">0</b> CFT</div><div class="stat">Cubic metres: <b id="cm">0</b> m&sup3;</div><div class="stat">Board feet: <b id="bf">0</b></div><div class="stat">Price: <b id="pr">0</b></div></div>
+</section>
+<section class="prose">
+<h2>CFT calculator for wood and timber</h2>
+<p>CFT means cubic feet, the unit most timber and furniture traders in Pakistan and India use. Enter length, width, thickness and number of pieces to get the volume in CFT, cubic metres and board feet, plus the price at your rate per CFT.</p>
+<h2>Formula</h2>
+<p>For sawn timber, CFT = length (ft) &times; width (ft) &times; thickness (ft) &times; pieces. If width and thickness are in inches, divide their product by 144. Board feet = CFT &times; 12. For round logs the trade uses the quarter-girth rule shown in the tool.</p>
+<h2>Example</h2>
+<p>A plank 8 ft long, 12 in wide and 2 in thick: 8 &times; 12 &times; 2 / 144 = 1.333 CFT, which is 16 board feet.
+<h2>FAQ</h2>
+<details><summary>How do I convert CFT to cubic metres?</summary><p>Multiply CFT by 0.0283168. The tool shows this for you.</p></details>
+<details><summary>What is a board foot?</summary><p>A board foot is 1 ft x 1 ft x 1 in, so 12 board feet equal 1 CFT.</p></details>
+<details><summary>Why is the round-log volume lower than a true cylinder?</summary><p>The quarter-girth rule allows for bark and waste and is the usual trade measure, so it gives about 21% less than the true geometric volume.</p></details>
+<details><summary>Is this exact for sale invoices?</summary><p>Agree the measuring method (rounding, bark, quarter-girth) with the seller. The tool uses the standard formulas without rounding.</p></details>
+<p>More tools: <a href="/zakat-calculator/">Zakat calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},mode=1;
+function v(i){return Math.max(0,parseFloat($(i).value)||0)}
+var toFt={ft:1,in:1/12,cm:1/30.48,m:3.28084};
+function f(n,d){return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?3:d})}
+function run(){var cft,bf;
+ if(mode===1){var L=v("l")*toFt[$("ul").value],W=v("w")*toFt[$("uw").value],T=v("t")*toFt[$("uw").value],n=Math.max(1,v("n"));cft=L*W*T*n;bf=cft*12}
+ else{var g=v("g"),Ln=v("gl"),n2=Math.max(1,v("gn"));cft=Math.pow(g/4,2)*Ln/144*n2;bf=cft*12}
+ $("cft").textContent=f(cft);$("cm").textContent=f(cft*0.0283168,4);$("bf").textContent=f(bf,2);$("pr").textContent=v("rate")>0?f(cft*v("rate"),2):"-"}
+function setm(m){mode=m;$("p1").style.display=m===1?"":"none";$("p2").style.display=m===2?"":"none";$("m1").className="btn"+(m===1?"":" ghost");$("m2").className="btn"+(m===2?"":" ghost");run()}
+$("m1").onclick=function(){setm(1)};$("m2").onclick=function(){setm(2)};
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",run)});run();})();
+</script>
+</body></html>
