@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Urdu Keyboard Online: Type Urdu with Phonetic or On-Screen Keyboard (Free)</title>
+<meta name="description" content="Free online Urdu keyboard. Type Urdu with your English keyboard (phonetic) or tap the on-screen letters. Copy the text or download it. No install, no upload.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/urdu-keyboard-online/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<style>.kr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;justify-content:center}.key{min-width:42px;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:22px "Noto Naskh Arabic","Amiri",system-ui,serif;cursor:pointer}.key:hover{background:var(--acc2);border-color:var(--acc)}.key.wide{min-width:200px;font:15px system-ui}.key:active{transform:scale(.96)}#maptbl{white-space:pre-wrap;font:15px/1.9 "Noto Naskh Arabic","Amiri",system-ui,serif;color:#2b364c;direction:ltr}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Urdu Keyboard Online", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/urdu-keyboard-online/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works in your browser on laptop, tablet and phone."}}, {"@type": "Question", "name": "How do I type ٹ, ڈ and ڑ?", "acceptedAnswer": {"@type": "Answer", "text": "With phonetic typing on, use capital T for ٹ, capital D for ڈ and capital R for ڑ. You can also tap them on the on-screen keyboard."}}, {"@type": "Question", "name": "Can I paste the text into Word, WhatsApp or a website?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy the text and paste it anywhere that supports Unicode Urdu, which is almost every modern app."}}, {"@type": "Question", "name": "Is my text saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything stays in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Urdu Keyboard Online</h1>
+<p class="lead">Type Urdu using your normal keyboard or the on-screen letters, then copy the text.</p></section>
+<section class="tool">
+<label class="f" for="txt">Type here</label>
+<textarea id="txt" class="io" dir="rtl" style="min-height:150px" placeholder="یہاں اردو لکھیں"></textarea>
+<label class="opt" style="margin:8px 0"><input type="checkbox" id="phon" checked> Phonetic typing: type English letters with your keyboard and get Urdu letters</label>
+<div id="kb"></div>
+<div class="row"><button class="btn" id="copy">Copy text</button><button class="btn ghost" id="dl">Download .txt</button></div>
+<details><summary>Phonetic key map</summary><div id="maptbl"></div></details>
+<p class="note">Everything runs in your browser. Nothing is uploaded. Digits, spaces and unmapped keys are typed as normal.</p>
+</section>
+<section class="prose">
+<h2>How to type Urdu online</h2>
+<p>Click the letters on the on-screen keyboard, or switch on phonetic typing and use your normal English keyboard: for example <b>p</b> gives پ, <b>t</b> gives ت and capital <b>T</b> gives ٹ. Open the phonetic key map to see every key. When you are done, press Copy text or download a .txt file.</p>
+<h2>Urdu letters on this keyboard</h2>
+<p>The keyboard has all the standard Urdu letters, including ٹ ڈ ڑ ں ے ھ ہ ء, the Urdu full stop ۔, comma ، and question mark ؟, Urdu digits ۰ to ۹ and the common marks (zabar, zer, pesh, shadda, khari zabar).</p>
+<h2>Using it on a phone or laptop</h2>
+<p>On a laptop, phonetic typing is fastest. On a phone the on-screen buttons work with a tap. To type Urdu in every app, you can also add the Urdu keyboard in your system settings.</p>
+<h2>FAQ</h2>
+<details><summary>Do I need to install anything?</summary><p>No. It works in your browser on laptop, tablet and phone.</p></details>
+<details><summary>How do I type ٹ, ڈ and ڑ?</summary><p>With phonetic typing on, use capital T for ٹ, capital D for ڈ and capital R for ڑ. You can also tap them on the on-screen keyboard.</p></details>
+<details><summary>Can I paste the text into Word, WhatsApp or a website?</summary><p>Yes. Copy the text and paste it anywhere that supports Unicode Urdu, which is almost every modern app.</p></details>
+<details><summary>Is my text saved?</summary><p>No. Everything stays in your browser.</p></details>
+<p>More tools: <a href="/urdu-word-counter/">Word counter</a>, <a href="/arabic-ocr/">Arabic OCR</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){
+var CFG={"file": "urdu-text.txt", "rows": [["ا", "آ", "ب", "پ", "ت", "ٹ", "ث", "ج", "چ", "ح", "خ"], ["د", "ڈ", "ذ", "ر", "ڑ", "ز", "ژ", "س", "ش", "ص", "ض"], ["ط", "ظ", "ع", "غ", "ف", "ق", "ک", "گ", "ل", "م", "ن"], ["ں", "و", "ہ", "ھ", "ء", "ی", "ے", "ئ", "۔", "،", "؟", "؛"], ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"], ["َ", "ُ", "ِ", "ّ", "ٰ", "ْ", "ٔ"]], "map": {"a": "ا", "b": "ب", "c": "چ", "d": "د", "e": "ے", "f": "ف", "g": "گ", "h": "ہ", "i": "ی", "j": "ج", "k": "ک", "l": "ل", "m": "م", "n": "ن", "o": "و", "p": "پ", "q": "ق", "r": "ر", "s": "س", "t": "ت", "u": "ؤ", "v": "و", "w": "و", "x": "خ", "y": "ی", "z": "ز", "A": "آ", "C": "ص", "D": "ڈ", "E": "ئ", "F": "ض", "G": "غ", "H": "ح", "K": "خ", "N": "ں", "R": "ڑ", "S": "ش", "T": "ٹ", "W": "ع", "X": "ژ", "Z": "ذ", ".": "۔", ",": "،", "?": "؟", ";": "؛"}};
+var $=function(i){return document.getElementById(i)};
+var ta=$("txt"),kb=$("kb"),shiftOn=false;
+function ins(ch){var s=ta.selectionStart,e=ta.selectionEnd;ta.setRangeText(ch,s,e,"end");ta.focus();ta.dispatchEvent(new Event("input"))}
+function back(){var s=ta.selectionStart,e=ta.selectionEnd;if(s===e&&s>0){ta.setSelectionRange(s-1,e)}ta.setRangeText("",ta.selectionStart,ta.selectionEnd,"end");ta.focus();ta.dispatchEvent(new Event("input"))}
+CFG.rows.forEach(function(r){var d=document.createElement("div");d.className="kr";r.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="key";b.textContent=k;b.onclick=function(){ins(k)};d.appendChild(b)});kb.appendChild(d)});
+var d=document.createElement("div");d.className="kr";
+[["Space",function(){ins(" ")},"wide"],["Enter",function(){ins("\n")},""],["Backspace",back,""],["Clear",function(){ta.value="";ta.dispatchEvent(new Event("input"));ta.focus()},""]].forEach(function(a){var b=document.createElement("button");b.type="button";b.className="key "+a[2];b.textContent=a[0];b.onclick=a[1];d.appendChild(b)});kb.appendChild(d);
+var ph=$("phon");
+ta.addEventListener("beforeinput",function(e){if(!ph.checked||e.inputType!=="insertText"||!e.data)return;
+  var out="",ch=false;for(var i=0;i<e.data.length;i++){var c=e.data[i];if(CFG.map[c]!==undefined){out+=CFG.map[c];ch=true}else out+=c}
+  if(ch){e.preventDefault();ins(out)}});
+var tb=$("maptbl");var keys=Object.keys(CFG.map);
+tb.textContent=keys.map(function(k){return k+" \u2192 "+CFG.map[k]}).join("    ");
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText(ta.value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy text"},1200)})};
+$("dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ta.value],{type:"text/plain;charset=utf-8"}));a.download=CFG.file;a.click()};
+})();
+</script>
+</body></html>

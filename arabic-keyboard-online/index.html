@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabic Keyboard Online: Type Arabic with Phonetic or On-Screen Keyboard (Free)</title>
+<meta name="description" content="Free online Arabic keyboard with harakat, hamza letters and Arabic digits. Type phonetically with your English keyboard or tap the letters. Copy or download.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/arabic-keyboard-online/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<style>.kr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;justify-content:center}.key{min-width:42px;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:22px "Noto Naskh Arabic","Amiri",system-ui,serif;cursor:pointer}.key:hover{background:var(--acc2);border-color:var(--acc)}.key.wide{min-width:200px;font:15px system-ui}.key:active{transform:scale(.96)}#maptbl{white-space:pre-wrap;font:15px/1.9 "Noto Naskh Arabic","Amiri",system-ui,serif;color:#2b364c;direction:ltr}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Arabic Keyboard Online", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/arabic-keyboard-online/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to install an Arabic keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page works in your browser without installing anything."}}, {"@type": "Question", "name": "How do I type hamza letters like أ and إ?", "acceptedAnswer": {"@type": "Answer", "text": "With phonetic typing on, capital A gives أ, capital I gives إ, capital E gives ء and capital O gives ؤ. They are also on the on-screen keyboard."}}, {"@type": "Question", "name": "How do I type the vowel marks?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the mark buttons in the keyboard's mark row. Press a letter first, then the mark."}}, {"@type": "Question", "name": "Is my text saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. It stays in your browser."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Arabic Keyboard Online</h1>
+<p class="lead">Type Arabic using your normal keyboard or the on-screen letters, then copy the text.</p></section>
+<section class="tool">
+<label class="f" for="txt">Type here</label>
+<textarea id="txt" class="io" dir="rtl" style="min-height:150px" placeholder="اكتب هنا"></textarea>
+<label class="opt" style="margin:8px 0"><input type="checkbox" id="phon" checked> Phonetic typing: type English letters with your keyboard and get Arabic letters</label>
+<div id="kb"></div>
+<div class="row"><button class="btn" id="copy">Copy text</button><button class="btn ghost" id="dl">Download .txt</button></div>
+<details><summary>Phonetic key map</summary><div id="maptbl"></div></details>
+<p class="note">Everything runs in your browser. Nothing is uploaded. Digits, spaces and unmapped keys are typed as normal.</p>
+</section>
+<section class="prose">
+<h2>How to type Arabic online</h2>
+<p>Tap the letters on the on-screen Arabic keyboard, or switch on phonetic typing and use your English keyboard: <b>b</b> gives ب, <b>s</b> gives س and capital <b>S</b> gives ص. The phonetic key map lists every key. Press Copy text when you are finished.</p>
+<h2>Letters and marks</h2>
+<p>The keyboard includes all Arabic letters, hamza forms (أ إ ء ؤ ئ), ة and ى, the short-vowel marks (fatha, damma, kasra, tanween, shadda, sukun), tatweel, Arabic punctuation (، ؛ ؟) and Arabic-Indic digits ٠ to ٩.</p>
+<h2>Tips</h2>
+<p>Arabic letters change shape depending on their position in a word, and your browser does this automatically. Need to remove the vowel marks later? Use the <a href="/arabic-diacritics-remover/">diacritics remover</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Do I need to install an Arabic keyboard?</summary><p>No. This page works in your browser without installing anything.</p></details>
+<details><summary>How do I type hamza letters like أ and إ?</summary><p>With phonetic typing on, capital A gives أ, capital I gives إ, capital E gives ء and capital O gives ؤ. They are also on the on-screen keyboard.</p></details>
+<details><summary>How do I type the vowel marks?</summary><p>Tap the mark buttons in the keyboard&#x27;s mark row. Press a letter first, then the mark.</p></details>
+<details><summary>Is my text saved?</summary><p>No. It stays in your browser.</p></details>
+<p>More tools: <a href="/arabic-diacritics-remover/">Diacritics remover</a>, <a href="/arabic-ocr/">Arabic OCR</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){
+var CFG={"file": "arabic-text.txt", "rows": [["ض", "ص", "ث", "ق", "ف", "غ", "ع", "ه", "خ", "ح", "ج", "د"], ["ش", "س", "ي", "ب", "ل", "ا", "ت", "ن", "م", "ك", "ط"], ["ئ", "ء", "ؤ", "ر", "ى", "ة", "و", "ز", "ظ", "ذ"], ["َ", "ً", "ُ", "ٌ", "ِ", "ٍ", "ّ", "ْ", "ـ", "،", "؛", "؟"], ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"]], "map": {"a": "ا", "b": "ب", "t": "ت", "j": "ج", "h": "ه", "d": "د", "r": "ر", "z": "ز", "s": "س", "f": "ف", "q": "ق", "k": "ك", "l": "ل", "m": "م", "n": "ن", "w": "و", "y": "ي", "g": "غ", "x": "خ", "e": "ع", "i": "ي", "o": "و", "u": "و", "p": "ب", "v": "ف", "c": "ث", "A": "أ", "I": "إ", "U": "ة", "O": "ؤ", "E": "ء", "Y": "ى", "T": "ط", "D": "ض", "S": "ص", "H": "ح", "Z": "ظ", "C": "ث", "G": "ذ", "K": "خ", ",": "،", "?": "؟", ";": "؛"}};
+var $=function(i){return document.getElementById(i)};
+var ta=$("txt"),kb=$("kb"),shiftOn=false;
+function ins(ch){var s=ta.selectionStart,e=ta.selectionEnd;ta.setRangeText(ch,s,e,"end");ta.focus();ta.dispatchEvent(new Event("input"))}
+function back(){var s=ta.selectionStart,e=ta.selectionEnd;if(s===e&&s>0){ta.setSelectionRange(s-1,e)}ta.setRangeText("",ta.selectionStart,ta.selectionEnd,"end");ta.focus();ta.dispatchEvent(new Event("input"))}
+CFG.rows.forEach(function(r){var d=document.createElement("div");d.className="kr";r.forEach(function(k){var b=document.createElement("button");b.type="button";b.className="key";b.textContent=k;b.onclick=function(){ins(k)};d.appendChild(b)});kb.appendChild(d)});
+var d=document.createElement("div");d.className="kr";
+[["Space",function(){ins(" ")},"wide"],["Enter",function(){ins("\n")},""],["Backspace",back,""],["Clear",function(){ta.value="";ta.dispatchEvent(new Event("input"));ta.focus()},""]].forEach(function(a){var b=document.createElement("button");b.type="button";b.className="key "+a[2];b.textContent=a[0];b.onclick=a[1];d.appendChild(b)});kb.appendChild(d);
+var ph=$("phon");
+ta.addEventListener("beforeinput",function(e){if(!ph.checked||e.inputType!=="insertText"||!e.data)return;
+  var out="",ch=false;for(var i=0;i<e.data.length;i++){var c=e.data[i];if(CFG.map[c]!==undefined){out+=CFG.map[c];ch=true}else out+=c}
+  if(ch){e.preventDefault();ins(out)}});
+var tb=$("maptbl");var keys=Object.keys(CFG.map);
+tb.textContent=keys.map(function(k){return k+" \u2192 "+CFG.map[k]}).join("    ");
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText(ta.value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy text"},1200)})};
+$("dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ta.value],{type:"text/plain;charset=utf-8"}));a.download=CFG.file;a.click()};
+})();
+</script>
+</body></html>
