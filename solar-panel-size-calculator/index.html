@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar System Size Calculator: How Many Panels Do I Need?</title>
+<meta name="description" content="Estimate the solar system size and number of panels from your daily electricity use, sun hours and panel wattage.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/solar-panel-size-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Solar System Size Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/solar-panel-size-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many panels for a 10 kWh daily load?", "acceptedAnswer": {"@type": "Answer", "text": "About 10 / (5 x 0.75) = 2.67 kW, which is 5 panels of 550 W."}}, {"@type": "Question", "name": "Does it include batteries?", "acceptedAnswer": {"@type": "Answer", "text": "No. See the battery size calculator."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Solar System Size Calculator</h1>
+<p class="lead">Estimate system kW and panels from daily use.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="e">Daily use (kWh per day)</label><input class="t" id="e" type="number" step="any" value="20"></div><div><label class="f" for="s">Peak sun hours per day</label><input class="t" id="s" type="number" step="any" value="5"></div><div><label class="f" for="ef">System efficiency (0.6 to 0.85)</label><input class="t" id="ef" type="number" step="any" value="0.75"></div><div><label class="f" for="pw">Panel size (watts)</label><input class="t" id="pw" type="number" step="any" value="550"></div></div><div class="stats" style="margin-top:14px"><div class="stat">System size: <b id="o_k">-</b></div><div class="stat">Panels needed: <b id="o_n">-</b></div><div class="stat">Roof area: <b id="o_a">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Sizing rule</h2><p>System kW = daily kWh / (peak sun hours x efficiency). Efficiency of about 0.75 covers losses from heat, dust, wiring and the inverter. Pakistan gets roughly 5 to 6 peak sun hours on average, but check your location and season.</p><h2>Before you buy</h2><p>This is a rough estimate. An installer should check shade, roof direction, net metering rules and the inverter size. A 550 W panel is about 2.6 m&sup2;.</p>
+<h2>FAQ</h2>
+<details><summary>How many panels for a 10 kWh daily load?</summary><p>About 10 / (5 x 0.75) = 2.67 kW, which is 5 panels of 550 W.</p></details>
+<details><summary>Does it include batteries?</summary><p>No. See the battery size calculator.</p></details>
+<p>More tools: <a href="/battery-size-calculator/">Battery size calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["e", "s", "ef", "pw"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var kw=(v.s&&v.ef)?v.e/(v.s*v.ef):0;var n=v.pw?Math.ceil(kw*1000/v.pw):0;return {k:f(kw,2)+" kW",n:f(n)+" panels",a:f(n*2.6,0)+" m2 roof (approx)"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

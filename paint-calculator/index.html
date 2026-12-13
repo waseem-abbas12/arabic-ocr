@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paint Calculator: Litres of Paint for Walls and Ceilings</title>
+<meta name="description" content="Estimate how many litres of paint you need from wall area, coats and coverage per litre.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/paint-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paint Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/paint-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many coats do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Two for most walls; more if you are changing from a dark to a light colour."}}, {"@type": "Question", "name": "Does it include the ceiling?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add ceiling area separately."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Paint Calculator</h1>
+<p class="lead">Litres of paint for a room.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="l">Room length (ft)</label><input class="t" id="l" type="number" step="any" value="14"></div><div><label class="f" for="w">Room width (ft)</label><input class="t" id="w" type="number" step="any" value="12"></div><div><label class="f" for="h">Wall height (ft)</label><input class="t" id="h" type="number" step="any" value="10"></div><div><label class="f" for="o">Doors and windows area (sq ft)</label><input class="t" id="o" type="number" step="any" value="40"></div><div><label class="f" for="c">Coats</label><input class="t" id="c" type="number" step="any" value="2"></div><div><label class="f" for="cov">Coverage (sq ft per litre)</label><input class="t" id="cov" type="number" step="any" value="90"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Wall area to paint: <b id="o_a">-</b></div><div class="stat">Paint needed: <b id="o_l">-</b></div><div class="stat">Buy at least: <b id="o_b">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Estimate paint quantity</h2><p>Wall area = perimeter x height minus doors and windows. Paint needed = area x coats / coverage. Coverage varies by brand and surface (check the tin); 90 sq ft per litre is a typical figure for emulsion on smooth walls. Add a little extra for rough walls.</p>
+<h2>FAQ</h2>
+<details><summary>How many coats do I need?</summary><p>Two for most walls; more if you are changing from a dark to a light colour.</p></details>
+<details><summary>Does it include the ceiling?</summary><p>No. Add ceiling area separately.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["l", "w", "h", "o", "c", "cov"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var wall=2*(v.l+v.w)*v.h-v.o;var lit=v.cov?wall*v.c/v.cov:0;return {a:f(wall,0)+" sq ft",l:f(lit,1)+" L",b:f(Math.ceil(lit))+" L to buy"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

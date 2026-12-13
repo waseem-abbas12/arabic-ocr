@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electricity Bill Calculator: Appliance Units (kWh) and Monthly Cost</title>
+<meta name="description" content="Estimate monthly electricity units and cost for an appliance from watts, hours per day and your rate per unit.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/electricity-bill-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Electricity Unit and Bill Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/electricity-bill-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a unit of electricity?", "acceptedAnswer": {"@type": "Answer", "text": "One kilowatt-hour, which is 1,000 watts used for one hour."}}, {"@type": "Question", "name": "Why is my bill higher than this?", "acceptedAnswer": {"@type": "Answer", "text": "Taxes, fuel price adjustments and higher slab rates are not included."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Electricity Unit and Bill Calculator</h1>
+<p class="lead">Estimate what an appliance costs per month.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="w">Appliance power (watts)</label><input class="t" id="w" type="number" step="any" value="1500"></div><div><label class="f" for="q">Quantity</label><input class="t" id="q" type="number" step="any" value="1"></div><div><label class="f" for="h">Hours per day</label><input class="t" id="h" type="number" step="any" value="8"></div><div><label class="f" for="d">Days per month</label><input class="t" id="d" type="number" step="any" value="30"></div><div><label class="f" for="r">Rate per unit (kWh)</label><input class="t" id="r" type="number" step="any" value="45"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Units per month: <b id="o_k">-</b></div><div class="stat">Cost per month: <b id="o_c">-</b></div><div class="stat">Cost per year (same use): <b id="o_y">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How a unit is calculated</h2><p>One unit is one kilowatt-hour (kWh): a 1,000 watt appliance running for one hour. Units = watts x quantity x hours x days / 1000. Multiply by your tariff rate. Slab tariffs rise with usage, so use the rate of the slab you are in; taxes and fuel adjustments are extra.</p><h2>Typical watts</h2><p>Check the sticker on your appliance. Inverter ACs use much less than their rating on average because the compressor slows down.</p>
+<h2>FAQ</h2>
+<details><summary>What is a unit of electricity?</summary><p>One kilowatt-hour, which is 1,000 watts used for one hour.</p></details>
+<details><summary>Why is my bill higher than this?</summary><p>Taxes, fuel price adjustments and higher slab rates are not included.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["w", "q", "h", "d", "r"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var kwh=v.w*v.q*v.h*v.d/1000;return {k:f(kwh,1)+" kWh",c:f(kwh*v.r),y:f(kwh*v.r*12/ (v.d/30||1))};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

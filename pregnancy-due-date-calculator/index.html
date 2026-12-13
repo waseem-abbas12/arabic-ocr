@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pregnancy Due Date Calculator: EDD from Last Period (Naegele's Rule)</title>
+<meta name="description" content="Estimate your due date by adding 280 days to the first day of your last menstrual period, and see how many weeks pregnant you are.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/pregnancy-due-date-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pregnancy Due Date Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/pregnancy-due-date-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the due date exact?", "acceptedAnswer": {"@type": "Answer", "text": "No. Most babies are born within two weeks before or after it."}}, {"@type": "Question", "name": "What if my cycle is not 28 days?", "acceptedAnswer": {"@type": "Answer", "text": "Your doctor will adjust the estimate. This tool does not."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Pregnancy Due Date Calculator</h1>
+<p class="lead">Estimated due date from your last period.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="d">First day of last period</label><input class="t" id="d" type="date" value="2026-04-01"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Estimated due date: <b id="o_e">-</b></div><div class="stat">Pregnancy so far (today): <b id="o_w">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How the due date is estimated</h2><p>Naegele's rule adds 280 days (40 weeks) to the first day of the last menstrual period. It assumes a regular 28-day cycle, so only about 5% of babies arrive on the exact date. Your doctor may adjust the date after an ultrasound.</p><h2>Not medical advice</h2><p>Use this as a planning guide and follow your doctor's advice.</p>
+<h2>FAQ</h2>
+<details><summary>Is the due date exact?</summary><p>No. Most babies are born within two weeks before or after it.</p></details>
+<details><summary>What if my cycle is not 28 days?</summary><p>Your doctor will adjust the estimate. This tool does not.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["d"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){function p(n){var s=String(Math.round(n));return Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8))}var a=p(v.d);if(isNaN(a))return {e:"-",w:"-"};var due=new Date(a+280*864e5);var now=new Date();var td=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());var days=Math.floor((td-a)/864e5);return {e:due.toISOString().slice(0,10),w:days<0?"not started":days>300?"past 42 weeks":Math.floor(days/7)+" weeks "+days%7+" days"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

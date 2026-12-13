@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuel Cost Calculator: Trip Cost from Distance, Mileage and Petrol Price</title>
+<meta name="description" content="Calculate fuel needed and trip cost from distance, car mileage and fuel price per litre.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/fuel-cost-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fuel Cost Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/fuel-cost-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What mileage should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Use your own figure from the last few tanks. City driving is usually lower than the maker's number."}}, {"@type": "Question", "name": "Does it include tolls?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Fuel Cost Calculator</h1>
+<p class="lead">Petrol or diesel cost for a trip.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="d">Distance (km)</label><input class="t" id="d" type="number" step="any" value="400"></div><div><label class="f" for="m">Mileage (km per litre)</label><input class="t" id="m" type="number" step="any" value="12"></div><div><label class="f" for="p">Fuel price per litre</label><input class="t" id="p" type="number" step="any" value="270"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Fuel needed: <b id="o_l">-</b></div><div class="stat">Trip cost: <b id="o_c">-</b></div><div class="stat">Cost per km: <b id="o_k">-</b></div></div>
+</section>
+<section class="prose">
+<h2>How it works</h2><p>Fuel needed = distance / mileage. Cost = fuel x price per litre. Real mileage drops in city traffic and with the AC on, so use the figure you actually get.</p>
+<h2>FAQ</h2>
+<details><summary>What mileage should I use?</summary><p>Use your own figure from the last few tanks. City driving is usually lower than the maker&#x27;s number.</p></details>
+<details><summary>Does it include tolls?</summary><p>No.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["d", "m", "p"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var l=v.m?v.d/v.m:0;return {l:f(l,2)+" L",c:f(l*v.p),k:f(v.m?v.p/v.m:0,2)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

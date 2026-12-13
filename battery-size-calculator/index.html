@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Battery Size Calculator: Ah Needed for UPS and Solar Backup</title>
+<meta name="description" content="Calculate battery capacity in amp-hours and the number of batteries for a backup load, voltage and depth of discharge.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/battery-size-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Battery Size Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/battery-size-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What depth of discharge should I use?", "acceptedAnswer": {"@type": "Answer", "text": "50% for lead-acid, 80% for lithium iron phosphate."}}, {"@type": "Question", "name": "Does the inverter waste energy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, typically 5 to 15%. Add a margin."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Battery Size Calculator</h1>
+<p class="lead">Battery Ah for your backup load.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="w">Load (watts)</label><input class="t" id="w" type="number" step="any" value="800"></div><div><label class="f" for="h">Backup hours</label><input class="t" id="h" type="number" step="any" value="4"></div><div><label class="f" for="v">System voltage (V)</label><input class="t" id="v" type="number" step="any" value="24"></div><div><label class="f" for="dod">Usable depth of discharge (0.5 lead acid, 0.8 lithium)</label><input class="t" id="dod" type="number" step="any" value="0.5"></div><div><label class="f" for="ba">One battery capacity (Ah)</label><input class="t" id="ba" type="number" step="any" value="200"></div><div><label class="f" for="bv">One battery voltage (V)</label><input class="t" id="bv" type="number" step="any" value="12"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Energy needed: <b id="o_w">-</b></div><div class="stat">Battery bank size: <b id="o_a">-</b></div><div class="stat">Batteries to buy: <b id="o_n">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Battery bank formula</h2><p>Energy = load x hours. Capacity (Ah) = energy / (system voltage x depth of discharge). Lead-acid batteries should only be discharged to about 50%, lithium to about 80%. Add 10 to 20% for inverter losses.</p><h2>Check with a supplier</h2><p>Battery life depends on temperature and discharge rate, so confirm the final choice with your installer.</p>
+<h2>FAQ</h2>
+<details><summary>What depth of discharge should I use?</summary><p>50% for lead-acid, 80% for lithium iron phosphate.</p></details>
+<details><summary>Does the inverter waste energy?</summary><p>Yes, typically 5 to 15%. Add a margin.</p></details>
+<p>More tools: <a href="/solar-panel-size-calculator/">Solar size calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["w", "h", "v", "dod", "ba", "bv"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var wh=v.w*v.h;var ah=(v.v&&v.dod)?wh/(v.v*v.dod):0;var per=(v.ba&&v.bv)?v.ba*v.bv:0;var n=per?Math.ceil(ah*v.v/per):0;return {w:f(wh)+" Wh",a:f(ah,1)+" Ah at "+v.v+" V",n:f(n)+" batteries"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

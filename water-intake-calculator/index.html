@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Water Intake Calculator: How Much Water Should I Drink?</title>
+<meta name="description" content="Estimate daily water intake in litres and glasses from body weight and activity. A general guide, not medical advice.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/water-intake-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Daily Water Intake Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/water-intake-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does tea count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, partly. Most drinks contribute to your fluid intake."}}, {"@type": "Question", "name": "Is 8 glasses a day correct?", "acceptedAnswer": {"@type": "Answer", "text": "It is a rough guide. Your weight, climate and activity matter more."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Daily Water Intake Calculator</h1>
+<p class="lead">A rule-of-thumb for daily water.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="w">Weight (kg)</label><input class="t" id="w" type="number" step="any" value="70"></div><div><label class="f" for="ex">Exercise (minutes per day)</label><input class="t" id="ex" type="number" step="any" value="30"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Water per day: <b id="o_l">-</b></div><div class="stat">In glasses: <b id="o_g">-</b></div></div>
+</section>
+<section class="prose">
+<h2>A simple estimate</h2><p>A common rule is about 33 ml of water per kilogram of body weight per day, plus about 350 ml for every 30 minutes of exercise. Needs rise in hot weather and during fasting hours when you must drink more between iftar and suhoor. Food and tea also contribute.</p><h2>Not medical advice</h2><p>People with kidney, heart or other conditions may have different limits. Ask your doctor.</p>
+<h2>FAQ</h2>
+<details><summary>Does tea count?</summary><p>Yes, partly. Most drinks contribute to your fluid intake.</p></details>
+<details><summary>Is 8 glasses a day correct?</summary><p>It is a rough guide. Your weight, climate and activity matter more.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["w", "ex"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var l=v.w*0.033+v.ex/30*0.35;return {l:f(l,2)+" L",g:f(l*1000/250,0)+" glasses (250 ml)"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

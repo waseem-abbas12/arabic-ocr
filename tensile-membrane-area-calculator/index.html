@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tensile Membrane Area and Cost Estimator (Shade Structure)</title>
+<meta name="description" content="Estimate PVC or PTFE membrane area and rough cost for a tensile shade from plan length, width and a shape factor.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/tensile-membrane-area-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tensile Membrane Area Estimator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/tensile-membrane-area-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What shape factor should I use?", "acceptedAnswer": {"@type": "Answer", "text": "1.05 to 1.10 for shallow canopies, about 1.15 for typical hypar shades, and 1.25 or more for tall cones."}}, {"@type": "Question", "name": "Does the cost include steel and installation?", "acceptedAnswer": {"@type": "Answer", "text": "No, only the fabric at the rate you enter."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Tensile Membrane Area Estimator</h1>
+<p class="lead">Rough fabric area and cost for tensile shade structures.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="l">Plan length (ft)</label><input class="t" id="l" type="number" step="any" value="30"></div><div><label class="f" for="w">Plan width (ft)</label><input class="t" id="w" type="number" step="any" value="20"></div><div><label class="f" for="sf">Shape factor (1.05 flat to 1.30 high curvature)</label><input class="t" id="sf" type="number" step="any" value="1.15"></div><div><label class="f" for="wa">Wastage and seams (%)</label><input class="t" id="wa" type="number" step="any" value="10"></div><div><label class="f" for="r">Rate per sq ft</label><input class="t" id="r" type="number" step="any" value="0"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Plan area: <b id="o_p">-</b></div><div class="stat">Surface area (estimate): <b id="o_a">-</b></div><div class="stat">Fabric to order: <b id="o_b">-</b></div><div class="stat">Material cost: <b id="o_c">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Why surface area is bigger than plan area</h2><p>A tensile membrane is curved, so its real surface is larger than the footprint it covers. A flat-looking canopy may add about 5%, while a cone, hypar or barrel vault with strong curvature may add 15 to 30% or more. Final area comes from the engineer's form-finding and cutting pattern.</p><h2>Use as a budgeting guide only</h2><p>This tool gives a rough planning figure. It does not replace structural design, wind-load checks or a supplier quotation.</p>
+<h2>FAQ</h2>
+<details><summary>What shape factor should I use?</summary><p>1.05 to 1.10 for shallow canopies, about 1.15 for typical hypar shades, and 1.25 or more for tall cones.</p></details>
+<details><summary>Does the cost include steel and installation?</summary><p>No, only the fabric at the rate you enter.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["l", "w", "sf", "wa", "r"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var plan=v.l*v.w;var a=plan*v.sf;var b=a*(1+v.wa/100);return {p:f(plan,0)+" sq ft",a:f(a,0)+" sq ft",b:f(b,0)+" sq ft",c:v.r?f(b*v.r):"enter a rate"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calorie Calculator: BMR and Daily Calorie Needs (Mifflin-St Jeor)</title>
+<meta name="description" content="Estimate your basal metabolic rate and daily calories for your activity level using the Mifflin-St Jeor equation.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/calorie-bmr-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calorie and BMR Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/calorie-bmr-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many calories to lose weight?", "acceptedAnswer": {"@type": "Answer", "text": "Talk to a dietitian. A moderate deficit below maintenance is common, but the right amount depends on you."}}, {"@type": "Question", "name": "Is it accurate?", "acceptedAnswer": {"@type": "Answer", "text": "It is an estimate. Track your weight over several weeks to adjust."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Calorie and BMR Calculator</h1>
+<p class="lead">Estimate daily calorie needs.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="w">Weight (kg)</label><input class="t" id="w" type="number" step="any" value="70"></div><div><label class="f" for="h">Height (cm)</label><input class="t" id="h" type="number" step="any" value="170"></div><div><label class="f" for="a">Age (years)</label><input class="t" id="a" type="number" step="any" value="30"></div><div><label class="f" for="s">Sex</label><select class="t" id="s"><option value="m" selected>Male</option><option value="f">Female</option></select></div><div><label class="f" for="act">Activity</label><select class="t" id="act"><option value="1.2">Little or no exercise</option><option value="1.375" selected>Light exercise 1-3 days</option><option value="1.55">Moderate 3-5 days</option><option value="1.725">Hard exercise 6-7 days</option></select></div></div><div class="stats" style="margin-top:14px"><div class="stat">BMR (at rest): <b id="o_b">-</b></div><div class="stat">Daily calories to maintain weight: <b id="o_t">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Mifflin-St Jeor equation</h2><p>BMR = 10 x weight (kg) + 6.25 x height (cm) - 5 x age + 5 for men or - 161 for women. Multiply by an activity factor to estimate maintenance calories.</p><h2>Not medical advice</h2><p>These are population estimates and can be off by hundreds of calories for an individual. If you have a health condition, or want to lose weight, talk to a doctor or dietitian.</p>
+<h2>FAQ</h2>
+<details><summary>How many calories to lose weight?</summary><p>Talk to a dietitian. A moderate deficit below maintenance is common, but the right amount depends on you.</p></details>
+<details><summary>Is it accurate?</summary><p>It is an estimate. Track your weight over several weeks to adjust.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["w", "h", "a", "s", "act"],SEL=["s", "act"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var b=10*v.w+6.25*v.h-5*v.a+(v.s==="m"?5:-161);return {b:f(b,0)+" kcal",t:f(b*parseFloat(v.act),0)+" kcal"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

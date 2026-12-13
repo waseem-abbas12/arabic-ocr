@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roman Numeral Converter: Numbers to Roman Numerals and Back</title>
+<meta name="description" content="Convert numbers from 1 to 3999 to Roman numerals and Roman numerals to numbers.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/roman-numeral-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Roman Numeral Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/roman-numeral-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 2026 in Roman numerals?", "acceptedAnswer": {"@type": "Answer", "text": "MMXXVI."}}, {"@type": "Question", "name": "Why is there no zero?", "acceptedAnswer": {"@type": "Answer", "text": "The Roman system had no symbol for zero."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Roman Numeral Converter</h1>
+<p class="lead">One value per line.</p></section>
+<section class="tool">
+<div class="row"><button class="btn" data-i="0">Number → Roman</button><button class="btn ghost" data-i="1">Roman → Number</button></div>
+<label class="f" for="src">Input</label><textarea id="src" class="io" style="min-height:140px"></textarea>
+<label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:140px" readonly></textarea>
+<div class="row"><button class="btn" id="copy">Copy output</button><button class="btn ghost" id="clr">Clear</button><button class="btn ghost" id="smp">Sample</button></div>
+<p class="note">Runs in your browser. Your text is not uploaded.</p>
+</section>
+<section class="prose">
+<h2>Roman numerals</h2><p>Roman numerals use the letters I, V, X, L, C, D and M. Smaller values placed before larger ones are subtracted (IV is 4, IX is 9). The standard system covers 1 to 3,999.</p>
+<h2>FAQ</h2>
+<details><summary>What is 2026 in Roman numerals?</summary><p>MMXXVI.</p></details>
+<details><summary>Why is there no zero?</summary><p>The Roman system had no symbol for zero.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+var OPS=[function(s){var R=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];return s.split(/\r?\n/).map(function(l){var n=parseInt(l,10);if(isNaN(n))return '';if(n<1||n>3999)return 'Use 1 to 3999';var o='';R.forEach(function(p){while(n>=p[0]){o+=p[1];n-=p[0]}});return o}).join('\n')},function(s){var V={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};return s.split(/\r?\n/).map(function(l){l=l.trim().toUpperCase();if(!l)return '';if(!/^[IVXLCDM]+$/.test(l))return 'Invalid';var t=0;for(var i=0;i<l.length;i++){var a=V[l[i]],b=V[l[i+1]]||0;t+=a<b?-a:a}return String(t)}).join('\n')}],cur=0,SMP="2026\n49\n1999";
+function run(){try{$("dst").value=OPS[cur]($("src").value)}catch(e){$("dst").value="Error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){cur=+b.getAttribute("data-i");document.querySelectorAll("[data-i]").forEach(function(x){x.className="btn ghost"});b.className="btn";run()}});
+$("src").addEventListener("input",run);document.querySelectorAll("#src ~ * input,#src ~ * select,.opt input,.opt select").forEach(function(e){e.addEventListener("input",run)});
+$("clr").onclick=function(){$("src").value="";run()};$("smp").onclick=function(){$("src").value=SMP;run()};
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};
+$("src").value=SMP;run();})();
+</script>
+</body></html>

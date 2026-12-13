@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hourly Rate to Salary Calculator: Monthly and Yearly Income for Freelancers</title>
+<meta name="description" content="Convert an hourly rate to weekly, monthly and yearly income. Useful for freelancers setting a rate.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/hourly-to-salary-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hourly Rate to Salary Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/hourly-to-salary-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert yearly salary to hourly?", "acceptedAnswer": {"@type": "Answer", "text": "Divide it by the hours you work in a year, for example 2,080 for a full-time job."}}, {"@type": "Question", "name": "Does it include tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. This is gross income."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Hourly Rate to Salary Calculator</h1>
+<p class="lead">What does my hourly rate earn?</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="h">Hourly rate</label><input class="t" id="h" type="number" step="any" value="15"></div><div><label class="f" for="hw">Billable hours per week</label><input class="t" id="hw" type="number" step="any" value="25"></div><div><label class="f" for="w">Working weeks per year</label><input class="t" id="w" type="number" step="any" value="48"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Per week: <b id="o_w">-</b></div><div class="stat">Per month: <b id="o_m">-</b></div><div class="stat">Per year: <b id="o_y">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Plan your freelance rate</h2><p>Freelancers rarely bill 40 hours a week because of admin, sales and unpaid gaps. A realistic range is 20 to 30 billable hours and 46 to 50 working weeks. Work backwards from the income you want and the hours you can really bill to set your rate.</p>
+<h2>FAQ</h2>
+<details><summary>How do I convert yearly salary to hourly?</summary><p>Divide it by the hours you work in a year, for example 2,080 for a full-time job.</p></details>
+<details><summary>Does it include tax?</summary><p>No. This is gross income.</p></details>
+
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["h", "hw", "w"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var wk=v.h*v.hw,yr=wk*v.w;return {w:f(wk),m:f(yr/12),y:f(yr)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

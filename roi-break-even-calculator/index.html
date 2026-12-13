@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROI and Break-Even Calculator for Small Business</title>
+<meta name="description" content="Calculate return on investment, and the number of units you must sell to break even from fixed costs, price and variable cost.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/roi-break-even-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ROI and Break-Even Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/roi-break-even-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is contribution margin?", "acceptedAnswer": {"@type": "Answer", "text": "Price minus variable cost per unit. It is what each sale contributes toward covering fixed costs."}}, {"@type": "Question", "name": "Does it include tax?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>ROI and Break-Even Calculator</h1>
+<p class="lead">Return on investment and break-even units.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="inv">Investment</label><input class="t" id="inv" type="number" step="any" value="500000"></div><div><label class="f" for="ret">Total return (what you got back)</label><input class="t" id="ret" type="number" step="any" value="650000"></div><div><label class="f" for="fc">Fixed costs per month</label><input class="t" id="fc" type="number" step="any" value="120000"></div><div><label class="f" for="pr">Selling price per unit</label><input class="t" id="pr" type="number" step="any" value="2500"></div><div><label class="f" for="vc">Variable cost per unit</label><input class="t" id="vc" type="number" step="any" value="1500"></div></div><div class="stats" style="margin-top:14px"><div class="stat">ROI: <b id="o_r">-</b></div><div class="stat">Profit: <b id="o_p">-</b></div><div class="stat">Break-even units per month: <b id="o_be">-</b></div><div class="stat">Break-even sales value: <b id="o_bs">-</b></div></div>
+</section>
+<section class="prose">
+<h2>ROI</h2><p>ROI = (return - investment) / investment x 100.</p><h2>Break-even</h2><p>Break-even units = fixed costs / (price - variable cost per unit). Below this volume you lose money; above it you profit. Keep fixed costs (rent, salaries) separate from variable costs (materials, delivery).</p>
+<h2>FAQ</h2>
+<details><summary>What is contribution margin?</summary><p>Price minus variable cost per unit. It is what each sale contributes toward covering fixed costs.</p></details>
+<details><summary>Does it include tax?</summary><p>No.</p></details>
+<p>More tools: <a href="/profit-margin-calculator/">Profit margin</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["inv", "ret", "fc", "pr", "vc"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var roi=v.inv?(v.ret-v.inv)/v.inv*100:0;var cm=v.pr-v.vc;var be=cm>0?Math.ceil(v.fc/cm):0;return {r:f(roi,2)+"%",p:f(v.ret-v.inv),be:cm>0?f(be)+" units":"price must exceed cost",bs:cm>0?f(be*v.pr):"-"};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>

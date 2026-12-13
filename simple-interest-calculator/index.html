@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Interest Calculator: Interest and Total Amount</title>
+<meta name="description" content="Calculate simple interest and total amount from principal, yearly rate and time in years.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/simple-interest-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Simple Interest Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/simple-interest-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it the same as flat rate?", "acceptedAnswer": {"@type": "Answer", "text": "Flat-rate loans charge simple interest on the original amount for the full term."}}, {"@type": "Question", "name": "Can I use months?", "acceptedAnswer": {"@type": "Answer", "text": "Enter months divided by 12 as years."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Simple Interest Calculator</h1>
+<p class="lead">Interest = principal x rate x time.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px"><div><label class="f" for="p">Principal</label><input class="t" id="p" type="number" step="any" value="100000"></div><div><label class="f" for="r">Yearly rate (%)</label><input class="t" id="r" type="number" step="any" value="8"></div><div><label class="f" for="t">Time (years)</label><input class="t" id="t" type="number" step="any" value="3"></div></div><div class="stats" style="margin-top:14px"><div class="stat">Interest: <b id="o_i">-</b></div><div class="stat">Total amount: <b id="o_a">-</b></div></div>
+</section>
+<section class="prose">
+<h2>Simple interest formula</h2><p>Interest = P x R x T / 100, where P is the principal, R the yearly rate and T the years. Simple interest does not compound. For growing savings see the <a href="/compound-interest-calculator/">compound interest calculator</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Is it the same as flat rate?</summary><p>Flat-rate loans charge simple interest on the original amount for the full term.</p></details>
+<details><summary>Can I use months?</summary><p>Enter months divided by 12 as years.</p></details>
+<p>More tools: <a href="/compound-interest-calculator/">Compound interest</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function f(n,d){if(typeof n!=="number"||!isFinite(n))return String(n);return n.toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
+var IDS=["p", "r", "t"],SEL=[];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="date"?(+e.value.replace(/-/g,"")||0):SEL.indexOf(i)>=0?(isNaN(+e.value)?e.value:+e.value):(parseFloat(e.value)||0)});
+ var r=(function(v){var i=v.p*v.r*v.t/100;return {i:f(i),a:f(v.p+i)};})(v);for(var k in r){var e=$("o_"+k);if(e)e.textContent=r[k]}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});run();})();
+</script>
+</body></html>
