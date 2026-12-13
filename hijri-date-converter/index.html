@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hijri Date Converter: Islamic to Gregorian Calendar Online (Free)</title>
+<meta name="description" content="Free Hijri to Gregorian and Gregorian to Hijri date converter using the Umm al-Qura calendar. Shows today&#x27;s Islamic date. Runs in your browser.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/hijri-date-converter/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hijri to Gregorian Date Converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/hijri-date-converter/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the same as the Pakistan or India moon-sighting date?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. The tool uses the Umm al-Qura calendar. Countries that rely on local moon sighting can be one day different, so confirm religious dates with your local committee."}}, {"@type": "Question", "name": "Which years are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Hijri years 1300 to 1600 AH, which covers roughly 1882 to 2174 in the Gregorian calendar."}}, {"@type": "Question", "name": "Why does a day 30 sometimes fail?", "acceptedAnswer": {"@type": "Answer", "text": "Islamic months last 29 or 30 days. If the month you picked has 29 days in that year, the tool tells you the date does not exist."}}, {"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs in your browser using its built-in calendar support."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Hijri to Gregorian Date Converter</h1>
+<p class="lead">Convert between the Islamic (Hijri) and Gregorian calendars, and see today's Hijri date.</p></section>
+<section class="tool">
+<h2 style="font-size:20px;margin:0 0 6px">Today</h2>
+<p id="today" class="note" style="font-size:17px;color:#14213d"></p>
+<h2 style="font-size:20px;margin:18px 0 6px">Gregorian to Hijri</h2>
+<div class="row"><input class="t" type="date" id="gIn" style="max-width:220px"><button class="btn" id="g2h">Convert</button></div>
+<div class="stat" id="gOut" style="margin:8px 0">Pick a date</div>
+<h2 style="font-size:20px;margin:18px 0 6px">Hijri to Gregorian</h2>
+<div class="row"><select class="t" id="hd" style="max-width:90px"></select><select class="t" id="hm" style="max-width:190px"></select><input class="t" type="number" id="hy" min="1300" max="1600" value="1446" style="max-width:110px"><button class="btn" id="h2g">Convert</button></div>
+<div class="stat" id="hOut" style="margin:8px 0">Choose a Hijri date</div>
+<p class="note">Uses the Umm al-Qura calendar (the civil calendar of Saudi Arabia). Supported years: 1300 to 1600 AH. Runs in your browser.</p>
+</section>
+<section class="prose">
+<h2>How the Hijri date converter works</h2>
+<p>Enter a Gregorian date to see the matching Hijri (Islamic) date, or choose a Hijri day, month and year to get the Gregorian date. The page also shows today's date in both calendars.</p>
+<h2>Which Hijri calendar is used?</h2>
+<p>The converter uses the Umm al-Qura calendar, the official civil calendar of Saudi Arabia. Some countries start months by local moon sighting, so the date there can differ by one day, most often around Ramadan and the two Eids. Check your local announcement for religious dates.</p>
+<h2>Hijri months</h2>
+<p>The Islamic year has 12 lunar months of 29 or 30 days: Muharram, Safar, Rabi' al-awwal, Rabi' al-thani, Jumada al-awwal, Jumada al-thani, Rajab, Sha'ban, Ramadan, Shawwal, Dhu al-Qi'dah and Dhu al-Hijjah. A Hijri year is about 11 days shorter than a Gregorian year.
+<h2>FAQ</h2>
+<details><summary>Is this the same as the Pakistan or India moon-sighting date?</summary><p>Not always. The tool uses the Umm al-Qura calendar. Countries that rely on local moon sighting can be one day different, so confirm religious dates with your local committee.</p></details>
+<details><summary>Which years are supported?</summary><p>Hijri years 1300 to 1600 AH, which covers roughly 1882 to 2174 in the Gregorian calendar.</p></details>
+<details><summary>Why does a day 30 sometimes fail?</summary><p>Islamic months last 29 or 30 days. If the month you picked has 29 days in that year, the tool tells you the date does not exist.</p></details>
+<details><summary>Is my data sent anywhere?</summary><p>No. The conversion runs in your browser using its built-in calendar support.</p></details>
+<p>More tools: <a href="/arabic-diacritics-remover/">Diacritics remover</a>, <a href="/urdu-word-counter/">Word counter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var MN=["Muharram","Safar","Rabi\u2019 al-awwal","Rabi\u2019 al-thani","Jumada al-awwal","Jumada al-thani","Rajab","Sha\u2019ban","Ramadan","Shawwal","Dhu al-Qi\u2019dah","Dhu al-Hijjah"];
+var fmt=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"});
+function toH(d){var o={};fmt.formatToParts(d).forEach(function(p){if(p.type==="year"||p.type==="month"||p.type==="day")o[p.type]=+p.value});return o}
+function gtxt(d){return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}
+function htxt(h){return h.day+" "+MN[h.month-1]+" "+h.year+" AH"}
+var hd=$("hd"),hm=$("hm");
+for(var i=1;i<=30;i++){var o=document.createElement("option");o.value=i;o.textContent=i;hd.appendChild(o)}
+MN.forEach(function(n,i){var o=document.createElement("option");o.value=i+1;o.textContent=(i+1)+" - "+n;hm.appendChild(o)});
+var now=new Date();var td=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12));
+$("today").textContent=gtxt(td)+"  =  "+htxt(toH(td));
+$("gIn").value=td.toISOString().slice(0,10);
+function g2h(){var v=$("gIn").value;if(!v){$("gOut").textContent="Pick a date";return}
+  var p=v.split("-").map(Number);var d=new Date(Date.UTC(p[0],p[1]-1,p[2],12));
+  $("gOut").textContent=gtxt(d)+"  =  "+htxt(toH(d))}
+function h2g(){var y=+$("hy").value,m=+$("hm").value,dd=+$("hd").value;
+  if(!(y>=1300&&y<=1600)){$("hOut").textContent="Year must be between 1300 and 1600";return}
+  var est=Date.UTC(622,6,19,12)+((y-1)*354.36707+(m-1)*29.530588+(dd-1))*864e5;
+  for(var k=-45;k<=45;k++){var d=new Date(est+k*864e5);var h=toH(d);
+    if(h.year===y&&h.month===m&&h.day===dd){$("hOut").textContent=htxt(h)+"  =  "+gtxt(d);return}}
+  $("hOut").textContent="No such date: "+MN[m-1]+" "+y+" AH does not have day "+dd+"."}
+$("g2h").onclick=g2h;$("gIn").addEventListener("change",g2h);$("h2g").onclick=h2g;
+["hd","hm","hy"].forEach(function(i){$(i).addEventListener("change",h2g)});
+g2h();h2g();
+})();
+</script>
+</body></html>
