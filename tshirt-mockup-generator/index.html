@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T-Shirt Mockup Generator: Put Your Design on a T-Shirt (Free)</title>
+<meta name="description" content="Upload a design, choose a shirt colour and position, and download a T-shirt mockup PNG. Free, in your browser, no upload.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/tshirt-mockup-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "T-Shirt Mockup Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/tshirt-mockup-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it a realistic photo mockup?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a flat illustration; use it for previews."}}, {"@type": "Question", "name": "Is my design uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>T-Shirt Mockup Generator</h1>
+<p class="lead">See your design on a shirt and download the mockup.</p></section>
+<section class="tool">
+<input type="file" id="fi" accept="image/*" class="t"><div class="row" style="margin-top:8px"><label class="opt">Shirt colour <input type="color" id="co" value="#ffffff"></label><label class="opt">Design size <input type="range" id="sz" min="10" max="60" value="34"></label><label class="opt">Vertical <input type="range" id="py" min="20" max="60" value="36"></label><label class="opt">Background <input type="color" id="bg" value="#eef1f4"></label></div>
+<canvas id="cv" width="600" height="640" style="max-width:100%;border:1px solid var(--line);margin-top:10px"></canvas><div class="row"><button class="btn" id="go">Download PNG</button></div>
+</section>
+<section class="prose">
+<h2>Quick T-shirt mockups</h2><p>Upload a transparent PNG design, pick the shirt colour, set size and height on the chest and download a mockup for your shop listing or client approval. The shirt is a simple flat illustration, not a photo, so it is best for quick previews. Use a PNG with a transparent background for best results.</p>
+<h2>FAQ</h2>
+<details><summary>Is it a realistic photo mockup?</summary><p>No. It is a flat illustration; use it for previews.</p></details>
+<details><summary>Is my design uploaded?</summary><p>No.</p></details>
+<p>More tools: <a href="/image-resizer/">Image resizer</a>, <a href="/image-format-converter/">Image converter</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};var im=null;
+function shirt(x,c){x.beginPath();x.moveTo(215,60);x.quadraticCurveTo(300,120,385,60);x.lineTo(500,100);x.lineTo(580,230);x.lineTo(500,270);x.lineTo(460,225);x.lineTo(460,590);x.lineTo(140,590);x.lineTo(140,225);x.lineTo(100,270);x.lineTo(20,230);x.lineTo(100,100);x.closePath();x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle="rgba(0,0,0,.25)";x.stroke();x.beginPath();x.moveTo(215,60);x.quadraticCurveTo(300,150,385,60);x.lineWidth=5;x.strokeStyle="rgba(0,0,0,.18)";x.stroke()}
+function draw(){var c=$("cv"),x=c.getContext("2d");x.fillStyle=$("bg").value;x.fillRect(0,0,600,640);x.save();x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=18;x.shadowOffsetY=8;shirt(x,$("co").value);x.restore();
+ if(im){var w=600*($("sz").value/100)*0.8,h=w*im.naturalHeight/im.naturalWidth,mh=300;if(h>mh){h=mh;w=h*im.naturalWidth/im.naturalHeight}var cx=300,top=640*($("py").value/100)+10;x.drawImage(im,cx-w/2,top,w,h)}}
+$("fi").onchange=function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){im=i;draw()};i.src=u};["co","sz","py","bg"].forEach(function(i){$(i).addEventListener("input",draw)});draw();
+$("go").onclick=function(){$("cv").toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="tshirt-mockup.png";document.body.appendChild(a);a.click();a.remove()})}})();
+</script>
+</body></html>

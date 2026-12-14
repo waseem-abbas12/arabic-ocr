@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Islamic Inheritance Calculator (Mirath): Shares for Spouse, Children and Parents</title>
+<meta name="description" content="Calculate Islamic inheritance shares for common heirs: spouse, sons, daughters, father and mother. Shows fractions, awl and radd (Hanafi). Educational tool, consult a scholar.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/islamic-inheritance-calculator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Islamic Inheritance (Mirath) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/islamic-inheritance-calculator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which madhab does it follow?", "acceptedAnswer": {"@type": "Answer", "text": "Basic shares are widely agreed. For radd it follows the Hanafi method, which most Pakistani households follow."}}, {"@type": "Question", "name": "What about siblings or grandchildren?", "acceptedAnswer": {"@type": "Answer", "text": "They are not included. Ask a qualified scholar."}}, {"@type": "Question", "name": "What amount should I enter?", "acceptedAnswer": {"@type": "Answer", "text": "The estate left after funeral costs, debts and any valid will (up to 1/3)."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Islamic Inheritance (Mirath) Calculator</h1>
+<p class="lead">Shares for spouse, children and parents (basic cases).</p></section>
+<section class="tool">
+<div class="row"><label class="opt">Spouse of deceased <select class="t" id="sp"><option value="none">None</option><option value="h">Husband</option><option value="w">Wife / wives</option></select></label><label class="opt">Number of wives <input class="t" type="number" id="nw" value="1" min="1" max="4" style="width:70px"></label></div>
+<div class="row"><label class="opt">Sons <input class="t" type="number" id="sn" value="0" min="0" style="width:70px"></label><label class="opt">Daughters <input class="t" type="number" id="dt" value="0" min="0" style="width:70px"></label><label class="opt"><input type="checkbox" id="fa"> Father alive</label><label class="opt"><input type="checkbox" id="mo"> Mother alive</label><label class="opt">Estate after debts and will (PKR) <input class="t" type="number" id="es" value="1000000" style="width:140px"></label></div>
+<div id="out" style="margin-top:12px"></div>
+<p class="note"><b>Important:</b> this handles only these heirs: husband or wives, sons, daughters, father and mother. It does not cover grandparents, grandchildren, brothers, sisters or other relatives, and it follows the Hanafi method for radd. Inheritance is a religious and legal matter; confirm every result with a qualified scholar or a court before dividing any estate.</p>
+</section>
+<section class="prose">
+<h2>Basic mirath shares</h2><p>Islamic inheritance gives fixed shares to specific heirs and the remainder to residuary heirs. For the heirs covered here: a husband gets 1/2, or 1/4 if there are children; wives share 1/4, or 1/8 with children; a mother gets 1/6 with children, otherwise 1/3 (or one third of what remains after a spouse when the father is also alive and there are no children); a father gets 1/6 with children and takes the remainder when there are no sons; one daughter gets 1/2 and two or more share 2/3 unless there are sons, in which case sons get twice the share of each daughter.</p><h2>Awl and radd</h2><p>When fixed shares exceed the whole estate, they are reduced proportionally (awl). When they fall short and there is no residuary heir, the remainder returns to the non-spouse heirs (radd, Hanafi view; other schools differ).</p><h2>Please confirm with a scholar</h2><p>Real cases often involve siblings, grandparents, grandchildren, debts, funeral costs and a will of up to one third. This tool does not cover them. Use it to understand the basics, not as a ruling.</p>
+<h2>FAQ</h2>
+<details><summary>Which madhab does it follow?</summary><p>Basic shares are widely agreed. For radd it follows the Hanafi method, which most Pakistani households follow.</p></details>
+<details><summary>What about siblings or grandchildren?</summary><p>They are not included. Ask a qualified scholar.</p></details>
+<details><summary>What amount should I enter?</summary><p>The estate left after funeral costs, debts and any valid will (up to 1/3).</p></details>
+<p>More tools: <a href="/zakat-calculator/">Zakat calculator</a>, <a href="/fitrana-calculator/">Fitrana calculator</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function g(a,b){return b?g(b,a%b):a}function fr(n,d){var k=g(Math.abs(n),d)||1;return [n/k,d/k]}function add(a,b){return fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}function mul(a,b){return fr(a[0]*b[0],a[1]*b[1])}function sub(a,b){return add(a,[-b[0],b[1]])}function div(a,b){return fr(a[0]*b[1],a[1]*b[0])}function cmp(a,b){return a[0]*b[1]-b[0]*a[1]}function ft(a){return a[0]===0?"0":a[1]===1?String(a[0]):a[0]+"/"+a[1]}
+function calc(o){var H=[],hc=o.sn+o.dt>0,one=[1,1],zero=[0,1];function F(n,d){return fr(n,d)}
+ var sh=zero; if(o.sp==="h"){sh=hc?F(1,4):F(1,2);H.push({n:"Husband",c:1,t:sh,k:"s"})}else if(o.sp==="w"){sh=hc?F(1,8):F(1,4);H.push({n:"Wife / wives ("+o.nw+")",c:o.nw,t:sh,k:"s"})}
+ var fa=o.fa,mo=o.mo;
+ if(mo){var m=hc?F(1,6):(fa&&o.sp!=="none"?div(sub(one,sh),[3,1]):F(1,3));H.push({n:"Mother",c:1,t:m,k:"f"})}
+ if(fa&&hc)H.push({n:"Father",c:1,t:F(1,6),k:"f",fa:1}); else if(fa)H.push({n:"Father",c:1,t:zero,k:"r",fa:1});
+ if(o.sn===0&&o.dt>0)H.push({n:"Daughters ("+o.dt+")",c:o.dt,t:o.dt===1?F(1,2):F(2,3),k:"f"});
+ var tot=H.reduce(function(s,x){return add(s,x.t)},zero),note="";
+ if(cmp(tot,one)>0){H.forEach(function(x){x.t=div(x.t,tot)});note="Awl applied: the fixed shares added up to more than the estate, so every share is reduced in proportion.";tot=one}
+ var rem=sub(one,tot);
+ if(cmp(rem,zero)>0){
+  if(o.sn>0){var parts=o.sn*2+o.dt;H.push({n:"Sons ("+o.sn+")",c:o.sn,t:mul(rem,F(o.sn*2,parts)),k:"r"});if(o.dt)H.push({n:"Daughters ("+o.dt+")",c:o.dt,t:mul(rem,F(o.dt,parts)),k:"r"})}
+  else{var fo=H.filter(function(x){return x.fa})[0];if(fo){fo.t=add(fo.t,rem)}else{var rr=H.filter(function(x){return x.k!=="s"&&cmp(x.t,zero)>0});if(rr.length){var rs=rr.reduce(function(s,x){return add(s,x.t)},zero);rr.forEach(function(x){x.t=add(x.t,mul(rem,div(x.t,rs)))});note=(note?note+" ":"")+"Radd applied (Hanafi): the remainder returns to the non-spouse heirs in proportion to their shares."}else note=(note?note+" ":"")+"A remainder is left that this tool cannot assign (other relatives or the state treasury may be entitled)."}}}
+ return {H:H,note:note}}
+function run(){var o={sp:$("sp").value,nw:Math.max(1,Math.min(4,+$("nw").value|0)),sn:Math.max(0,+$("sn").value|0),dt:Math.max(0,+$("dt").value|0),fa:$("fa").checked,mo:$("mo").checked},es=+$("es").value||0;
+ var r=calc(o);if(!r.H.length){$("out").textContent="Choose at least one heir.";return}
+ var t='<table style="width:100%;border-collapse:collapse"><tr><th align="left">Heir</th><th>Total share</th><th>Percent</th><th>Amount (PKR)</th><th>Each person (PKR)</th></tr>';var sum=0;
+ r.H.filter(function(x){return x.t[0]>0}).forEach(function(x){var a=es*x.t[0]/x.t[1],per=a/x.c;sum+=a;t+='<tr style="border-top:1px solid var(--line)"><td style="padding:6px">'+x.n+'</td><td align="center">'+ft(x.t)+'</td><td align="center">'+(x.t[0]/x.t[1]*100).toFixed(2)+'%</td><td align="right">'+Math.round(a).toLocaleString("en-US")+'</td><td align="right">'+(x.c>1?Math.round(per).toLocaleString("en-US"):"-")+'</td></tr>'});
+ $("out").innerHTML=t+'</table><p class="note">'+(r.note||"")+" Total distributed: "+Math.round(sum).toLocaleString("en-US")+" PKR.</p>"}
+document.querySelectorAll("input,select").forEach(function(e){e.addEventListener("input",run)});window.__calc=calc;run();})();
+</script>
+</body></html>

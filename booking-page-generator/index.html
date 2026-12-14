@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking Page Generator: Appointment Form That Books via WhatsApp (Free)</title>
+<meta name="description" content="Create a free appointment booking page for a salon, clinic or tutor. Customers pick service, date and time and the booking opens in your WhatsApp. Copy-paste HTML, no backend.">
+<link rel="canonical" href="https://arabic-ocr.waseemabbas.online/booking-page-generator/">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/hub.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Booking Page Generator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": "https://arabic-ocr.waseemabbas.online/booking-page-generator/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it stop double bookings?", "acceptedAnswer": {"@type": "Answer", "text": "No. You confirm manually on WhatsApp."}}, {"@type": "Question", "name": "Where do I paste the code?", "acceptedAnswer": {"@type": "Answer", "text": "Into any page that allows custom HTML, before the closing body tag or in an HTML block."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Watech<span>Tools</span></a><nav class="nav"><a href="/arabic-ocr/">Arabic OCR</a><a href="/">All tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Booking Page Generator</h1>
+<p class="lead">Make a booking page code for your business.</p></section>
+<section class="tool">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"><div><label class="f" for="biz">Business name</label><input class="t" id="biz" value="Glow Salon"></div><div><label class="f" for="num">Your WhatsApp number (with country code)</label><input class="t" id="num" value="923001234567"></div><div style="grid-column:1/-1"><label class="f" for="svc">Services (one per line: name - price)</label><textarea class="io" id="svc" style="min-height:110px">Haircut - 1500
+Facial - 3000
+Bridal makeup - 15000</textarea></div><div><label class="f" for="slots">Time slots (comma separated)</label><input class="t" id="slots" value="10:00 AM, 11:00 AM, 12:00 PM, 2:00 PM, 4:00 PM, 6:00 PM"></div><div><label class="f" for="days">Days closed (0 = Sunday ... 6 = Saturday, comma separated)</label><input class="t" id="days" value="0"></div></div><label class="f" for="dst">Output</label><textarea id="dst" class="io" style="min-height:260px" readonly></textarea><div class="row"><button class="btn" id="copy">Copy output</button></div>
+</section>
+<section class="prose">
+<h2>A booking page without a server</h2><p>Enter your services, time slots and closed days, then copy the generated HTML into your website. Customers choose a service, date and time and WhatsApp opens with the request ready for you to confirm. It does not check whether a slot is already taken, and bookings are not stored anywhere, so you confirm each one by reply.</p><h2>When to upgrade</h2><p>If you have many bookings a day you need a system that blocks taken slots and sends reminders. For reminders you can use the <a href="/whatsapp-reminder-message-generator/">reminder link generator</a>.</p>
+<h2>FAQ</h2>
+<details><summary>Does it stop double bookings?</summary><p>No. You confirm manually on WhatsApp.</p></details>
+<details><summary>Where do I paste the code?</summary><p>Into any page that allows custom HTML, before the closing body tag or in an HTML block.</p></details>
+<p>More tools: <a href="/whatsapp-order-form-generator/">WhatsApp order form</a>, <a href="/whatsapp-reminder-message-generator/">Reminder links</a></p>
+</section>
+</main>
+<footer class="foot">&copy; Watech Tools &middot; <a href="/">All tools</a></footer>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){p=String(p||"").replace(/\D/g,"");if(p.charAt(0)==="0")p="92"+p.slice(1);return p}
+var IDS=["biz", "num", "svc", "slots", "days"];
+function run(){var v={};IDS.forEach(function(i){var e=$(i);v[i]=e.type==="number"?(parseFloat(e.value)||0):e.value});try{$("dst").value=(function(v){var e=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};var S=v.svc.split("\n").map(function(x){return x.trim()}).filter(Boolean),T=v.slots.split(",").map(function(x){return x.trim()}).filter(Boolean),C=v.days.split(",").map(function(x){return parseInt(x,10)}).filter(function(x){return x>=0&&x<=6}),num=v.num.replace(/\D/g,"");var h='<div id="bk" style="max-width:420px;font:15px system-ui,sans-serif;border:1px solid #ddd;border-radius:10px;padding:16px"><h3 style="margin-top:0">Book an appointment - '+e(v.biz)+'</h3><label>Service<br><select id="bk_s" style="width:100%;padding:8px">'+S.map(function(x){return "<option>"+e(x)+"</option>"}).join("")+'</select></label><p><label>Date<br><input type="date" id="bk_d" style="width:100%;padding:8px;box-sizing:border-box"></label></p><p><label>Time<br><select id="bk_t" style="width:100%;padding:8px">'+T.map(function(x){return "<option>"+e(x)+"</option>"}).join("")+'</select></label></p><p><label>Your name<br><input id="bk_n" style="width:100%;padding:8px;box-sizing:border-box"></label></p><button id="bk_b" style="padding:10px 16px;background:#25d366;color:#fff;border:0;border-radius:6px;cursor:pointer">Book on WhatsApp</button><p id="bk_m" style="color:#b00"></p></div>\n<script>(function(){var C='+JSON.stringify(C)+',N="'+num+'",B='+JSON.stringify(v.biz).replace(/</g,"\\u003c")+',d=document.getElementById("bk_d");var t=new Date();d.min=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);document.getElementById("bk_b").onclick=function(){var m=document.getElementById("bk_m"),n=document.getElementById("bk_n").value.trim();if(!d.value||!n){m.textContent="Please enter your name and a date.";return}var w=new Date(d.value+"T12:00:00").getDay();if(C.indexOf(w)>=0){m.textContent="We are closed on that day. Please pick another date.";return}m.textContent="";var s=document.getElementById("bk_s").value,tm=document.getElementById("bk_t").value;window.open("https://wa.me/"+N+"?text="+encodeURIComponent("Booking request for "+B+"\\nName: "+n+"\\nService: "+s+"\\nDate: "+d.value+"\\nTime: "+tm),"_blank")}})();<\/script>';return h})(v)}catch(e){$("dst").value="Error: "+e.message}}
+IDS.forEach(function(i){$(i).addEventListener("input",run)});
+$("copy").onclick=function(){var b=this;navigator.clipboard.writeText($("dst").value).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy output"},1200)})};run();})();
+</script>
+</body></html>
